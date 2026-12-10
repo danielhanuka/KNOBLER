@@ -1,0 +1,1 @@
+apps/mac/Features/Service/ServiceFeatureModule.swift:214:        ServiceFeatureModule.install(into: registry)

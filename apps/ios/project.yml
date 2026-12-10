@@ -1,0 +1,28 @@
+# XcodeGen spec (MIT). `xcodegen generate` writes KnoblerIOS.xcodeproj, which is git-ignored.
+# Every directory under App/ and Features/ is globbed: a new Swift file never edits this spec.
+name: KnoblerIOS
+options:
+  bundleIdPrefix: app.knobler
+  deploymentTarget: { iOS: "17.0" }
+packages:
+  KnoblerKit: { path: ../KnoblerKit }
+targets:
+  KnoblerIOS:
+    type: application
+    platform: iOS
+    sources: [App, Features]
+    dependencies:
+      - package: KnoblerKit
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: קנובלר
+        CFBundleDevelopmentRegion: he
+        CFBundleLocalizations: [he, en]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # The phone reaches the daemon over the LAN (T19); loopback and local hosts need no TLS (docs/CONNECTIVITY.md).
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        NSLocalNetworkUsageDescription: "קנובלר מתחבר לשירות המקומי במחשב שלך."
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: app.knobler.ios, GENERATE_INFOPLIST_FILE: NO, INFOPLIST_FILE: Support/Info.plist, TARGETED_DEVICE_FAMILY: "1" }

@@ -1,0 +1,10 @@
+{
+  "name": "knobler-web",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": ["surface", "app", "tests/hebrew", "spikes/*"],
+  "scripts": {
+    "build": "node scripts/run-all.mjs build",
+    "test": "node scripts/run-all.mjs test"
+  }
+}

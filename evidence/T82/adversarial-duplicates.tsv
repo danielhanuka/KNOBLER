@@ -1,0 +1,5 @@
+# duplicate provider row for task t1
+t1	rust	sim-a	1	10	0	1	-
+t1	rust	sim-a	0	10	1	1	gate-fail
+t2	rust	sim-a	1	10	0	1	-
+t3	rust	sim-a	1	10	0	1	-

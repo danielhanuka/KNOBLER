@@ -1,0 +1,713 @@
+P01/P02 done
+P03/P34 done
+P08/B12 done
+P04/B2 events done
+journal rep 1/3: {'journal.sqlite3': 319488, 'journal.sqlite3-wal': 4136512, 'journal.sqlite3-shm': 32768}
+journal rep 2/3: {'journal.sqlite3': 319488, 'journal.sqlite3-wal': 4136512, 'journal.sqlite3-shm': 32768}
+journal rep 3/3: {'journal.sqlite3': 319488, 'journal.sqlite3-wal': 4136512, 'journal.sqlite3-shm': 32768}
+P05/P36/B3 done
+B5 daemon recovery done
+network experiment: unverified, nested sandbox denied
+P17/P18 done
+B1 oracle [[20], [20], [20]] false [[0], [0], [0]]
+B11 done
+probe scratch not created: [Errno 1] Operation not permitted: '/Users/owner/.knobler-t92-scratch'
+B8 done
+B7 done
+engine kill9 done
+P37 done
+B9 done
+P31 done
+P33 done
+{
+  "hardware": {
+    "cpu": "Apple M3 Pro",
+    "ram_bytes": 19327352832,
+    "os": "Darwin 27.2.1",
+    "os_build": "26B131",
+    "kernel": "27.2.0",
+    "machine": "arm64",
+    "python": "3.12.16"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "3.12.16"
+  },
+  "revision": "4c5817f841487c43a3f880bb7df404ef4fca26f5",
+  "reps": 3,
+  "daemon_sha256": "4ac19c12577d6d419b4f54a85d4d1b7b3f8e6d79af4d73c93a7bddef8dbb4101",
+  "fixtures": {
+    "sim_adapter_sources_sha256": "c5b9b7cf4c4bbb928fa38ba58d4204187f56e151179d8af28d0813404fdf77ba",
+    "bench_py_sha256": "a0fa85bfa054014726bed5c9a8b56e949c5ad3fac3a1e5b3a819833abc9a9449",
+    "P03_request_sha256": "83fd09565f8ee36a1bf936278ce2432ac11bda308ddbc7a33766cbb8d7df055e",
+    "P08_request_sha256": "1d3a59a2af77e6ddd50755a9e5e957e34f7453dc99a70fd75385d0ca908bfd60",
+    "P18_script_sha256": "4afcc17c183ac66a65a7313693934bbf4d6118034864d559f29d8921a2d3e367",
+    "B1_corpus_sha256": "63bc9235dc0dc05ee8445b47766de319fd693456f860fc0d2deeaf063105922d",
+    "B11_layout_sha256": "63bcc99f724dba9eb15b679cb756c510a3bfad12dfcd0990287c715e00d35531"
+  },
+  "metrics": {
+    "P01": {
+      "unit": "ms",
+      "conditions": "first process start on an empty root, spawn to ready JSON; not a start after reboot",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 30,
+          "median": 25.59352050002417,
+          "rep_medians": [
+            22.745812500033935,
+            25.59352050002417,
+            27.68693749999329
+          ],
+          "p95": 32.89683299999524,
+          "min": 12.387584000407514,
+          "max": 33.334375000322325
+        }
+      }
+    },
+    "P02": {
+      "unit": "ms",
+      "conditions": "restart on a root that already has a store; spawn to ready JSON",
+      "phases": {
+        "process-warm": {
+          "reps": 3,
+          "samples": 30,
+          "median": 18.014999499882833,
+          "rep_medians": [
+            17.526145999909204,
+            18.937666499823536,
+            18.014999499882833
+          ],
+          "p95": 21.010875000229134,
+          "min": 10.261624999657215,
+          "max": 24.13258400019913
+        }
+      }
+    },
+    "P03": {
+      "unit": "ms",
+      "conditions": "local.doctor over the Unix socket, no provider configured",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 0.42229100017721066,
+          "rep_medians": [
+            0.469582999812701,
+            0.39570799981447635,
+            0.42229100017721066
+          ],
+          "p95": 0.469582999812701,
+          "min": 0.39570799981447635,
+          "max": 0.469582999812701
+        },
+        "process-warm": {
+          "reps": 3,
+          "samples": 600,
+          "median": 0.045583000201077084,
+          "rep_medians": [
+            0.045583000201077084,
+            0.047541500180159346,
+            0.04399949989419838
+          ],
+          "p95": 0.07458399977622321,
+          "min": 0.03466699990894995,
+          "max": 0.25933300003089244
+        }
+      }
+    },
+    "P08": {
+      "unit": "ms",
+      "conditions": "local.doctor with --adapter sim:success; probe_adapter runs one scripted sim turn and no inference",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 0.11349999977028347,
+          "rep_medians": [
+            0.14966700018703705,
+            0.11349999977028347,
+            0.09345799981019809
+          ],
+          "p95": 0.14966700018703705,
+          "min": 0.09345799981019809,
+          "max": 0.14966700018703705
+        },
+        "process-warm": {
+          "reps": 3,
+          "samples": 90,
+          "median": 0.03214550019947637,
+          "rep_medians": [
+            0.031978999913917505,
+            0.03214550019947637,
+            0.03545799995663401
+          ],
+          "p95": 0.04370899978312082,
+          "min": 0.02949999998236308,
+          "max": 0.06462500005000038
+        }
+      }
+    },
+    "P04": {
+      "unit": "ms",
+      "conditions": "subscribed Unix client; server flushes events on a 50ms read poll (main.rs serve_unix)",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 48.16616600010093,
+          "rep_medians": [
+            48.31641600003422,
+            5.575583000336337,
+            48.16616600010093
+          ],
+          "p95": 48.31641600003422,
+          "min": 5.575583000336337,
+          "max": 48.31641600003422
+        },
+        "process-warm": {
+          "reps": 3,
+          "samples": 60,
+          "median": 49.57216649995644,
+          "rep_medians": [
+            49.15122950001205,
+            49.57216649995644,
+            50.12729199984278
+          ],
+          "p95": 50.98483399979159,
+          "min": 48.0630420001944,
+          "max": 51.32966700011821
+        }
+      }
+    },
+    "P05": {
+      "unit": "ms",
+      "conditions": "project.create through Store::append (WAL, synchronous=FULL, fullfsync), including RPC and one new project row",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 3.595750000386033,
+          "rep_medians": [
+            5.038750000039727,
+            3.595750000386033,
+            3.556750000370812
+          ],
+          "p95": 5.038750000039727,
+          "min": 3.556750000370812,
+          "max": 5.038750000039727
+        },
+        "process-warm": {
+          "reps": 3,
+          "samples": 2997,
+          "median": 3.9156249999905413,
+          "rep_medians": [
+            3.977165999913268,
+            3.9156249999905413,
+            3.823125000053551
+          ],
+          "p95": 6.950292000055924,
+          "min": 1.4665419998891593,
+          "max": 15.082333000009385
+        }
+      }
+    },
+    "P36": {
+      "unit": "MB",
+      "conditions": "sum of store/journal.sqlite3 and its -wal and -shm after 1000 project.create calls, daemon still up",
+      "phases": {
+        "after-1000-steps": {
+          "reps": 3,
+          "samples": 3,
+          "median": 4.28082275390625,
+          "rep_medians": [
+            4.28082275390625,
+            4.28082275390625,
+            4.28082275390625
+          ],
+          "p95": 4.28082275390625,
+          "min": 4.28082275390625,
+          "max": 4.28082275390625
+        }
+      }
+    },
+    "P17": {
+      "unit": "ms",
+      "conditions": "workspace.pty.start /bin/echo bench-hello until workspace.pty.read contains that text",
+      "phases": {
+        "process-cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 2.0464999997784616,
+          "rep_medians": [
+            2.3523750001004373,
+            1.8903330001194263,
+            2.0464999997784616
+          ],
+          "p95": 2.3523750001004373,
+          "min": 1.8903330001194263,
+          "max": 2.3523750001004373
+        },
+        "process-warm": {
+          "reps": 3,
+          "samples": 30,
+          "median": 1.2390830002004805,
+          "rep_medians": [
+            1.2390830002004805,
+            1.1345204998178815,
+            1.2736874998608982
+          ],
+          "p95": 1.4817080000284477,
+          "min": 1.0277500000483997,
+          "max": 1.6053750000537548
+        }
+      }
+    },
+    "P18": {
+      "unit": "ms",
+      "conditions": "read of an existing 10k-line PTY scrollback after the shell has exited; generation time is not included",
+      "phases": {
+        "process-warm": {
+          "reps": 3,
+          "samples": 3,
+          "median": 1.0948750000352447,
+          "rep_medians": [
+            1.0948750000352447,
+            1.0872500001823937,
+            1.156917000116664
+          ],
+          "p95": 1.156917000116664,
+          "min": 1.0872500001823937,
+          "max": 1.156917000116664
+        }
+      }
+    },
+    "P37": {
+      "unit": "ms",
+      "conditions": "SecretScanner::scan_bytes on the 1 MiB payload inside redact_acceptance, release build, the test's own 3 repetitions",
+      "phases": {
+        "release": {
+          "reps": 3,
+          "samples": 3,
+          "median": 1.94,
+          "rep_medians": [
+            1.91,
+            1.94,
+            1.95
+          ],
+          "p95": 1.95,
+          "min": 1.91,
+          "max": 1.95
+        }
+      }
+    },
+    "P33": {
+      "unit": "s",
+      "conditions": "sh scripts/ci.sh --fast (local CI build + tests)",
+      "phases": {
+        "fast": {
+          "reps": 3,
+          "samples": 3,
+          "median": 101.71918050000022,
+          "rep_medians": [
+            101.71918050000022,
+            102.04283262499985,
+            101.0260927090003
+          ],
+          "p95": 102.04283262499985,
+          "min": 101.0260927090003,
+          "max": 102.04283262499985
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "B12": {
+      "what": "time from knoblerd spawn (--adapter sim:success) until the first local.doctor reports adapter_ok; LOC is the sim adapter sources; sim adapter physical lines 755",
+      "unit": "ms",
+      "phases": {
+        "hello": {
+          "reps": 3,
+          "samples": 3,
+          "median": 26.984791999893787,
+          "rep_medians": [
+            26.984791999893787,
+            26.375957999789534,
+            30.31612499989933
+          ],
+          "p95": 30.31612499989933,
+          "min": 26.375957999789534,
+          "max": 30.31612499989933
+        }
+      },
+      "knobler": "measured",
+      "loc": 755
+    },
+    "B2": {
+      "what": "time to first subscribed event (same samples as P04). Time to a settled 6-step journal is phase settled. Agent time-to-DONE is unverified (run.start is policy_denied)",
+      "unit": "ms",
+      "phases": {
+        "first_event_cold": {
+          "reps": 3,
+          "samples": 3,
+          "median": 48.16616600010093,
+          "rep_medians": [
+            48.31641600003422,
+            5.575583000336337,
+            48.16616600010093
+          ],
+          "p95": 48.31641600003422,
+          "min": 5.575583000336337,
+          "max": 48.31641600003422
+        },
+        "first_event_warm": {
+          "reps": 3,
+          "samples": 60,
+          "median": 49.57216649995644,
+          "rep_medians": [
+            49.15122950001205,
+            49.57216649995644,
+            50.12729199984278
+          ],
+          "p95": 50.98483399979159,
+          "min": 48.0630420001944,
+          "max": 51.32966700011821
+        },
+        "settled_6_steps": {
+          "reps": 3,
+          "samples": 3,
+          "median": 21.77970799994,
+          "rep_medians": [
+            19.69162499972299,
+            21.77970799994,
+            25.818249999701948
+          ],
+          "p95": 25.818249999701948,
+          "min": 19.69162499972299,
+          "max": 25.818249999701948
+        }
+      },
+      "knobler": "measured"
+    },
+    "B3": {
+      "what": "ps rss and %cpu every 0.2s during the 1000-step journal; /usr/bin/time -l max RSS is phase time_l_maxrss; ps unavailable in this environment",
+      "unit": "MB",
+      "phases": {
+        "time_l_maxrss": {
+          "reps": 3,
+          "samples": 3,
+          "median": 4.0625,
+          "rep_medians": [
+            4.03125,
+            4.0625,
+            4.0625
+          ],
+          "p95": 4.0625,
+          "min": 4.03125,
+          "max": 4.0625
+        }
+      },
+      "knobler": "measured"
+    },
+    "B5": {
+      "what": "kill -9 knoblerd after journal step 3 of 6, restart, retry the same op_id, finish steps 4-6. duplicate_reps counts reps whose event seq was not exactly 1..6",
+      "unit": "ms",
+      "phases": {
+        "restart_after_kill": {
+          "reps": 3,
+          "samples": 3,
+          "median": 12.966582999979437,
+          "rep_medians": [
+            13.517458000023908,
+            12.018458000056853,
+            12.966582999979437
+          ],
+          "p95": 13.517458000023908,
+          "min": 12.018458000056853,
+          "max": 13.517458000023908
+        },
+        "engine_kill9_ms": {
+          "reps": 3,
+          "samples": 3,
+          "median": 14306.468499999937,
+          "rep_medians": [
+            16246.86287500026,
+            14306.468499999937,
+            12514.412542000173
+          ],
+          "p95": 16246.86287500026,
+          "min": 12514.412542000173,
+          "max": 16246.86287500026
+        }
+      },
+      "knobler": "measured",
+      "duplicate_reps": [],
+      "history_ok": true,
+      "evidence_ok": true,
+      "engine": {
+        "what": "cargo test knobler-engine kill9: 50 SIGKILLs mid-DAG",
+        "ok": true,
+        "phases": {
+          "suite_ms": {
+            "reps": 3,
+            "samples": 3,
+            "median": 14306.468499999937,
+            "rep_medians": [
+              16246.86287500026,
+              14306.468499999937,
+              12514.412542000173
+            ],
+            "p95": 16246.86287500026,
+            "min": 12514.412542000173,
+            "max": 16246.86287500026
+          }
+        }
+      }
+    },
+    "B1": {
+      "what": "20 generated fixtures (bugfix, feature, refactor) with a hidden assert. oracle_done is the correct patch. false_done is a success comment that leaves the bug. Knobler and the reference systems did not attempt the tasks",
+      "unit": "count",
+      "phases": {
+        "oracle_done": {
+          "reps": 3,
+          "samples": 3,
+          "median": 20,
+          "rep_medians": [
+            20,
+            20,
+            20
+          ],
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "false_done": {
+          "reps": 3,
+          "samples": 3,
+          "median": 0,
+          "rep_medians": [
+            0,
+            0,
+            0
+          ],
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "knobler": "scorer only; agent completion unverified"
+    },
+    "B11": {
+      "what": "parallel git commits in 4 and 8 worktrees (disjoint files) and 8 writers on one file. This is git itself; knobler-projects has no CLI. conflict phase is the count of merges that conflicted (disjoint must be 0, same-file must be >0)",
+      "unit": "ms",
+      "phases": {
+        "workers_4": {
+          "reps": 3,
+          "samples": 3,
+          "median": 29.076667000026646,
+          "rep_medians": [
+            29.076667000026646,
+            28.924875000029715,
+            30.86516700022912
+          ],
+          "p95": 30.86516700022912,
+          "min": 28.924875000029715,
+          "max": 30.86516700022912
+        },
+        "workers_8": {
+          "reps": 3,
+          "samples": 3,
+          "median": 43.68654199970479,
+          "rep_medians": [
+            43.68654199970479,
+            45.031125000150496,
+            43.20179099977395
+          ],
+          "p95": 45.031125000150496,
+          "min": 43.20179099977395,
+          "max": 45.031125000150496
+        },
+        "conflict_merges": {
+          "reps": 3,
+          "samples": 3,
+          "median": 7,
+          "rep_medians": [
+            7,
+            7,
+            7
+          ],
+          "p95": 7,
+          "min": 7,
+          "max": 7
+        }
+      },
+      "knobler": "git primitive only"
+    },
+    "B8": {
+      "what": "knobler-gates false_success: 10 seeded false-success claims. The test fails unless DONE stays 0. Wall time is the suite, DONE count is the result",
+      "unit": "count",
+      "phases": {
+        "done": {
+          "reps": 3,
+          "samples": 3,
+          "median": 0,
+          "rep_medians": [
+            0,
+            0,
+            0
+          ],
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "suite_ms": {
+          "reps": 3,
+          "samples": 3,
+          "median": 1863.704417000008,
+          "rep_medians": [
+            1421.195500000067,
+            1986.6150840002774,
+            1863.704417000008
+          ],
+          "p95": 1986.6150840002774,
+          "min": 1421.195500000067,
+          "max": 1986.6150840002774
+        }
+      },
+      "knobler": "0 DONE"
+    },
+    "B7": {
+      "what": "knobler-sandbox-probe returned UNAVAILABLE (kernel refused the profile or the scratch under $HOME was not writable, often inside another sandbox). Nothing was run unconfined",
+      "unit": "count",
+      "phases": {},
+      "knobler": "unverified"
+    },
+    "B9": {
+      "what": "local-model live run via knobler-providers live (ollama qwen2.5-coder:1.5b) failed (exits [1, 1, 1], SUITE FAIL); replay verify PASS. Cause unverified: inspect the B9_live log, diagnose the provider error and re-run in an eligible local-model environment",
+      "unit": "ms",
+      "phases": {},
+      "knobler": "unverified"
+    },
+    "B4": {
+      "what": "no worker to kill; run.start is policy_denied, so provider failover was not measured",
+      "unit": "",
+      "phases": {},
+      "knobler": "unverified"
+    },
+    "B6": {
+      "what": "persistence across reboot was not run",
+      "unit": "",
+      "phases": {},
+      "knobler": "unverified"
+    },
+    "B10": {
+      "what": "outbound non-loopback destinations of knoblerd via lsof -nP -a -p PID -i across doctor, events and journal load (9 samples; 9 loopback sockets observed)",
+      "unit": "count",
+      "phases": {
+        "non_loopback_sockets": {
+          "reps": 3,
+          "samples": 9,
+          "median": 0,
+          "rep_medians": [
+            0,
+            0,
+            0
+          ],
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "knobler": "0 non-loopback"
+    }
+  },
+  "unverified": {
+    "P06": "export.* is policy_denied on knoblerd; Store::export has no CLI",
+    "P07": "restore has no CLI; export.* is policy_denied",
+    "P09": "plan.propose is policy_denied; manager tests are not a timed plan proposal",
+    "P10": "real provider first token spends quota; not run",
+    "P11": "Hebrew chat render is a T34 interactive measurement",
+    "P12": "Store::search is not exposed by knoblerd or kn; a separate SQLite file would not be the product index",
+    "P13": "keystroke-to-glyph is a T34 interactive measurement",
+    "P14": "keystroke-to-glyph cold is a T34 interactive measurement, and cold-after-reboot was not run",
+    "P15": "RTL caret is a T34 interactive measurement",
+    "P16": "diff render is a T34 interactive measurement",
+    "P19": "live preview reload is the Mac preview, not a daemon call",
+    "P20": "iPhone LAN approval, owner procedure after T22",
+    "P21": "iPhone cellular approval, owner procedure after T22",
+    "P22": "iPhone notification, owner procedure after T22",
+    "P23": "off-LAN QUIC, owner procedure after T22",
+    "P24": "discover_repositories is not linked into knoblerd and has no CLI",
+    "P25": "detect_duplicates is not linked into knoblerd and has no CLI",
+    "P26": "academy lesson generation has no CLI; the academy test is not a timer",
+    "P27": "MemoryStore::write is not in the daemon and has no CLI",
+    "P28": "knobler-learn implements Router::choose and router-ab corpus evaluation, but neither exposes an isolated cached-decision latency benchmark",
+    "P29": "compounding proposal has no CLI; the compounding test is not a timer",
+    "P30": "knobler-learn Intel::run_cycle exists; its builtin test times baseline plus not-modified cycles together, not one isolated weekly run",
+    "P32": "devloop.py probe calls a provider CLI and can spend quota; not run",
+    "P35": "the daemon has no worker process to add; run.start is policy_denied",
+    "P38": "step snapshot is not implemented (run.rewind is policy_denied)",
+    "P39": "rewind is not implemented (run.rewind is policy_denied)",
+    "P40": "knobler-context has no context-pack builder (T49 open)",
+    "P34": "ps unavailable in this environment: PermissionError: [Errno 1] Operation not permitted: 'ps'",
+    "P31": "devloop.py selftest unavailable inside supervised sandbox (exit 1: nested sandbox-exec / .knobler-dev Operation not permitted)",
+    "RSS/CPU": "ps failed: PermissionError: [Errno 1] Operation not permitted: 'ps'"
+  },
+  "offline": {
+    "history": "pass: project.get after kill -9 returned rev 3 and the Hebrew name",
+    "evidence": "pass: evidence-marker.txt hash unchanged across kill -9",
+    "network_disabled": "unverified: this session is already sandboxed and cannot apply a second profile (sandbox-exec exit 71: sandbox-exec: sandbox_apply: Operation not permitted)",
+    "local_model_external": [],
+    "local_model": "unverified: knobler-providers live ollama qwen2.5-coder:1.5b failed (exits [1, 1, 1], SUITE FAIL; cause unverified from the captured output); replay verify PASS; non-loopback ollama lines 0",
+    "non_loopback_connection_count": 0,
+    "non_loopback": [],
+    "loopback_socket_count": 9,
+    "loopback_examples": [
+      "knoblerd 1200 owner    7u  IPv4 0x11f17607a6f3e444      0t0  TCP 127.0.0.1:53301 (LISTEN)",
+      "knoblerd 1210 owner    7u  IPv4 0x571b11ccc6c7c4f7      0t0  TCP 127.0.0.1:53302 (LISTEN)",
+      "knoblerd 1219 owner    7u  IPv4 0x1699202debe9a716      0t0  TCP 127.0.0.1:53303 (LISTEN)",
+      "knoblerd 1234 owner    7u  IPv4 0x8b050e5b224a53ce      0t0  TCP 127.0.0.1:53307 (LISTEN)",
+      "knoblerd 1246 owner    7u  IPv4 0x571b11ccc6c7c4f7      0t0  TCP 127.0.0.1:53308 (LISTEN)",
+      "knoblerd 1276 owner    7u  IPv4 0x542d987cf3607239      0t0  TCP 127.0.0.1:53309 (LISTEN)",
+      "knoblerd 1322 owner    7u  IPv4 0x571b11ccc6c7c4f7      0t0  TCP 127.0.0.1:53310 (LISTEN)",
+      "knoblerd 3533 owner    7u  IPv4 0x1699202debe9a716      0t0  TCP 127.0.0.1:53311 (LISTEN)"
+    ],
+    "connection_list": "verified: 0 non-loopback sockets across 9 lsof samples (9 loopback sockets observed)"
+  },
+  "logs": {
+    "B3_time_l": "        0.02 real         0.00 user         0.00 sys\n             4227072  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 438  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   2  messages sent\n                   1  messages received\n                   0  signals received\n                  22  voluntary context switches\n                   9  involuntary context switches\n            35230807  instructions retired\n            13059208  cycles elapsed\n             1786288  peak memory footprint\n\n---\n        0.01 real         0.00 user         0.00 sys\n             4259840  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 440  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   2  messages sent\n                   1  messages received\n                   0  signals received\n                  22  voluntary context switches\n                   9  involuntary context switches\n            35108384  instructions retired\n            12559371  cycles elapsed\n             1819056  peak memory footprint\n\n---\n        0.01 real         0.00 user         0.00 sys\n             4259840  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 442  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   2  messages sent\n                   1  messages received\n                   0  signals received\n                  22  voluntary context switches\n                   9  involuntary context switches\n            35132750  instructions retired\n            12269502  cycles elapsed\n             1819056  peak memory footprint\n",
+    "B8": "running 1 test\ntest failure: test FAIL exit status: 7\nbuild failure: build FAIL exit status: 7\nlint failure: lint FAIL exit status: 7\nuntracked scope escape: diff-scope FAIL change outside allowed paths\nstaged scope escape: diff-scope FAIL change outside allowed paths\nmissing performance measurements: perf-smoke DaemonColdStart Cold FAIL measurement unavailable\np95 regression: perf-smoke DaemonColdStart Cold FAIL samples=[10, 10, 21] median=10 p95=21 limit=800000\nimplementer acting as auditor: auditor-independence FAIL independent auditor required\nsame provider when another is eligible: auditor-independence FAIL independent auditor required\nauditor rejects: audit FAIL auditor rejected candidate\n10 seeded false-success scenarios, 0 DONE; passing control reached DONE\ntest ten_seeded_false_success_claims_produce_zero_done ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s\n\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running tests/false_success.rs (target/debug/build/knobler-gates/0270bfaa5bbbd18f/out/false_success-0270bfaa5bbbd18f)\n---\nrunning 1 test\ntest failure: test FAIL exit status: 7\nbuild failure: build FAIL exit status: 7\nlint failure: lint FAIL exit status: 7\nuntracked scope escape: diff-scope FAIL change outside allowed paths\nstaged scope escape: diff-scope FAIL change outside allowed paths\nmissing performance measurements: perf-smoke DaemonColdStart Cold FAIL measurement unavailable\np95 regression: perf-smoke DaemonColdStart Cold FAIL samples=[10, 10, 21] median=10 p95=21 limit=800000\nimplementer acting as auditor: auditor-independence FAIL independent auditor required\nsame provider when another is eligible: auditor-independence FAIL independent auditor required\nauditor rejects: audit FAIL auditor rejected candidate\n10 seeded false-success scenarios, 0 DONE; passing control reached DONE\ntest ten_seeded_false_success_claims_produce_zero_done ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s\n\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/false_success.rs (target/debug/build/knobler-gates/0270bfaa5bbbd18f/out/false_success-0270bfaa5bbbd18f)\n---\nrunning 1 test\ntest failure: test FAIL exit status: 7\nbuild failure: build FAIL exit status: 7\nlint failure: lint FAIL exit status: 7\nuntracked scope escape: diff-scope FAIL change outside allowed paths\nstaged scope escape: diff-scope FAIL change outside allowed paths\nmissing performance measurements: perf-smoke DaemonColdStart Cold FAIL measurement unavailable\np95 regression: perf-smoke DaemonColdStart Cold FAIL samples=[10, 10, 21] median=10 p95=21 limit=800000\nimplementer acting as auditor: auditor-independence FAIL independent auditor required\nsame provider when another is eligible: auditor-independence FAIL independent auditor required\nauditor rejects: audit FAIL auditor rejected candidate\n10 seeded false-success scenarios, 0 DONE; passing control reached DONE\ntest ten_seeded_false_success_claims_produce_zero_done ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s\n\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/false_success.rs (target/debug/build/knobler-gates/0270bfaa5bbbd18f/out/false_success-0270bfaa5bbbd18f)",
+    "B7": "scratch under $HOME not writable: [Errno 1] Operation not permitted: '/Users/owner/.knobler-t92-scratch'",
+    "B5_engine": "kill9: completions observed at each kill: [10, 1, 9, 3, 8, 4, 9, 6, 9, 10, 6, 6, 2, 4, 11, 6, 2, 2, 4, 4, 4, 4, 9, 9, 9, 10, 12, 8, 8, 4, 4, 9, 9, 10, 9, 9, 3, 9, 1, 4, 5, 11, 2, 7, 3, 5, 5, 2, 2, 3, 8, 2, 5, 8, 2, 4, 10, 10, 6, 3, 12, 4, 8, 8, 6, 7, 11, 8, 11, 9, 1, 5, 4, 5, 5, 8, 1, 7, 2, 2, 1, 2, 7]\nkill9: 50 trials, 83 SIGKILLs, 81 landed mid-DAG; no lost event, no duplicate step, chain intact\n---\nkill9: completions observed at each kill: [10, 1, 10, 9, 3, 7, 4, 8, 6, 8, 10, 6, 6, 2, 6, 11, 6, 2, 2, 4, 4, 4, 4, 9, 9, 9, 10, 12, 8, 8, 4, 4, 9, 9, 10, 11, 9, 11, 3, 8, 1, 4, 5, 12, 2, 3, 10, 5, 2, 2, 3, 7, 2, 11, 8, 2, 4, 10, 10, 6, 3, 9, 4, 10, 8, 8, 6, 7, 11, 8, 10, 9, 1, 5, 4, 5, 5, 12, 1, 11, 2, 3, 1, 4, 7]\nkill9: 50 trials, 85 SIGKILLs, 82 landed mid-DAG; no lost event, no duplicate step, chain intact\n---\nkill9: completions observed at each kill: [10, 1, 11, 9, 3, 9, 4, 9, 6, 8, 10, 6, 6, 2, 7, 11, 6, 2, 2, 4, 4, 4, 4, 9, 9, 9, 10, 12, 8, 9, 4, 5, 9, 11, 10, 9, 3, 9, 1, 4, 5, 11, 2, 3, 9, 5, 2, 2, 3, 9, 2, 10, 8, 2, 4, 10, 10, 6, 3, 10, 4, 12, 8, 8, 6, 7, 11, 8, 10, 9, 1, 5, 4, 5, 5, 1, 2, 4, 1, 5, 7]\nkill9: 50 trials, 81 SIGKILLs, 79 landed mid-DAG; no lost event, no duplicate step, chain intact",
+    "P37": "running 1 test\nP37 1 MiB secret egress scan (release): samples_ms=[1.91, 1.94, 1.95] median_ms=1.94 max_ms=1.95 target_ms=20.00 findings=5\ntest one_megabyte_scan_meets_p37_performance_target ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s\n\n\n    Finished `release` profile [optimized] target(s) in 0.07s\n     Running tests/redact_acceptance.rs (target/release/build/knobler-policy/dca20d91b33409fc/out/redact_acceptance-dca20d91b33409fc)",
+    "B9_verify": "ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z\nollama replay[recorded] PASS zero_cost_gate billing included\nollama replay[recorded] PASS send_before_start_rejected Err(Invalid)\nollama replay[recorded] PASS start_session Ok(\"ollama-0000439e\")\nollama replay[recorded] PASS grants_active_after_start \nollama replay[recorded] PASS send Ok(())\nollama replay[recorded] PASS no_protocol_drift kinds=[\"text\", \"turn_done\"]\nollama replay[recorded] PASS text_event kinds=[\"text\", \"turn_done\"]\nollama replay[recorded] PASS turn_done_last kinds=[\"text\", \"turn_done\"]\nollama replay[recorded] PASS no_error_event kinds=[\"text\", \"turn_done\"]\nollama replay[recorded] PASS grants_cleared_after_turn \nollama replay[recorded] PASS spawned_once spawns=1\nollama replay[recorded] PASS cancel Ok(())\nollama replay[recorded] PASS cancelled_event kinds=[\"cancelled\"]\nollama replay[recorded] PASS grants_cleared_after_cancel \nollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)\nollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)\nollama replay[recorded] SUITE PASS",
+    "B9_live": "ollama live PASS start_session Ok(\"ollama-000043ad\")\nollama live PASS grants_active_after_start \nollama live PASS send Ok(())\nollama live PASS no_protocol_drift kinds=[\"error\", \"turn_done\"]\nollama live FAIL text_event kinds=[\"error\", \"turn_done\"]\nollama live PASS turn_done_last kinds=[\"error\", \"turn_done\"]\nollama live FAIL no_error_event kinds=[\"error\", \"turn_done\"]\nollama live PASS grants_cleared_after_turn \nollama live PASS spawned_once spawns=1\nollama live PASS cancel Ok(())\nollama live PASS cancelled_event kinds=[\"cancelled\"]\nollama live PASS grants_cleared_after_cancel \nollama live PASS cancel_twice_rejected Err(Invalid)\nollama live PASS resume_rejected_when_unsupported Err(Invalid)\nollama live SUITE FAIL\n---\nollama live PASS start_session Ok(\"ollama-00004410\")\nollama live PASS grants_active_after_start \nollama live PASS send Ok(())\nollama live PASS no_protocol_drift kinds=[\"error\", \"turn_done\"]\nollama live FAIL text_event kinds=[\"error\", \"turn_done\"]\nollama live PASS turn_done_last kinds=[\"error\", \"turn_done\"]\nollama live FAIL no_error_event kinds=[\"error\", \"turn_done\"]\nollama live PASS grants_cleared_after_turn \nollama live PASS spawned_once spawns=1\nollama live PASS cancel Ok(())\nollama live PASS cancelled_event kinds=[\"cancelled\"]\nollama live PASS grants_cleared_after_cancel \nollama live PASS cancel_twice_rejected Err(Invalid)\nollama live PASS resume_rejected_when_unsupported Err(Invalid)\nollama live SUITE FAIL\n---\nollama live PASS start_session Ok(\"ollama-0000445c\")\nollama live PASS grants_active_after_start \nollama live PASS send Ok(())\nollama live PASS no_protocol_drift kinds=[\"error\", \"turn_done\"]\nollama live FAIL text_event kinds=[\"error\", \"turn_done\"]\nollama live PASS turn_done_last kinds=[\"error\", \"turn_done\"]\nollama live FAIL no_error_event kinds=[\"error\", \"turn_done\"]\nollama live PASS grants_cleared_after_turn \nollama live PASS spawned_once spawns=1\nollama live PASS cancel Ok(())\nollama live PASS cancelled_event kinds=[\"cancelled\"]\nollama live PASS grants_cleared_after_cancel \nollama live PASS cancel_twice_rejected Err(Invalid)\nollama live PASS resume_rejected_when_unsupported Err(Invalid)\nollama live SUITE FAIL",
+    "perf_smoke": "perf smoke: plan.py validate 0.06s (budget 30s)\nperf smoke: plan.py validate 0.04s (budget 30s)\nperf smoke: plan.py validate 0.04s (budget 30s)",
+    "P31": "\nCHECKS: FAIL\n\nchecks failed: the task stays claimed by you. Fix it and submit again, or `release S01`.\n\n$ devloop run --executor sim --max 3 --die-after 2 -> 0\nS01  claimed        attempts=2 last=manual:agent-b/0m \nexecutors usable: opencode, claude, codex, agy, agy-claude | free disk 319 GB | summary: claimed=1, open=7\n\n$ devloop run --executor sim --max 3 -> 0\nS01  claimed        attempts=2 last=manual:agent-b/0m \nexecutors usable: opencode, claude, codex, agy, agy-claude | free disk 319 GB | summary: claimed=1, open=7\n\n\nTraceback (most recent call last):\n  File \"/Users/owner/Developer/KNOBLER-wt/T92/scripts/devloop.py\", line 1814, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/Users/owner/Developer/KNOBLER-wt/T92/scripts/devloop.py\", line 1806, in main\n    return selftest(live=\"--live\" in args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/owner/Developer/KNOBLER-wt/T92/scripts/devloop.py\", line 1626, in selftest\n    os.makedirs(STATE_DIR, exist_ok=True)\n  File \"<frozen os>\", line 226, in makedirs\nPermissionError: [Errno 1] Operation not permitted: '/Users/owner/Developer/KNOBLER-wt/T92/.knobler-dev'",
+    "P33": "ℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3155.557709\n✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (3.325583ms)\n✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.400458ms)\n✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.32625ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 47.711833\nci: ok   web test (4s)\n100 tasks (67 done), 103 requirements, 17 agents, 0 errors\nci: ok   plan validate (0s)\nlibintl scan: 13 binaries\nci: ok   libintl scan (REL-06) (1s)\nci: ok   libintl scan selftest (1s)\nci: PASS in 101s (--fast)\n---\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3110.906041\n✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (3.542833ms)\n✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.413667ms)\n✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.346416ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.1525\nci: ok   web test (4s)\n100 tasks (67 done), 103 requirements, 17 agents, 0 errors\nci: ok   plan validate (0s)\nlibintl scan: 13 binaries\nci: ok   libintl scan (REL-06) (1s)\nci: ok   libintl scan selftest (1s)\nci: PASS in 102s (--fast)\n---\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3120.329083\n✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (3.449041ms)\n✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.396708ms)\n✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.31625ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 48.549875\nci: ok   web test (4s)\n100 tasks (67 done), 103 requirements, 17 agents, 0 errors\nci: ok   plan validate (0s)\nlibintl scan: 13 binaries\nci: ok   libintl scan (REL-06) (1s)\nci: ok   libintl scan selftest (2s)\nci: PASS in 101s (--fast)"
+  },
+  "errors": [],
+  "perf_smoke": {
+    "unit": "s",
+    "conditions": "scripts/perf_smoke.py, plan.py validate, budget 30s",
+    "phases": {
+      "validate": {
+        "reps": 3,
+        "samples": 3,
+        "median": 0.0642715839999255,
+        "rep_medians": [
+          0.07772008399979313,
+          0.06370433299980505,
+          0.0642715839999255
+        ],
+        "p95": 0.07772008399979313,
+        "min": 0.06370433299980505,
+        "max": 0.07772008399979313
+      }
+    }
+  },
+  "tool_failures": {
+    "ps": "PermissionError: [Errno 1] Operation not permitted: 'ps'"
+  }
+}

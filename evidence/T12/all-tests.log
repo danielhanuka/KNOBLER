@@ -1,0 +1,22 @@
+   Compiling knobler-store v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T12/crates/knobler-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T12//knobler-T12-target/debug/build/knobler-store/6d3935ed43a0441e/out/knobler_store-6d3935ed43a0441e)
+
+running 8 tests
+test tests::crash_writer_child ... ok
+test tests::sqlite_build_evidence ... ok
+test tests::sqlite_full_rolls_back ... ok
+test tests::audit_detects_row_tampering ... ok
+test tests::hebrew_index_rebuild_and_scope ... ok
+test tests::core06_export_restore_round_trip ... ok
+test tests::fifty_seeded_sigkill_trials ... ok
+test tests::large_output_survives_export_restore_and_replay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.73s
+
+   Doc-tests knobler_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

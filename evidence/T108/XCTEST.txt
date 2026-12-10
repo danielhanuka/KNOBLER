@@ -1,0 +1,135 @@
+=== T108 direct XCTest run 1 ===
+Test Suite 'All tests' started at 2026-12-10 00:19:19.769.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 00:19:19.770.
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 00:19:19.770.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' passed (1.765 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.392 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.376 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' passed (3.450 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 00:19:26.753.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 6.982 (6.983) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 00:19:26.755.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.263 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.000 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 00:19:27.019.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.263 (0.264) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 00:19:27.019.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.245 (7.249) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:19:27.019.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.245 (7.249) seconds
+=== T108 direct XCTest run 2 ===
+Test Suite 'All tests' started at 2026-12-10 00:19:27.097.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 00:19:27.098.
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 00:19:27.098.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' passed (1.743 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.407 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.355 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' passed (3.226 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 00:19:33.830.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 6.732 (6.732) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 00:19:33.830.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.257 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.001 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 00:19:34.089.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.258 (0.258) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 00:19:34.089.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 6.990 (6.991) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:19:34.089.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 6.990 (6.991) seconds
+=== T108 direct XCTest run 3 ===
+Test Suite 'All tests' started at 2026-12-10 00:19:34.167.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 00:19:34.168.
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 00:19:34.168.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' passed (1.737 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.412 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.332 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' passed (3.402 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 00:19:41.052.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 6.883 (6.884) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 00:19:41.052.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.270 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.001 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 00:19:41.323.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.271 (0.271) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 00:19:41.323.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.154 (7.155) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:19:41.323.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.154 (7.155) seconds
+=== T108 direct XCTest run 4 ===
+Test Suite 'All tests' started at 2026-12-10 00:19:41.399.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 00:19:41.400.
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 00:19:41.400.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' passed (1.765 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.389 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.437 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' passed (3.437 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 00:19:48.429.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 7.028 (7.029) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 00:19:48.429.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.257 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.001 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.003 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 00:19:48.691.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.261 (0.262) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 00:19:48.691.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.289 (7.291) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:19:48.692.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.289 (7.292) seconds
+=== T108 direct XCTest run 5 ===
+Test Suite 'All tests' started at 2026-12-10 00:19:48.819.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 00:19:48.820.
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 00:19:48.820.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' passed (1.873 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.400 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.436 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' passed (3.532 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 00:19:56.063.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 7.241 (7.243) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 00:19:56.063.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.273 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.001 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 00:19:56.337.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.274 (0.274) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 00:19:56.337.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.515 (7.517) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:19:56.337.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.515 (7.519) seconds

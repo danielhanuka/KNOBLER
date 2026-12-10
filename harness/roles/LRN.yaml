@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: LRN
+version: "1.0.0"
+name: Learning
+tier: build
+purpose: Compounding loop, evals, router stats, Academy, tech intelligence
+capability_set: capabilities/LRN.yaml
+activation_skill: lrn
+contract_test: role-lrn-contract
+inputs:
+  - verified_outcomes
+  - eval_results
+  - router_statistics
+outputs:
+  - evaluation_report
+  - learning_proposal
+  - promotion_request
+required_gates:
+  - role_contract_test_passed
+  - holdout_eval
+  - independent_review
+  - owner_promotion_approval

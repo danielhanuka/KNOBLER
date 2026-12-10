@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: LRN
+role_id: LRN
+version: "1.0.0"
+capabilities:
+  - evaluate
+  - propose
+  - promote

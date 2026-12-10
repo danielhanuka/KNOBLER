@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "fixtures": [
+    {
+      "id": "plain",
+      "surface": "chat",
+      "logical": "שלום עולם",
+      "direction": "rtl",
+      "visual": "Words read from the right edge in sentence order.",
+      "copy_utf8_hex": "d7a9d79cd795d79d20d7a2d795d79cd79d",
+      "isolates": []
+    },
+    {
+      "id": "niqqud",
+      "surface": "chat",
+      "logical": "שָׁלוֹם",
+      "direction": "rtl",
+      "visual": "Each combining mark stays attached to its base letter.",
+      "copy_utf8_hex": "d7a9d6b8d781d79cd795d6b9d79d",
+      "isolates": [],
+      "search_queries": [
+        "שלום"
+      ]
+    },
+    {
+      "id": "cantillation",
+      "surface": "chat",
+      "logical": "בְּרֵאשִׁ֖ית",
+      "direction": "rtl",
+      "visual": "Vowels and the cantillation mark stay attached to their base letters.",
+      "copy_utf8_hex": "d791d6b0d6bcd7a8d6b5d790d7a9d6b4d781d696d799d7aa",
+      "isolates": [],
+      "search_queries": [
+        "בראשית"
+      ]
+    },
+    {
+      "id": "final-letters",
+      "surface": "chat",
+      "logical": "מלך שלום ענן חוף עץ",
+      "direction": "rtl",
+      "visual": "All five final forms remain visible.",
+      "copy_utf8_hex": "d79ed79cd79a20d7a9d79cd795d79d20d7a2d7a0d79f20d797d795d7a320d7a2d7a5",
+      "isolates": [],
+      "search_queries": [
+        "מלכ שלומ עננ חופ עצ"
+      ]
+    },
+    {
+      "id": "prefixes",
+      "surface": "chat",
+      "logical": "ושלום השלום בשלום כשלום לשלום משלום ששלום",
+      "direction": "rtl",
+      "visual": "All seven prefixes remain attached to their respective words.",
+      "copy_utf8_hex": "d795d7a9d79cd795d79d20d794d7a9d79cd795d79d20d791d7a9d79cd795d79d20d79bd7a9d79cd795d79d20d79cd7a9d79cd795d79d20d79ed7a9d79cd795d79d20d7a9d7a9d79cd795d79d",
+      "isolates": [],
+      "search_queries": [
+        "שלום"
+      ]
+    },
+    {
+      "id": "path",
+      "surface": "chat",
+      "logical": "נפתח הקובץ (src/שלום/main.ts).",
+      "direction": "rtl",
+      "visual": "Path segments follow slash order left to right inside the parentheses. The final period is at the left edge.",
+      "copy_utf8_hex": "d7a0d7a4d7aad79720d794d7a7d795d791d7a520287372632fd7a9d79cd795d79d2f6d61696e2e7473292e",
+      "isolates": [
+        {
+          "start_utf8": 21,
+          "end_utf8": 41
+        }
+      ]
+    },
+    {
+      "id": "url",
+      "surface": "chat",
+      "logical": "קישור: https://example.test/a?q=1&lang=he.",
+      "direction": "rtl",
+      "visual": "URL starts with https on its left, and the sentence period follows the isolated URL.",
+      "copy_utf8_hex": "d7a7d799d7a9d795d7a83a2068747470733a2f2f6578616d706c652e746573742f613f713d31266c616e673d68652e",
+      "isolates": [
+        {
+          "start_utf8": 12,
+          "end_utf8": 46
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "surface": "chat",
+      "logical": "הגרסה v1.2.3 זמינה.",
+      "direction": "rtl",
+      "visual": "The version reads v1.2.3 left to right within the Hebrew sentence.",
+      "copy_utf8_hex": "d794d792d7a8d7a1d7942076312e322e3320d796d79ed799d7a0d7942e",
+      "isolates": [
+        {
+          "start_utf8": 11,
+          "end_utf8": 17
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "surface": "chat",
+      "logical": "המודל (Codex CLI) זמין.",
+      "direction": "rtl",
+      "visual": "Codex precedes CLI left to right inside the parentheses.",
+      "copy_utf8_hex": "d794d79ed795d793d79c2028436f64657820434c492920d796d79ed799d79f2e",
+      "isolates": [
+        {
+          "start_utf8": 12,
+          "end_utf8": 21
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "surface": "chat",
+      "logical": "הפקודה: git diff -- src/שלום.ts",
+      "direction": "rtl",
+      "visual": "git is at the left of the command and the path follows --.",
+      "copy_utf8_hex": "d794d7a4d7a7d795d793d7943a206769742064696666202d2d207372632fd7a9d79cd795d79d2e7473",
+      "isolates": [
+        {
+          "start_utf8": 14,
+          "end_utf8": 41
+        }
+      ]
+    },
+    {
+      "id": "english-first",
+      "surface": "chat",
+      "logical": "Build completed (הבדיקה הסתיימה).",
+      "direction": "ltr",
+      "visual": "Build starts at the left. The Hebrew run reads right to left inside the parentheses.",
+      "copy_utf8_hex": "4275696c6420636f6d706c657465642028d794d791d793d799d7a7d79420d794d7a1d7aad799d799d79ed794292e",
+      "isolates": []
+    },
+    {
+      "id": "digit-first",
+      "surface": "chat",
+      "logical": "42 בדיקות הושלמו.",
+      "direction": "rtl",
+      "visual": "Hebrew sets the paragraph direction. The digits read 42 left to right.",
+      "copy_utf8_hex": "343220d791d793d799d7a7d795d7aa20d794d795d7a9d79cd79ed7952e",
+      "isolates": []
+    },
+    {
+      "id": "nested",
+      "surface": "chat",
+      "logical": "נכתב: ״הערך [\"build_id\"] נשמר״.",
+      "direction": "rtl",
+      "visual": "Outer quotes enclose the Hebrew quotation. The inner quotes and brackets enclose build_id.",
+      "copy_utf8_hex": "d7a0d79bd7aad7913a20d7b4d794d7a2d7a8d79a205b226275696c645f6964225d20d7a0d7a9d79ed7a8d7b42e",
+      "isolates": [
+        {
+          "start_utf8": 23,
+          "end_utf8": 31
+        }
+      ]
+    },
+    {
+      "id": "bullet-list",
+      "surface": "list",
+      "logical": "• בדיקה (build_id)\n• Build completed",
+      "direction": [
+        "rtl",
+        "ltr"
+      ],
+      "visual": "The Hebrew item starts at the right and the English item starts at the left.",
+      "copy_utf8_hex": "e280a220d791d793d799d7a7d79420286275696c645f6964290ae280a2204275696c6420636f6d706c65746564",
+      "isolates": [
+        {
+          "start_utf8": 16,
+          "end_utf8": 24
+        }
+      ]
+    },
+    {
+      "id": "numbered-list",
+      "surface": "list",
+      "logical": "1. תיקון\n2. Run tests",
+      "direction": [
+        "rtl",
+        "ltr"
+      ],
+      "visual": "The markers follow item direction. The digits remain Western.",
+      "copy_utf8_hex": "312e20d7aad799d7a7d795d79f0a322e2052756e207465737473",
+      "isolates": []
+    },
+    {
+      "id": "table",
+      "surface": "table",
+      "logical": "שם\tStatus\nבדיקה\tReady",
+      "direction": [
+        [
+          "rtl",
+          "ltr"
+        ],
+        [
+          "rtl",
+          "ltr"
+        ]
+      ],
+      "visual": "The first column is at the right in RTL chrome. Each cell takes its own direction.",
+      "copy_utf8_hex": "d7a9d79d095374617475730ad791d793d799d7a7d794095265616479",
+      "isolates": []
+    },
+    {
+      "id": "code",
+      "surface": "code",
+      "logical": "// הערה\nconst greeting = \"שלום\";\n",
+      "direction": "ltr",
+      "visual": "Comment marker and const begin at the left. The Hebrew runs read right to left.",
+      "copy_utf8_hex": "2f2f20d794d7a2d7a8d7940a636f6e7374206772656574696e67203d2022d7a9d79cd795d79d223b0a",
+      "isolates": []
+    },
+    {
+      "id": "diff",
+      "surface": "diff",
+      "logical": "--- a/שלום.js\n+++ b/שלום.js\n@@ -1 +1 @@\n-const value = \"ישן\";\n+const value = \"חדש\";\n",
+      "direction": "ltr",
+      "visual": "Diff markers and hunk header start at the left. The changed lines keep their source order.",
+      "copy_utf8_hex": "2d2d2d20612fd7a9d79cd795d79d2e6a730a2b2b2b20622fd7a9d79cd795d79d2e6a730a4040202d31202b312040400a2d636f6e73742076616c7565203d2022d799d7a9d79f223b0a2b636f6e73742076616c7565203d2022d797d793d7a9223b0a",
+      "isolates": []
+    },
+    {
+      "id": "terminal",
+      "surface": "terminal",
+      "logical": "כתוב: שלום.txt\nexit 0\n",
+      "direction": "ltr",
+      "visual": "Both lines are left-aligned, the file name is green and exit 0 reads left to right.",
+      "copy_utf8_hex": "d79bd7aad795d7913a20d7a9d79cd795d79d2e7478740a6578697420300a",
+      "isolates": [],
+      "terminal_input": "כתוב: \u001b[32mשלום.txt\u001b[0m\nexit 0\n"
+    },
+    {
+      "id": "identifier",
+      "surface": "chat",
+      "logical": "מזהה: build_identifier_with_no_break_points_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ.",
+      "direction": "rtl",
+      "visual": "The identifier reads left to right. Wrapping or scrolling preserves character order.",
+      "copy_utf8_hex": "d79ed796d794d7943a206275696c645f6964656e7469666965725f776974685f6e6f5f627265616b5f706f696e74735f303132333435363738395f4142434445464748494a4b4c4d4e4f505152535455565758595a2e",
+      "isolates": [
+        {
+          "start_utf8": 10,
+          "end_utf8": 85
+        }
+      ]
+    },
+    {
+      "id": "emoji",
+      "surface": "chat",
+      "logical": "הבדיקה עברה 👩🏽‍💻 ✅.",
+      "direction": "rtl",
+      "visual": "The technologist emoji stays a single grapheme and the check mark remains a separate glyph.",
+      "copy_utf8_hex": "d794d791d793d799d7a7d79420d7a2d791d7a8d79420f09f91a9f09f8fbde2808df09f92bb20e29c852e",
+      "isolates": []
+    },
+    {
+      "id": "date-currency",
+      "surface": "chat",
+      "logical": "בתאריך 2026-12-06 נשמר סכום של 1,234.50 ₪.",
+      "direction": "rtl",
+      "visual": "The ISO date and decimal amount read left to right with the currency symbol attached.",
+      "copy_utf8_hex": "d791d7aad790d7a8d799d79a20323032362d31322d303620d7a0d7a9d79ed7a820d7a1d79bd795d79d20d7a9d79c20312c3233342e353020e282aa2e",
+      "isolates": [
+        {
+          "start_utf8": 13,
+          "end_utf8": 23
+        },
+        {
+          "start_utf8": 47,
+          "end_utf8": 59
+        }
+      ]
+    }
+  ]
+}

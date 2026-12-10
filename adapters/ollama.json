@@ -1,0 +1,25 @@
+{
+ "id": "ollama",
+ "vendor": "Ollama (local runtime)",
+ "binary": "ollama",
+ "version_argv": ["ollama", "--version"],
+ "transport": "headless-json",
+ "stream": "text-lines",
+ "start_argv": ["ollama", "run", "{model}", "--nowordwrap", "{prompt}"],
+ "tools": [],
+ "cancel": true,
+ "auth_modes": ["none"],
+ "billing": {
+  "path": "included",
+  "evidence": "Local runtime: inference runs on this machine against the loopback daemon 127.0.0.1:11434; no provider account, no metering.",
+  "evidence_at": "2026-12-06T00:00:00Z"
+ },
+ "quota_signatures": [],
+ "auth_signatures": [],
+ "env_strip": ["OLLAMA_HOST"],
+ "model_deny_suffixes": [":cloud", "-cloud"],
+ "session_store": [],
+ "credential_paths": [],
+ "endpoints": ["127.0.0.1"],
+ "live": "verified"
+}

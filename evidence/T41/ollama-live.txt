@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/compile.rs (crates/knobler-harness/target/debug/build/knobler-harness/d5d3c5c0ed0d374a/out/compile-d5d3c5c0ed0d374a)
+
+running 1 test
+receipt Receipt { executor: "ollama:qwen2.5-coder:1.5b", billing: "included", cli_version: "ollama version is 0.40.21", spawns: 1 }
+answer KN-SKILL-7421
+test live_ollama_follows_the_compiled_skill ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.15s
+

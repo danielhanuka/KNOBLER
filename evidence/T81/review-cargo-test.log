@@ -1,0 +1,69 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/lib.rs (target/debug/build/knobler-learn/5ccafdb7e8c58fbf/out/knobler_learn-5ccafdb7e8c58fbf)
+
+running 2 tests
+test tests::crate_links ... ok
+test evals::guard::tests::sensitive_classification_covers_named_guards_without_aggregate_false_positive ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/academy.rs (target/debug/build/knobler-learn/71e25087a0a85047/out/academy-71e25087a0a85047)
+
+running 15 tests
+test exercise_errors_follow_hebrew_ux_rules ... ok
+test mastered_concepts_excluded_from_spaced_review_until_weakened ... ok
+test cited_values_are_isolated_and_whole_text_cited_and_no_stale_cache ... ok
+test mastered_concepts_stop_being_explained_unless_asked ... ok
+test any_event_yields_three_hebrew_explanations_citing_it ... ok
+test hebrew_corpus_fixtures_preserve_bytes_isolates_and_roundtrip_store ... ok
+test spaced_review_offers_weak_concepts_when_due ... ok
+test store_rejects_corrupt_data_preserves_cr_and_respects_toggle ... ok
+test unmatched_event_yields_three_distinct_hebrew_depths ... ok
+test sandbox_refuses_to_replace_a_non_sandbox_directory ... ok
+test toggle_hides_all_teaching_but_keeps_data ... ok
+test run_exercise_cleans_up_sandbox_on_error ... ok
+test sandbox_cannot_escape_or_sit_in_a_repo ... ok
+test exercise_runs_in_disposable_project_and_progress_persists ... ok
+test builtin_exercises_cover_all_concepts_and_leave_no_sandbox_behind ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/compounding.rs (target/debug/build/knobler-learn/d3165b6fc8d3d6be/out/compounding-d3165b6fc8d3d6be)
+
+running 8 tests
+test validation_fails_closed_on_missing_evidence_and_empty_inputs ... ok
+test hebrew_summary_isolates_values_and_raw_bytes_stay_clean ... ok
+test repeated_plan_revision_request_drafts_policy_rule_with_guard_flag ... ok
+test real_knobler_gates_failure_logs_feed_compounding_loop ... ok
+test approve_edit_idempotency_and_invalid_transitions ... ok
+test third_occurrence_updates_pending_proposal_without_duplicating ... ok
+test declined_signature_stays_suppressed_until_new_evidence_appears ... ok
+test seeded_repeated_failure_and_seeded_repeated_rejection_each_yield_one_proposal_with_linked_evidence ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/evals.rs (target/debug/build/knobler-learn/2644e0317b4c3b0c/out/evals-2644e0317b4c3b0c)
+
+running 11 tests
+test corpus_exposes_only_golden_prompts_and_rejects_split_leaks ... ok
+test proposal_requires_changed_artifact_and_proposal_specific_isolation ... ok
+test metered_unknown_and_nonzero_cost_adapters_are_rejected_before_any_call ... ok
+test rollback_drill_is_mandatory_and_never_reuses_a_nonempty_store ... ok
+test sensitive_proposal_requires_explicit_owner_approval_not_canary_results ... ok
+test review_must_be_independent_and_comparison_cannot_be_replayed ... ok
+test holdout_tie_cannot_activate_even_with_passing_review_and_canary_history ... ok
+ACCEPT promoted=v2-candidate holdout=2/3 -> 3/3; golden=2/2 -> 2/2
+test holdout_win_cannot_hide_a_golden_regression ... ok
+ACCEPT rollback restored=v1-baseline artifact_sha256=sha256:ae53034b4738e49ba6216817523555da5c57190d23340742fa29c99fbd501b1b previous_bytes_identical=true
+test acceptance_promotion_requires_holdout_win_and_one_command_rollback_restores_prior_artifact ... ok
+test active_can_retire_after_fresh_review_and_rollback_still_restores_baseline ... ok
+test canary_is_bounded_and_shadow_never_changes_routing ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+   Doc-tests knobler_learn
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

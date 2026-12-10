@@ -1,0 +1,18 @@
+[package]
+name = "knobler-providers"
+description = "KNOBLER provider adapter kit: declarative manifests over shared out-of-process plumbing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+
+[dev-dependencies]
+knobler-provider-sim = { path = "sim" }
+knobler-store = { path = "../knobler-store" }
+
+[lints]
+workspace = true

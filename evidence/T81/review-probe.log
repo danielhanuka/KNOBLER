@@ -1,0 +1,16 @@
+[=========================> ] 45/46: t81-review-probe(bin)       ADVERSARY guard classification holds for policy, gates, budget, quota, evals, pairing, sandbox
+ADVERSARY holdout tie cannot activate rejected: invalid skill transition: candidate must beat baseline on holdout and not regress golden tasks
+ADVERSARY holdout loss cannot enter shadow rejected: invalid skill transition: candidate must beat baseline on holdout and not regress golden tasks
+ADVERSARY golden regression cannot advance rejected: invalid skill transition: candidate must beat baseline on holdout and not regress golden tasks
+ADVERSARY no forward transition before rollback drill rejected: rollback drill required: no verified drill matches the candidate and current baseline artifacts
+ADVERSARY draft cannot jump to active rejected: invalid skill transition: expected Canary before Active, found Draft
+ADVERSARY reviewer sharing executor or provider rejected: independent review required: reviewer executor and provider must both differ from the proposal author
+ADVERSARY reviewer sharing executor or provider rejected: independent review required: reviewer executor and provider must both differ from the proposal author
+ADVERSARY failed review cannot advance rejected: independent review required: review must pass, follow the comparison, match its target, and be unused
+ADVERSARY metered adapter is rejected before any call rejected: eval adapter error: adapter `metered` is not a sim or declared zero-cost eligible adapter
+ADVERSARY policy path plus holdout win still needs owner approval rejected: owner approval required: proposal `proposal-safe-rust-2` touches guarded code; canary/eval results alone cannot promote it
+ADVERSARY owner approval unblocks a policy proposal; canary results alone do not
+ADVERSARY canary hit rate at 1000bp over 20000 tasks: 2186 (0.1093)
+ADVERSARY rollback restored 38 bytes identical to the seeded baseline (hebrew prefix kept)
+ADVERSARY note: activate trusts the corpus digest recorded at eval time (sha256:052d65771cd2828385144562eac7a6ed5469c0126195720dc9be159a8bfdf2f2); it does not re-load evals/holdout.json
+PROBE ok

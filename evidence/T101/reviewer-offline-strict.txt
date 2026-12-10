@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/offline.rs (target/debug/build/knobler-providers/26ee199e70569ffd/out/offline-26ee199e70569ffd)
+
+running 1 test
+network reachable: true
+
+thread 'offline_scenario_on_the_local_model' (5578077) panicked at crates/knobler-providers/tests/offline.rs:202:9:
+disable the network and run again
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test offline_scenario_on_the_local_model ... FAILED
+
+failures:
+
+failures:
+    offline_scenario_on_the_local_model
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p knobler-providers --test offline`

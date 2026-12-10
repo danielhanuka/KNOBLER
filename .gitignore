@@ -1,0 +1,16 @@
+# KNOBLER
+.knobler-dev/
+__pycache__/
+target/
+node_modules/
+.build/
+DerivedData/
+*.xcuserstate
+.DS_Store
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+/apps/mac/Knobler.xcodeproj/
+/apps/ios/KnoblerIOS.xcodeproj/

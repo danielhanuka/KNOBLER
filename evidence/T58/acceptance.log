@@ -1,0 +1,41 @@
+T58 specs acceptance (MAC-09)
+CLAUSE PASS: registry install replaces the planned specs slot
+installed in place shortcut 8
+CLAUSE PASS: owner and agent edit the same plan with tracked changes
+owner=insertion agent=replacement working="# תוכנית הערה: בדיקה⏎⏎שלב ראשון: בניית הסביבה.⏎"
+CLAUSE PASS: inline review shows inserted and deleted runs in document order
+deleted=1 inserted=1
+CLAUSE PASS: accept folds a change in; reject leaves the base untouched
+rejected=agent accepted=owner held_retry=admitted_and_stale_surfaced all=true
+CLAUSE PASS: mermaid fence is detected and prose stays byte-exact
+blocks=3 mermaid=1 nested=1 surface_blocks=4
+CLAUSE PASS: word diff and UTF-8 / bidi guards protect document bytes
+edits=1 guards=ok
+CLAUSE PASS: plan.revise payload carries document_id, base_revision, markdown and changes
+author=owner kind=insertion doc=spec-1
+CLAUSE PASS: Hebrew chrome has no bidi controls
+46 strings
+CLAUSE PASS: view and dictation bar construct and dictate into spec editor at caret
+view+dictation ok
+RESULT pass
+
+T58 voice acceptance (MAC-10)
+CLAUSE PASS: registry install replaces the planned voice slot
+installed in place shortcut 9
+CLAUSE PASS: dictated Hebrew with English terms lands at the caret
+caret=79 inserted="בדיקת ה-API על שרת web" scalar_snap=ok
+CLAUSE PASS: dictation is confirmed before sending and rejects bidi controls
+refused-then-sent sent="הסטטוס: עדכון סטטוס ל-done" bidi_rejected=ok
+CLAUSE PASS: cancel discards the transcript, stops the engine, and inserts nothing
+cancelled stopCount=1
+CLAUSE PASS: scripted engine feeds the session to pending confirmation
+pending="מחברים את ה-API ל-daemon"
+CLAUSE PASS: English terms are isolated without touching bytes
+plain_ranges=2 mixed_ranges=3
+CLAUSE PASS: Hebrew chrome has no bidi controls
+34 strings
+CLAUSE PASS: view and targets construct cleanly and send preserves draft on failure
+view ok default=AppleSpeechRecognizer draft_preserved=true
+RESULT pass
+
+T58 harness RESULT pass

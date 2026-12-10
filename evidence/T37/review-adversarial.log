@@ -1,0 +1,14 @@
+deterministic_signatures=false count=64 first=6bc22347107b86360227d5190662d69d0b9df7f15189f4b6588e6f321cb495d2a2a536640dcffc28a178d7d0249fab1a5eb3b47c00276780257ff1fe79065c09
+failed_send first=rejected(KnoblerMac.ApprovalVerifyError.invalid) second=approved(KnoblerMac.ApprovalProof(planDigest: 32 bytes, revision: 3, expiresAt: 1700000120, deviceId: "mac-menubar", biometric: true, signature: Optional(64 bytes), secureEnclaveSignature: Optional(64 bytes))) calls=["plan.approve", "plan.approve"] signCount=2
+mutated_expiry=failure(KnoblerMac.ApprovalVerifyError.badSignature)
+revision_mismatch=failure(KnoblerMac.ApprovalVerifyError.stale)
+mutated_device=failure(KnoblerMac.ApprovalVerifyError.badSignature)
+wrong_notification digest=3131313131313131313131313131313131313131313131313131313131313131 other=3232323232323232323232323232323232323232323232323232323232323232 commands=1
+second_approve first=approved(KnoblerMac.ApprovalProof(planDigest: 32 bytes, revision: 8, expiresAt: 1700000120, deviceId: "mac-menubar", biometric: true, signature: Optional(64 bytes), secureEnclaveSignature: Optional(64 bytes))) second=rejected(KnoblerMac.ApprovalVerifyError.invalid) commands=1 signs=1
+approve_result outcome=rejected(KnoblerMac.ApprovalVerifyError.invalid) signs=0 commands=0
+expiry_boundary before=approved(KnoblerMac.ApprovalProof(planDigest: 32 bytes, revision: 1, expiresAt: 1700000030, deviceId: "mac-menubar", biometric: true, signature: Optional(64 bytes), secureEnclaveSignature: Optional(64 bytes))) at=rejected(KnoblerMac.ApprovalVerifyError.expired) signs_at=0
+expiry_during_biometric outcome=approved(KnoblerMac.ApprovalProof(planDigest: 32 bytes, revision: 2, expiresAt: 1700000050, deviceId: "mac-menubar", biometric: true, signature: Optional(64 bytes), secureEnclaveSignature: Optional(64 bytes))) clock=1700000500 expires=1700000050 sent=1
+window_closed arrived=true active=true cancelled=false
+duplicate_seq posted=1
+nil_context key=biometricRequired keySigns=0 enclave=biometricRequired enclaveSigns=0
+swift_canon=4b4e4f424c45522073652d617070726f76616c207631000000000000000020abababababababababababababababababababababababababababababababab000000000000000800000000000000070000000000000008000000006553f100000000000000000b6d61632d6d656e75626172

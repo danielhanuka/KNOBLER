@@ -1,0 +1,270 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/main.rs (target/debug/build/kn/53ad78ea1d298060/out/kn-53ad78ea1d298060)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/debug/build/kn/f143059fca73ccb6/out/acceptance-f143059fca73ccb6)
+
+running 1 test
+test clients_reconnect_probes_fail_closed_and_doctor_names_faults ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.32s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-context/156edca1aeba7cc4/out/knobler_context-156edca1aeba7cc4)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-engine/4680bca8631b8d2f/out/knobler_engine-4680bca8631b8d2f)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-gates/6891ba1e1d5f2960/out/knobler_gates-6891ba1e1d5f2960)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/false_success.rs (target/debug/build/knobler-gates/0270bfaa5bbbd18f/out/false_success-0270bfaa5bbbd18f)
+
+running 1 test
+test ten_seeded_false_success_claims_produce_zero_done ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-harness/1389bf0874747e48/out/knobler_harness-1389bf0874747e48)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-learn/8dc3f3fee38c9b26/out/knobler_learn-8dc3f3fee38c9b26)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-manager/4ecf26d5e5fd3f86/out/knobler_manager-4ecf26d5e5fd3f86)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-memory/67ecf1ecf679d0e5/out/knobler_memory-67ecf1ecf679d0e5)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-policy/645e52d05b81119f/out/knobler_policy-645e52d05b81119f)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-projects/96b4937ec2b358fe/out/knobler_projects-96b4937ec2b358fe)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-proto/9a922394e4c3e728/out/knobler_proto-9a922394e4c3e728)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (target/debug/build/knobler-proto/401796f212a4a0a0/out/contracts-401796f212a4a0a0)
+
+running 4 tests
+test wire_integer_bounds ... ok
+test additive_optional_properties ... ok
+test stale_revision_idempotency_and_exact_replay ... ok
+test golden_contracts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-provider-sim/b386fa4d502cd0cb/out/knobler_provider_sim-b386fa4d502cd0cb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/replay.rs (target/debug/build/knobler-provider-sim/230d47ca1abc4dc9/out/replay-230d47ca1abc4dc9)
+
+running 2 tests
+test ten_false_claims_provide_failing_artifacts_without_done_events ... ok
+test all_seven_scenarios_replay_as_typed_events ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-providers/ef8f9986f4204261/out/knobler_providers-ef8f9986f4204261)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-sandbox/60a52c6100f2ab8d/out/knobler_sandbox-60a52c6100f2ab8d)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-store/058d3283d9924159/out/knobler_store-058d3283d9924159)
+
+running 7 tests
+test tests::crash_writer_child ... ok
+test tests::sqlite_build_evidence ... ok
+test tests::audit_detects_row_tampering ... ok
+test tests::sqlite_full_rolls_back ... ok
+test tests::hebrew_index_rebuild_and_scope ... ok
+Error: Invalid("crash probe parent exited")
+test tests::fifty_seeded_sigkill_trials ... ok
+test tests::large_output_survives_export_restore_and_replay ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.86s
+
+     Running unittests src/lib.rs (target/debug/build/knobler-workspace/2a06e7a9536865e6/out/knobler_workspace-2a06e7a9536865e6)
+
+running 1 test
+test tests::skeleton_links ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/knoblerd/4f352f4863296cf1/out/knoblerd-4f352f4863296cf1)
+
+running 2 tests
+test tests::plist_escapes_paths_and_names_the_service ... ok
+test tests::read_line_rejects_oversized_frames ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/knoblerd/cfa894bdc22ba929/out/knoblerd-cfa894bdc22ba929)
+
+running 3 tests
+test rpc::tests::adapter_probe_reports_seeded_faults ... ok
+test rpc::tests::unwired_families_are_refused_with_policy_denied ... ok
+test rpc::tests::web_sessions_expire_persist_hashed_and_stay_in_their_project ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/daemon.rs (target/debug/build/knoblerd/eb4281c14fcf0a97/out/daemon-eb4281c14fcf0a97)
+
+running 2 tests
+test prints_a_user_launch_agent ... ok
+test refuses_a_data_root_other_users_can_read ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_gates
+
+running 1 test
+test crates/knobler-gates/src/lib.rs - Run (line 27) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests knobler_harness
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_learn
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_manager
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_memory
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_policy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_projects
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_proto
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_provider_sim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_providers
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_sandbox
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knobler_workspace
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests knoblerd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,15 @@
+ci: ok   web build (1s)
+headless snapshots: 21 corpus fixtures, markdown CRLF, partial copy, 9 Hebrew errors; copy bytes match; bundle /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T66/knobler-surface
+✔ skeleton (0.294542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.43
+ci: ok   web test (0s)
+96 tasks (37 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+ci: FAIL in 68s (--fast)

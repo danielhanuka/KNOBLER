@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: INT
+role_id: INT
+version: "1.0.0"
+capabilities:
+  - isolate
+  - grant
+  - verify

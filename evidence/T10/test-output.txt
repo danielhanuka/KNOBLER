@@ -1,0 +1,26 @@
+$ CARGO_TARGET_DIR=$TMPDIR/knobler-t10-target cargo test -p knobler-engine --offline -- --test-threads=8 --nocapture
+exit 0
+
+unit: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  tests::accept_completes_a_fenced_step_and_quiesce_cannot_reopen_it ... ok
+
+kill9: 50 trials, 82 SIGKILLs, 81 landed mid-DAG; no lost event, no duplicate step, chain intact
+kill9: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.16s
+
+outbox matrix: replays 20, reconciles 10, pauses 10, calls 35
+test seeded_windows_do_not_duplicate ... ok
+outbox: 50 trials, 50 SIGKILLs, before 17, after 17, unknown 16 (8 already had the effect); duplicate effects 0
+test fifty_trials_show_replay_or_outcome_unknown_without_duplicates ... ok
+outbox: test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.90s
+
+sim: 1000 seeds, 0 failing; totals Stats { inputs: 403555, starts: 17042, completions: 9827, crashes: 4989, stops: 12585, approval_timeouts: 240, approval_timeouts_approved: 0, loop_halts: 329, fenced_reports: 17148 }
+sim: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.25s
+
+stop: resume: 10 steps, 10 completions, 13 attempts started, 13 files
+stop: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+$ CARGO_TARGET_DIR=$TMPDIR/knobler-t10-target cargo clippy -p knobler-engine --offline --all-targets -- -D warnings
+exit 0
+
+$ python3 scripts/plan.py scope T10
+9 files changed, 0 out of scope

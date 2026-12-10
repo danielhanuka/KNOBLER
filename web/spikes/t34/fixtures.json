@@ -1,0 +1,18 @@
+[
+  ["plain","שלום עולם","The two words read right to left."],
+  ["niqqud","שָׁלוֹם","Marks stay attached to their letters."],
+  ["final","מלך מים ענן אף עץ","The final forms stay at their word ends."],
+  ["prefixed","ובבית מהספר לשולחן","Prefixes stay attached to their words."],
+  ["inline","פתחו את src/שלום.swift, בקרו ב https://example.org/v2, והפעילו git status עם GPT-5 בגרסה 2.1.0.","The prose reads RTL. Path, URL, command, model and version are isolated LTR runs in the reading sample."],
+  ["english","Build failed — הקובץ חסר.","The paragraph starts on the left and the Hebrew phrase reads RTL."],
+  ["quotes","אמרו ״בדיקה (ראו [src/main.rs])״.","Nested delimiters enclose the intended spans."],
+  ["bullets","• כניסה\n• יציאה","Bullets are on the leading side in RTL prose."],
+  ["numbered","1. פתיחה\n2. סיום","Markers precede item text in reading order."],
+  ["table","| שם | מצב |\n| --- | --- |\n| שלום | תקין |","Headers precede their cells in reading order."],
+  ["code","// שלום\nconst greeting = 'שָׁלוֹם';","The code is LTR and left aligned. The comment and string contain RTL runs."],
+  ["diff","@@ -1 +1 @@\n-const name = 'ישן';\n+const name = 'חדש';","The diff markers remain at the left."],
+  ["terminal","\u001b[32mOK\u001b[0m  src/שלום.swift","OK renders green in the reading sample. Copy the source to verify ANSI bytes in the editor."],
+  ["identifier","workspaceSnapshotNavigationIdentifierWithoutBreaks0123456789","The identifier maintains ASCII order."],
+  ["emoji","נשמר ✅ קובץ 👩‍💻","Graphemes stay intact and attached to the intended runs."],
+  ["amount","בתאריך 2026-12-06 שולם ₪42.50.","The date and currency are isolated LTR runs in the reading sample."]
+]

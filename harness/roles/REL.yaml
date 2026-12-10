@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: REL
+version: "1.0.0"
+name: Release
+tier: build
+purpose: Repo scaffold, CI, toolchain, SBOM, signing, packaging, perf smoke
+capability_set: capabilities/REL.yaml
+activation_skill: rel
+contract_test: role-rel-contract
+inputs:
+  - verified_changes
+  - pinned_toolchain
+  - dependency_notices
+outputs:
+  - reproducible_build
+  - sbom
+  - signed_package
+required_gates:
+  - role_contract_test_passed
+  - release_tests
+  - license_audit
+  - performance_smoke

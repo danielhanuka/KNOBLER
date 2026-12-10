@@ -1,0 +1,28 @@
+SwiftTerm checkout: ec2cb009ad72ff56ef7046c5977278ea674f4f85
+built: SwiftTerm KnoblerKit KnoblerMac Knobler
+✔ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" passed after 0.003 seconds.
+✔ Test "a symlinked directory and a symlinked file cannot be read" passed after 0.020 seconds.
+✔ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" passed after 0.027 seconds.
+✔ Test "writes through a symlink are refused and nothing lands outside" passed after 0.027 seconds.
+✔ Test "a link target that climbs out through another link is refused" passed after 0.032 seconds.
+✔ Test "a dangling directory link that points outside, and a link loop, are refused" passed after 0.043 seconds.
+✔ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" passed after 0.067 seconds.
+✔ Suite "HEB-01 Mac RTL and String Audit" passed after 0.078 seconds.
+✔ Test "ordinary files and new files inside the project still work" passed after 0.077 seconds.
+✔ Suite "Workspace confinement (T95: symlink escape from T54 review)" passed after 0.085 seconds.
+✔ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" passed after 0.991 seconds.
+✔ Test "Dynamic registration replaces planned slots in place and supports new modules" passed after 1.001 seconds.
+✔ Test "without a connection the command fails closed with Hebrew catalog copy" passed after 1.013 seconds.
+✔ Suite "Mac Feature-Module Registry" passed after 1.017 seconds.
+✔ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" passed after 1.136 seconds.
+✔ Suite "Activity commands through ManagerController (T95)" passed after 1.144 seconds.
+✔ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" passed after 1.221 seconds.
+✔ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" passed after 1.224 seconds.
+✔ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 1.287 seconds.
+✔ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.219 seconds.
+✔ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" passed after 0.192 seconds.
+✔ Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.015 seconds.
+✔ Test "terminal program cannot read or write the clipboard or open links" passed after 0.001 seconds.
+✔ Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.008 seconds.
+✔ Suite "T53 terminal pane" passed after 1.743 seconds.
+✔ Test run with 19 tests in 6 suites passed after 1.755 seconds.

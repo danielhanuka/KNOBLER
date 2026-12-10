@@ -1,0 +1,10 @@
+Darwin <host>.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:21 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6030 arm64
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+19327352832
+Mac15,6
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+deac64468463686002bf3fe54b6139ee2e5b73a1
+6db7aa1baa4527c793e8b3c6db6e219f548fc291

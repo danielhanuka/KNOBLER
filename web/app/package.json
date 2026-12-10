@@ -1,0 +1,12 @@
+{
+  "name": "@knobler/app",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node --check src/index.js && node --check src/kcp-client.js && node --check src/tab-reuse.js && node --check src/projection.js && node --check src/host.js && node --check src/boot.js && node --check src/ide.js && node --check src/board.js && node --check src/workspace.js && node --check src/link.js && node --check src/serve.js && node --check src/project-picker.js && node --check picker.test.js && node --check browser.mjs && node --check ide.test.js && node --check ide-logic.test.js && node --check picker.browser.test.js && node --check picker.live.test.js",
+    "test": "node --test client.test.js picker.test.js picker.live.test.js ide-logic.test.js skeleton.test.js",
+    "test:browser": "node --test ide.test.js picker.browser.test.js"
+  }
+}

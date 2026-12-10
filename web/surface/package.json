@@ -1,0 +1,16 @@
+{
+  "name": "@knobler/surface",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --emit",
+    "test": "node test/run.mjs && node test/workspace.mjs && node academy/test/academy.mjs"
+  },
+  "exports": {
+    ".": "./dist/surface.js",
+    "./surface.css": "./dist/surface.css",
+    "./codemirror.js": "./dist/codemirror.js"
+  }
+}

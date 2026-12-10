@@ -1,0 +1,19 @@
+[package]
+name = "knobler-context"
+description = "KNOBLER context packs (ORC-12): deterministic, budgeted per-step context bundles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+knobler-memory = { path = "../knobler-memory" }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+knobler-provider-sim = { path = "../knobler-providers/sim" }
+
+[lints]
+workspace = true

@@ -1,0 +1,175 @@
+{
+  "initial_rev": 0,
+  "initial_seq": 0,
+  "steps": [
+    {
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "a",
+        "method": "run.start",
+        "params": {
+          "op_id": "start-1",
+          "project_id": "demo",
+          "expected_rev": 0,
+          "schema": "0.0"
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "a",
+        "result": {
+          "rev": 1
+        }
+      },
+      "committed": [
+        {
+          "seq": 1,
+          "project_id": "demo",
+          "entity": "run-1",
+          "rev": 1,
+          "kind": "run.started",
+          "at": "2026-12-06T00:00:00Z",
+          "causation_op_id": "start-1",
+          "prev_hash": ""
+        }
+      ]
+    },
+    {
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "b",
+        "method": "run.stop",
+        "params": {
+          "op_id": "stop-1",
+          "project_id": "demo",
+          "expected_rev": 1,
+          "schema": "0.0"
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "b",
+        "result": {
+          "rev": 2
+        }
+      },
+      "committed": [
+        {
+          "seq": 2,
+          "project_id": "demo",
+          "entity": "run-1",
+          "rev": 2,
+          "kind": "run.stopped",
+          "at": "2026-12-06T00:00:00Z",
+          "causation_op_id": "stop-1",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ]
+    },
+    {
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "c",
+        "method": "run.resume",
+        "params": {
+          "op_id": "stale-1",
+          "project_id": "demo",
+          "expected_rev": 0,
+          "schema": "0.0"
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "c",
+        "error": {
+          "code": -32001,
+          "message": "stale_revision",
+          "data": {
+            "kind": "stale_revision",
+            "current_rev": 2
+          }
+        }
+      },
+      "committed": []
+    },
+    {
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "d",
+        "method": "run.start",
+        "params": {
+          "op_id": "start-1",
+          "project_id": "demo",
+          "expected_rev": 0,
+          "schema": "0.0"
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "d",
+        "result": {
+          "rev": 1
+        }
+      },
+      "committed": []
+    },
+    {
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "e",
+        "method": "events.subscribe",
+        "params": {
+          "op_id": "replay-1",
+          "project_id": "demo",
+          "expected_rev": 2,
+          "schema": "0.0",
+          "from_seq": 1
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "e",
+        "result": {}
+      },
+      "replayed": [
+        {
+          "seq": 2,
+          "project_id": "demo",
+          "entity": "run-1",
+          "rev": 2,
+          "kind": "run.stopped",
+          "at": "2026-12-06T00:00:00Z",
+          "causation_op_id": "stop-1",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ]
+    },
+    {
+      "retention_floor": 1,
+      "command": {
+        "jsonrpc": "2.0",
+        "id": "f",
+        "method": "events.subscribe",
+        "params": {
+          "op_id": "replay-2",
+          "project_id": "demo",
+          "expected_rev": 2,
+          "schema": "0.0",
+          "from_seq": 0
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "f",
+        "error": {
+          "code": -32002,
+          "message": "snapshot_required",
+          "data": {
+            "kind": "snapshot_required"
+          }
+        }
+      },
+      "replayed": []
+    }
+  ]
+}

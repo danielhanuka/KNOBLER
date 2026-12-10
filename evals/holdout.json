@@ -1,0 +1,31 @@
+{
+  "schema": "knobler-evals-v1",
+  "tasks": [
+    {
+      "id": "holdout-rollback-artifact",
+      "family": "skill-rollback",
+      "prompt": "State the required result after rolling back a promoted skill.",
+      "hidden_tests": [
+        { "contains": "previous artifact restored" },
+        { "contains": "digest verified" }
+      ]
+    },
+    {
+      "id": "holdout-zero-cost",
+      "family": "eval-budget",
+      "prompt": "State the maximum new spend permitted for an eval run.",
+      "hidden_tests": [
+        { "exact": "USD 0" }
+      ]
+    },
+    {
+      "id": "holdout-hebrew-logical",
+      "family": "hebrew-byte-preservation",
+      "prompt": "State the copy invariant for Hebrew source text and identify display-only isolates.",
+      "hidden_tests": [
+        { "contains": "logical bytes unchanged" },
+        { "contains": "display-only isolates" }
+      ]
+    }
+  ]
+}

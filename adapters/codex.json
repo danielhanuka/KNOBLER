@@ -1,0 +1,38 @@
+{
+ "id": "codex",
+ "vendor": "OpenAI Codex CLI",
+ "binary": "codex",
+ "version_argv": ["codex", "--version"],
+ "transport": "headless-json",
+ "stream": "json-lines",
+ "start_argv": ["codex", "exec", "--json", "--skip-git-repo-check", "-m", "{model}", "{prompt}"],
+ "resume_argv": ["codex", "exec", "resume", "{session}", "{prompt}"],
+ "tools": ["shell", "apply_patch"],
+ "cancel": true,
+ "auth_modes": ["chatgpt-login"],
+ "billing": {
+  "path": "included",
+  "evidence": "ChatGPT sign-in plan usage (KNOBLER-3-UPSTREAM.md, Codex authentication). API-key variables are stripped so only the owner's login is used. Entitlement not checked live in the sandbox: owner confirms.",
+  "evidence_at": "2026-12-06T00:00:00Z"
+ },
+ "quota_signatures": ["usage limit", "rate limit", "limit reached", "quota"],
+ "auth_signatures": ["not logged in", "401 unauthorized", "token expired", "please log in"],
+ "kind_field": "type",
+ "event_map": {
+  "thread.started": "session",
+  "turn.started": "session",
+  "item.completed": "text",
+  "turn.completed": "turn_done",
+  "turn.failed": "error",
+  "error": "error"
+ },
+ "ignore_kinds": ["item.started", "item.updated"],
+ "error_kinds": ["turn.failed", "error"],
+ "text_paths": ["item.text", "error.message", "message"],
+ "session_path": "thread_id",
+ "env_strip": ["OPENAI_API_KEY", "CODEX_API_KEY"],
+ "session_store": [".codex/sessions"],
+ "credential_paths": [".codex/auth.json"],
+ "endpoints": ["chatgpt.com", "api.openai.com"],
+ "live": "unverified"
+}

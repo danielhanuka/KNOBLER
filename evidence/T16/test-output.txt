@@ -1,0 +1,40 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (tests/acceptance/target/debug/build/knobler-acceptance/621605091ad0edf1/out/knobler_acceptance-621605091ad0edf1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/orc05.rs (tests/acceptance/target/debug/build/knobler-acceptance/b94f9c638aec3e90/out/orc05-b94f9c638aec3e90)
+
+running 8 tests
+test package_name_is_stable ... ok
+test only_the_gate_runner_assigns_done ... ok
+test failure: test FAIL exit status: 7
+build failure: build FAIL exit status: 7
+lint failure: lint FAIL exit status: 7
+untracked scope escape: diff-scope FAIL change outside allowed paths
+10 seeded false-success claims, 0 DONE; evidence saved for each claim
+test ten_seeded_false_success_claims_produce_zero_done ... ok
+test same_provider_is_refused_when_two_are_eligible ... ok
+failing fixture: not DONE; evidence /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T16/knobler-t16-37975-1796532571796439000-4/failing-fixture.log; auditor provider ollama
+staged scope escape: diff-scope FAIL change outside allowed paths
+test failing_fixture_prevents_completion_and_saves_evidence ... ok
+test one_eligible_provider_may_audit ... ok
+missing performance measurements: perf-smoke DaemonColdStart Cold FAIL measurement unavailable
+test passing_fixture_reaches_done_and_records_auditor_provider ... ok
+p95 regression: perf-smoke DaemonColdStart Cold FAIL samples=[10, 10, 21] median=10 p95=21 limit=800000
+implementer acting as auditor: auditor-independence FAIL independent auditor required
+same provider when another is eligible: auditor-independence FAIL independent auditor required
+auditor rejects a false success: audit FAIL auditor rejected candidate
+10 adversarial false-success scenarios, 0 DONE; passing control reached DONE
+test adversarial_false_success_suite_yields_zero_done ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+   Doc-tests knobler_acceptance
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

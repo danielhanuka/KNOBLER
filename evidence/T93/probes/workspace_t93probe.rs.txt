@@ -1,0 +1,19 @@
+use knobler_workspace::confine;
+use std::os::unix::fs::symlink;
+#[test]
+fn probe() {
+    let b = std::env::temp_dir().join(format!("t93ws-{}", std::process::id()));
+    let proj = b.join("proj"); let out = b.join("outside");
+    std::fs::create_dir_all(&proj).unwrap(); std::fs::create_dir_all(&out).unwrap();
+    symlink(out.join("e.txt"), proj.join("dangling")).unwrap();
+    symlink("../outside/e2.txt", proj.join("rel")).unwrap();
+    symlink(proj.join("rel"), proj.join("chain")).unwrap();
+    symlink(&out, proj.join("dirl")).unwrap();
+    symlink("nonexist_dir", proj.join("dd")).unwrap(); // dangling inside -> fine?
+    symlink(b.join("outside2"), proj.join("dd2")).unwrap(); // dangling dir symlink to outside nonexistent
+    symlink("/etc/passwd", proj.join("abs")).unwrap();
+    for rel in ["dangling","rel","chain","dirl/new.txt","dd/x.txt","dd2/new/x.txt","abs","a/../../outside/z","../outside/z","/etc/hosts","sub/../ok.txt","a\0b","dirl/../x"] {
+        println!("CONF {:?} => {:?}", rel, confine(&proj, rel).map(|p| p.display().to_string()).map_err(|e| e.to_string()));
+    }
+    // TOCTOU-ish: symlink race not tested
+}

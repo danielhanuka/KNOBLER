@@ -1,0 +1,11 @@
+git diff --check: exit 0
+15 files changed, 0 out of scope
+ M evidence/T21/CHECKPOINT.md
+ M evidence/T21/REPORT.md
+ M tests/e2e/tests/daemon_clients.rs
+?? evidence/T21/clippy-attempt3.txt
+?? evidence/T21/environment-attempt3.txt
+?? evidence/T21/fmt-attempt3.txt
+?? evidence/T21/scope-attempt3.txt
+?? evidence/T21/test-output-attempt3.txt
+?? evidence/T21/workflow-probe-attempt3.txt

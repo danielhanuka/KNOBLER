@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "swiftpm": {
+    "h": {
+      "commit": "aa3626829160917d4378330617971977cbd78f5b",
+      "digest": "sha256:96c0c6c16d24c260ea1fe0762dada301caab50d8e6498f177a47cea87445c21f",
+      "digestSubject": "git archive --format=tar <commit>",
+      "license": "Apache-2.0",
+      "notice": "packaging/licenses/swiftpm-h-LICENSE",
+      "source": "https://github.com/rarestype/h",
+      "tag": "1.0.1"
+    },
+    "swift-argument-parser": {
+      "commit": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "digest": "sha256:7e164268443e3ab3423de69973113ce115ca2cc2a35d95f5849b752b301db291",
+      "digestSubject": "git archive --format=tar <commit>",
+      "license": "Apache-2.0",
+      "notice": "packaging/licenses/swiftpm-swift-argument-parser-LICENSE.txt",
+      "source": "https://github.com/apple/swift-argument-parser",
+      "tag": "1.8.2"
+    },
+    "swift-png": {
+      "commit": "2d17c6c51c098628574c0383f1119892655a73a2",
+      "digest": "sha256:269208be88c5516c42cc369332e5bff07ccd21725d320444d29db199c21a7f2e",
+      "digestSubject": "git archive --format=tar <commit>",
+      "license": "Apache-2.0",
+      "notice": "packaging/licenses/swiftpm-swift-png-LICENSE",
+      "source": "https://github.com/tayloraswift/swift-png",
+      "tag": "4.5.2"
+    },
+    "swiftterm": {
+      "commit": "ec2cb009ad72ff56ef7046c5977278ea674f4f85",
+      "digest": "sha256:b7fbc4abc00f44bdf97338eb6c8be77ff6af1079c983ecea847c71f95cf620f5",
+      "digestSubject": "git archive --format=tar <commit>",
+      "license": "MIT",
+      "notice": "packaging/licenses/swiftpm-swiftterm-LICENSE",
+      "source": "https://github.com/migueldeicaza/SwiftTerm.git",
+      "tag": "v1.99.5"
+    }
+  },
+  "vendoredNpm": {
+    "@codemirror/commands": {
+      "artifact": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.10.0.tgz",
+      "commit": "97194a642a26923fb8059efcb958d16f7da62905",
+      "digest": "sha256:f1a61b74f63ed4b6cef881e36d783130087006c445d33634cbac65408f1cb5be",
+      "digestSubject": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.10.0.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-2xUIc5mHXQzT16JnyOFkh8PvfeXuIut3pslWGfsGOhxP/lpgRm9HOl/mpzLErgt5mXDovqA0d11P21gofRLb9w==",
+      "notice": "packaging/licenses/npm--codemirror-commands-LICENSE",
+      "source": "https://github.com/codemirror/commands.git",
+      "tag": "6.10.0"
+    },
+    "@codemirror/language": {
+      "artifact": "https://registry.npmjs.org/@codemirror/language/-/language-6.13.1.tgz",
+      "commit": "21a38068286652eceb17d8e02da88cbed52f8263",
+      "digest": "sha256:e711ec28da046f6c163e777c5466d8ac805ee9ef5f51c511e8729c6789be7f83",
+      "digestSubject": "https://registry.npmjs.org/@codemirror/language/-/language-6.13.1.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==",
+      "notice": "packaging/licenses/npm--codemirror-language-LICENSE",
+      "source": "https://code.haverbeke.berlin/codemirror/language.git",
+      "tag": "6.13.1"
+    },
+    "@codemirror/state": {
+      "artifact": "https://registry.npmjs.org/@codemirror/state/-/state-6.7.6.tgz",
+      "commit": "651084c8a322b3a19b2bb3e00eee7d4a61d641af",
+      "digest": "sha256:91d75acc955ceeaf86af9396c11cda7694fe6222aac8427fa033d89eff5ac839",
+      "digestSubject": "https://registry.npmjs.org/@codemirror/state/-/state-6.7.6.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==",
+      "notice": "packaging/licenses/npm--codemirror-state-LICENSE",
+      "source": "https://code.haverbeke.berlin/codemirror/state.git",
+      "tag": "6.7.6"
+    },
+    "@codemirror/streamparser": {
+      "artifact": "https://registry.npmjs.org/@codemirror/streamparser/-/streamparser-6.0.0.tgz",
+      "commit": "e8750deb555c08c6b9cea9956daf748c23e3da92",
+      "digest": "sha256:b4888c5ab40350e7a1747d765948a8fa45cfd127c479dd4cdef8097046efe14a",
+      "digestSubject": "https://registry.npmjs.org/@codemirror/streamparser/-/streamparser-6.0.0.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==",
+      "notice": "packaging/licenses/npm--codemirror-streamparser-LICENSE",
+      "source": "https://code.haverbeke.berlin/codemirror/streamparser.git",
+      "tag": "untagged"
+    },
+    "@codemirror/view": {
+      "artifact": "https://registry.npmjs.org/@codemirror/view/-/view-6.38.6.tgz",
+      "commit": "05e9b6633b03f857178b1dd7f97739cea7cffd2e",
+      "digest": "sha256:1569dc5b617ae5f8081908c65b5d5fc05015d097fdab408f5e808e762d0f0241",
+      "digestSubject": "https://registry.npmjs.org/@codemirror/view/-/view-6.38.6.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-qiS0z1bKs5WOvHIAC0Cybmv4AJSkAXgX5aD6Mqd2epSLlVJsQl8NG23jCVouIgkh4All/mrbdsf2UOLFnJw0tw==",
+      "notice": "packaging/licenses/npm--codemirror-view-LICENSE",
+      "source": "https://github.com/codemirror/view.git",
+      "tag": "6.38.6"
+    },
+    "@lezer/common": {
+      "artifact": "https://registry.npmjs.org/@lezer/common/-/common-1.5.7.tgz",
+      "commit": "885cff0d1b1623eb4c684ae2dda0e14624cb4543",
+      "digest": "sha256:86538f2eddc95599553ee04b6d61eb757a144d35f97a981c945e71ba02befe2f",
+      "digestSubject": "https://registry.npmjs.org/@lezer/common/-/common-1.5.7.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==",
+      "notice": "packaging/licenses/npm--lezer-common-LICENSE",
+      "source": "https://code.haverbeke.berlin/lezer/common.git",
+      "tag": "1.5.7"
+    },
+    "@lezer/highlight": {
+      "artifact": "https://registry.npmjs.org/@lezer/highlight/-/highlight-1.2.5.tgz",
+      "commit": "411321ba47cffc8845e79e1a3c773e0bcaf8b5b5",
+      "digest": "sha256:e349eec1ff4382439c1e6286ae937e0203a8349c5192e2e133863391775ac7ff",
+      "digestSubject": "https://registry.npmjs.org/@lezer/highlight/-/highlight-1.2.5.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==",
+      "notice": "packaging/licenses/npm--lezer-highlight-LICENSE",
+      "source": "https://code.haverbeke.berlin/lezer/highlight.git",
+      "tag": "1.2.5"
+    },
+    "@lezer/lr": {
+      "artifact": "https://registry.npmjs.org/@lezer/lr/-/lr-1.4.13.tgz",
+      "commit": "df257eb65972a2eefef4c938108c6a0a5363eef5",
+      "digest": "sha256:07b262963f115d8a95569ba1a05d35f54ea712709e3505312b99a19f9d27c3a4",
+      "digestSubject": "https://registry.npmjs.org/@lezer/lr/-/lr-1.4.13.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==",
+      "notice": "packaging/licenses/npm--lezer-lr-LICENSE",
+      "source": "https://code.haverbeke.berlin/lezer/lr.git",
+      "tag": "1.4.13"
+    },
+    "@marijn/find-cluster-break": {
+      "artifact": "https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.4.tgz",
+      "commit": "098961685c964055851434a40cbffb815057cc06",
+      "digest": "sha256:5d12b770b64d46632c84fcd18e1d4c09f195ed0f5dbc71f94a41f0af333eaeae",
+      "digestSubject": "https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.4.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==",
+      "notice": "packaging/licenses/npm--marijn-find-cluster-break-LICENSE",
+      "source": "https://code.haverbeke.berlin/marijn/find-cluster-break.git",
+      "tag": "1.0.4"
+    },
+    "crelt": {
+      "artifact": "https://registry.npmjs.org/crelt/-/crelt-1.0.7.tgz",
+      "commit": "86f0f8a7ebc3a8655aa55c307e5f2d97c72c2d46",
+      "digest": "sha256:3542299c0278fdc26aceb2b13d31bffbcb89d7367706bbc457130e3fd103c03e",
+      "digestSubject": "https://registry.npmjs.org/crelt/-/crelt-1.0.7.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==",
+      "notice": "packaging/licenses/npm-crelt-LICENSE",
+      "source": "https://code.haverbeke.berlin/marijn/crelt.git",
+      "tag": "1.0.7"
+    },
+    "style-mod": {
+      "artifact": "https://registry.npmjs.org/style-mod/-/style-mod-4.1.5.tgz",
+      "commit": "016e312a96913014ac794434ab777cbd2c5c0344",
+      "digest": "sha256:c4a44844213a141da55c51a2f81d701acdb9944465328b4a2a6b9626c6d9fc39",
+      "digestSubject": "https://registry.npmjs.org/style-mod/-/style-mod-4.1.5.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==",
+      "notice": "packaging/licenses/npm-style-mod-LICENSE",
+      "source": "https://code.haverbeke.berlin/marijn/style-mod.git",
+      "tag": "4.1.5"
+    },
+    "w3c-keyname": {
+      "artifact": "https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz",
+      "commit": "5ea93b04bb62230c7de4165e3a9b5c840f05cd44",
+      "digest": "sha256:05d21484026d1f2dd842c843181e391e66d60f1d5dff292d562c3f40302dab36",
+      "digestSubject": "https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz",
+      "license": "MIT",
+      "lockIntegrity": "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==",
+      "notice": "packaging/licenses/npm-w3c-keyname-LICENSE",
+      "source": "https://github.com/marijnh/w3c-keyname.git",
+      "tag": "2.2.8"
+    }
+  },
+  "verifiedOn": "2026-12-09"
+}

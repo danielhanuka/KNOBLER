@@ -1,0 +1,76 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "T56 Activity (MAC-06, CORE-12)" started.
+◇ Suite "T56 review probe" started.
+◇ Suite "T56 review probe 2" started.
+◇ Test "commands fail closed without a sender or with an empty fork" started.
+◇ Test "a step.completed while the approval is still pending must not split the views" started.
+◇ Test "one event stream over kcp-mock drives the views; rewind and fork emit KCP commands; the fork appears beside the original" started.
+◇ Test "replay, duplicates and out-of-order delivery converge on the same state" started.
+◇ Test "control: answering an approval then reworking the step keeps one lane" started.
+◇ Test "rewind.reproduced does not consult the tree hash stored on the step" started.
+◇ Test "rewind and fork commands carry the step, and the forked run appears beside an intact original" started.
+◇ Test "after rewind, a later step.started moves that step out of rewound in every view" started.
+◇ Test "deny keeps the step in one lane and clears the approvals center" started.
+◇ Test "module metadata is Hebrew, active, and free of bidi control characters" started.
+◇ Test "a failed rewind shows Hebrew error text" started.
+◇ Test "a step moves through all views consistently, event by event" started.
+◇ Test "a completed step and a still-pending sibling stay on their own lanes" started.
+◇ Test "step.failed while an approval is still pending keeps one lane" started.
+◇ Test "a step.reworked while the approval is still pending must not split the views" started.
+◇ Test "answering after step.completed leaves every view on one lane" started.
+✔ Test "replay, duplicates and out-of-order delivery converge on the same state" passed after 0.001 seconds.
+✔ Test "control: answering an approval then reworking the step keeps one lane" passed after 0.001 seconds.
+✔ Test "rewind.reproduced does not consult the tree hash stored on the step" passed after 0.222 seconds.
+✔ Test "deny keeps the step in one lane and clears the approvals center" passed after 0.222 seconds.
+✘ Test "a step.completed while the approval is still pending must not split the views" recorded an issue at ReviewProbeTests.swift:77:9: Expectation failed: Set(lanes.values).count == 1
+↳ Set(lanes.values).count == 1 → false
+↳   Set(lanes.values).count → 2
+✘ Test "a step.completed while the approval is still pending must not split the views" recorded an issue at ReviewProbeTests.swift:78:9: Expectation failed: snapshot == "activity=done,dag=done,kanban=done,timeline=done"
+↳ snapshot == "activity=done,dag=done,kanban=done,timeline=done" → false
+↳   snapshot → "activity=done,approvals=needsApproval,dag=done,kanban=done,timeline=done"
+✘ Test "a step.completed while the approval is still pending must not split the views" failed after 0.223 seconds with 2 issues.
+✔ Test "a step moves through all views consistently, event by event" passed after 0.223 seconds.
+✘ Test "step.failed while an approval is still pending keeps one lane" recorded an issue at ReviewProbe2Tests.swift:56:9: Expectation failed: Set(lanes.values).count == 1
+↳ views split: activity=failed,approvals=needsApproval,dag=failed,kanban=failed,timeline=failed
+↳ Set(lanes.values).count == 1 → false
+↳   Set(lanes.values).count → 2
+✘ Test "step.failed while an approval is still pending keeps one lane" failed after 0.223 seconds with 1 issue.
+✘ Test "after rewind, a later step.started moves that step out of rewound in every view" recorded an issue at ReviewProbeTests.swift:116:9: Expectation failed: snapshot == "activity=running,dag=running,kanban=running,timeline=running"
+↳ snapshot == "activity=running,dag=running,kanban=running,timeline=running" → false
+↳   snapshot → "activity=rewound,dag=rewound,kanban=rewound,timeline=rewound"
+✘ Test "after rewind, a later step.started moves that step out of rewound in every view" failed after 0.223 seconds with 1 issue.
+✔ Test "a completed step and a still-pending sibling stay on their own lanes" passed after 0.223 seconds.
+✘ Test "a step.reworked while the approval is still pending must not split the views" recorded an issue at ReviewProbeTests.swift:94:9: Expectation failed: Set(lanes.values) == ["needsApproval"] || Set(lanes.values) == ["running"]
+↳ Set(lanes.values) == ["needsApproval"] || Set(lanes.values) == ["running"] → false
+↳   Set(lanes.values) == ["needsApproval"] → false
+↳   Set(lanes.values) == ["running"] → false
+✘ Test "a step.reworked while the approval is still pending must not split the views" recorded an issue at ReviewProbeTests.swift:95:9: Expectation failed: snapshot == "one-lane"
+↳ snapshot == "one-lane" → false
+↳   snapshot → "activity=running,approvals=needsApproval,dag=running,kanban=running,timeline=running"
+✘ Test "a step.reworked while the approval is still pending must not split the views" failed after 0.223 seconds with 2 issues.
+✔ Test "module metadata is Hebrew, active, and free of bidi control characters" passed after 0.224 seconds.
+✘ Test "answering after step.completed leaves every view on one lane" recorded an issue at ReviewProbe2Tests.swift:90:9: Expectation failed: Set(mid.values).count == 1
+↳ mid-stream split: activity=done,approvals=needsApproval,dag=done,kanban=done,timeline=done
+↳ Set(mid.values).count == 1 → false
+↳   Set(mid.values).count → 2
+✘ Test "answering after step.completed leaves every view on one lane" failed after 0.223 seconds with 1 issue.
+✔ Test "rewind and fork commands carry the step, and the forked run appears beside an intact original" passed after 0.224 seconds.
+✘ Test "a failed rewind shows Hebrew error text" recorded an issue at ReviewProbe2Tests.swift:116:9: Expectation failed: hebrew
+↳ shown error: notConnected
+↳ hebrew → <not evaluated>
+✘ Suite "T56 review probe" failed after 0.224 seconds with 5 issues.
+↳ /// Reviewer probe for T56. Expectations are the task Accept, not the implementer's suite.
+✘ Test "a failed rewind shows Hebrew error text" failed after 0.224 seconds with 1 issue.
+✔ Test "commands fail closed without a sender or with an empty fork" passed after 0.224 seconds.
+✘ Suite "T56 review probe 2" failed after 0.224 seconds with 3 issues.
+↳ /// Second-pass reviewer probe. Expectations are one lane per step, not the implementer's suite.
+✔ Test "one event stream over kcp-mock drives the views; rewind and fork emit KCP commands; the fork appears beside the original" passed after 0.470 seconds.
+✔ Suite "T56 Activity (MAC-06, CORE-12)" passed after 0.470 seconds.
+✘ Test run with 16 tests in 3 suites failed after 0.470 seconds with 8 issues.
+
+# ProbeMain (reducer snapshots, same libraries)
+after-complete activity=done,dag=done,kanban=done,timeline=done,approvals=needsApproval approvalID=ap pending=["ap"]
+after-answer activity=running,dag=running,kanban=running,timeline=running approvalID=nil pending=[]
+after-rewind-started activity=rewound,dag=rewound,kanban=rewound,timeline=rewound approvalID=nil pending=[] provider=codex

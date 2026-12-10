@@ -1,0 +1,9 @@
+# Same fixture feed as the review probe: terminal_input with LF turned into CRLF,
+# selectAll(), getSelection(), copy(_:), NSPasteboard.general UTF-8.
+selection-hex d79bd7aad795d7913a20d7a9d79cd795d79d2e7478740a657869742030
+pasteboard-hex d79bd7aad795d7913a20d7a9d79cd795d79d2e7478740a6578697420300a
+expected-hex d79bd7aad795d7913a20d7a9d79cd795d79d2e7478740a6578697420300a
+selection-eq false
+pasteboard-eq true
+boundary שלום.txt
+boundary-hex d7a9d79cd795d79d2e747874

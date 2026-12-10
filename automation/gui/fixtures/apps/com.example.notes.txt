@@ -1,0 +1,12 @@
+# Fixture desktop app. One element per line:
+#   id<TAB>kind<TAB>visible|hidden<TAB>text<TAB>extra
+# kind: label | field | secret | button. extra: reveal target (button) or the
+# real value (secret). Lines starting with # are ignored.
+title	label	visible	Fixture Notes	
+body	field	visible	hello	
+draft	label	visible	secret draft	
+password	secret	visible	••••••	hunter2
+package	label	visible	com.example.tool	
+message	label	visible	outgoing note	
+save	button	visible	Save	saved
+saved	label	hidden	Saved!	

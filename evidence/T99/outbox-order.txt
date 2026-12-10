@@ -1,0 +1,5 @@
+effects seen: [(2, InFlight)]
+test intent_is_durable_before_any_effect ... ok
+test crash_during_the_effect_pauses_as_outcome_unknown_and_never_repeats ... ok
+test crash_before_the_effect_replays_the_same_intent_once ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s

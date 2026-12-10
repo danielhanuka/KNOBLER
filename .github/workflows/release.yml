@@ -1,0 +1,67 @@
+name: release-gates
+
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gates-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      KNOBLER_PROBE_SCRATCH: ${{ runner.temp }}/knobler-probe
+    steps:
+      # v6.0.1 -> commit, resolved from the upstream tag on 2026-12-09.
+      - name: Check out the complete tagged history
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          fetch-depth: 0
+
+      - name: Install pinned XcodeGen 2.46.0
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/xcodegen.zip"
+          root="$RUNNER_TEMP/xcodegen-2.46.0"
+          curl --fail --location --silent --show-error \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip \
+            --output "$archive"
+          echo '4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806  '"$archive" | shasum -a 256 -c -
+          mkdir -p "$root"
+          ditto -x -k "$archive" "$root"
+          echo "$root/xcodegen/bin" >> "$GITHUB_PATH"
+          "$root/xcodegen/bin/xcodegen" --version
+
+      - name: Prove non-allowlisted dependencies fail
+        run: python3 scripts/license_check.py --selftest
+
+      - name: Generate the complete shipped SBOM
+        run: |
+          set -euo pipefail
+          python3 scripts/license_check.py --sbom > "$RUNNER_TEMP/sbom.json"
+          python3 - "$RUNNER_TEMP/sbom.json" <<'PY'
+          import json, sys
+          sbom = json.load(open(sys.argv[1]))
+          assert sbom['bomFormat'] == 'CycloneDX' and sbom['specVersion'] == '1.6'
+          assert sbom['components'] and all(
+              len(c['commit']) == 40 and c['tag'] and c['hashes'][0]['alg'] == 'SHA-256'
+              for c in sbom['components']
+          )
+          print(f"SBOM: {len(sbom['components'])} pinned components")
+          PY
+
+      - name: Run all build, test and release gates
+        run: |
+          set -euo pipefail
+          mkdir -p "$KNOBLER_PROBE_SCRATCH"
+          bash scripts/ci.sh

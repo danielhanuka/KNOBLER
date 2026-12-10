@@ -1,0 +1,1010 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:knobler:kcp:v0",
+  "title": "KNOBLER KCP v0",
+  "description": "KCP 0.x wire contracts. Unknown optional properties are accepted. Revision and sequence values are nonnegative JavaScript-safe integers. Commands carry their metadata in JSON-RPC params. Replay starts strictly after the supplied cursor.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Command"
+    },
+    {
+      "$ref": "#/$defs/SuccessResponse"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    },
+    {
+      "$ref": "#/$defs/Event"
+    },
+    {
+      "$ref": "#/$defs/ProviderAdapter"
+    },
+    {
+      "$ref": "#/$defs/SandboxProvider"
+    },
+    {
+      "$ref": "#/$defs/PolicyDecision"
+    },
+    {
+      "$ref": "#/$defs/Gate"
+    },
+    {
+      "$ref": "#/$defs/GateResult"
+    }
+  ],
+  "$defs": {
+    "OperationId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Client-generated idempotency key."
+    },
+    "ProjectId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable project identity, scoped to the session grant."
+    },
+    "SessionRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "SnapshotRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "SchemaVersion": {
+      "type": "string",
+      "pattern": "^0\\.(0|[1-9][0-9]*)$"
+    },
+    "ErrorKind": {
+      "type": "string",
+      "enum": [
+        "stale_revision",
+        "not_authorized",
+        "policy_denied",
+        "budget_blocked",
+        "quota_exhausted",
+        "outcome_unknown",
+        "provider_unavailable",
+        "snapshot_required",
+        "invalid"
+      ]
+    },
+    "TaskState": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "approved",
+        "running",
+        "verifying",
+        "done",
+        "failed",
+        "stopped",
+        "outcome_unknown"
+      ]
+    },
+    "CommandMethod": {
+      "type": "string",
+      "pattern": "^(?:(?:project|conversation|step|export)\\.[a-z][a-z0-9_]*|plan\\.(?:propose|approve|reject|revise)|run\\.(?:start|stop|resume|rewind|fork)|approval\\.answer|device\\.(?:pair|revoke)|events\\.subscribe)$"
+    },
+    "CommandParams": {
+      "type": "object",
+      "properties": {
+        "op_id": {
+          "$ref": "#/$defs/OperationId",
+          "description": "Client idempotency key. Within the authorized project scope, repeat submissions return the first outcome before rechecking the entity revision."
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "expected_rev": {
+          "$ref": "#/$defs/Revision",
+          "description": "Entity revision the command was based on. A mismatch has no effect and returns stale_revision with current_rev."
+        },
+        "schema": {
+          "$ref": "#/$defs/SchemaVersion"
+        },
+        "step": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "object"
+        },
+        "from_seq": {
+          "$ref": "#/$defs/Sequence",
+          "description": "Last applied sequence. Replay events strictly after this sequence or return snapshot_required when the cursor predates retention."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Method-specific arguments outside the common envelope."
+        }
+      },
+      "required": [
+        "op_id",
+        "project_id",
+        "expected_rev",
+        "schema"
+      ]
+    },
+    "Command": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "id": {
+          "type": "string",
+          "description": "String JSON-RPC request correlation ID. Retries may use a new correlation ID and must keep the original op_id."
+        },
+        "method": {
+          "$ref": "#/$defs/CommandMethod"
+        },
+        "params": {
+          "$ref": "#/$defs/CommandParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "run.rewind",
+                  "run.fork"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "required": [
+                  "step"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "run.fork"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "required": [
+                  "changes"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "events.subscribe"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "required": [
+                  "from_seq"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "$ref": "#/$defs/Sequence",
+          "description": "Strictly increasing sequence per data root, committed in the same transaction as the state change."
+        },
+        "project_id": {
+          "$ref": "#/$defs/ProjectId"
+        },
+        "entity": {
+          "type": "string"
+        },
+        "rev": {
+          "$ref": "#/$defs/Revision"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "causation_op_id": {
+          "$ref": "#/$defs/OperationId"
+        },
+        "prev_hash": {
+          "type": "string",
+          "description": "Previous committed event hash, or an empty string for the first event."
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "seq",
+        "project_id",
+        "entity",
+        "rev",
+        "kind",
+        "at",
+        "causation_op_id",
+        "prev_hash"
+      ]
+    },
+    "ErrorData": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ErrorKind"
+        },
+        "current_rev": {
+          "$ref": "#/$defs/Revision"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "stale_revision"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "current_rev"
+        ]
+      }
+    },
+    "RpcError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/ErrorData"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data"
+      ]
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "id": {
+          "type": "string",
+          "description": "String JSON-RPC request correlation ID. Retries may use a new correlation ID and must keep the original op_id."
+        },
+        "error": {
+          "$ref": "#/$defs/RpcError"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "error"
+      ]
+    },
+    "SuccessResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "id": {
+          "type": "string",
+          "description": "String JSON-RPC request correlation ID. Retries may use a new correlation ID and must keep the original op_id."
+        },
+        "result": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ]
+    },
+    "SandboxProfile": {
+      "type": "object",
+      "properties": {
+        "read_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "network_destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "git_operations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "read_roots",
+        "write_roots",
+        "network_destinations",
+        "commands",
+        "git_operations",
+        "expires_at"
+      ]
+    },
+    "GrantSet": {
+      "type": "object",
+      "properties": {
+        "sandbox": {
+          "$ref": "#/$defs/SandboxProfile"
+        }
+      },
+      "required": [
+        "sandbox"
+      ]
+    },
+    "ContextItem": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "taint": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "content",
+        "provenance",
+        "taint"
+      ]
+    },
+    "ContextPack": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContextItem"
+          }
+        },
+        "digest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "digest"
+      ]
+    },
+    "ProviderCapabilities": {
+      "type": "object",
+      "properties": {
+        "auth_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "billing": {
+          "$ref": "#/$defs/BillingPath"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cancel": {
+          "type": "boolean"
+        },
+        "resume": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        },
+        "evidence_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "auth_modes",
+        "billing",
+        "tools",
+        "cancel",
+        "resume",
+        "version",
+        "evidence_at"
+      ]
+    },
+    "ProviderHealth": {
+      "type": "object",
+      "properties": {
+        "healthy": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "healthy"
+      ]
+    },
+    "QuotaStatus": {
+      "type": "object",
+      "properties": {
+        "exhausted": {
+          "type": "boolean"
+        },
+        "window": {
+          "type": "string"
+        },
+        "reset_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "exhausted"
+      ]
+    },
+    "SessionSpec": {
+      "type": "object",
+      "properties": {
+        "grants": {
+          "$ref": "#/$defs/GrantSet"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "context_pack": {
+          "$ref": "#/$defs/ContextPack"
+        }
+      },
+      "required": [
+        "grants"
+      ]
+    },
+    "ResumeSpec": {
+      "type": "object",
+      "properties": {
+        "session_ref": {
+          "$ref": "#/$defs/SessionRef"
+        },
+        "grants": {
+          "$ref": "#/$defs/GrantSet"
+        }
+      },
+      "required": [
+        "session_ref",
+        "grants"
+      ]
+    },
+    "ProviderTurn": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "context_pack": {
+          "$ref": "#/$defs/ContextPack"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "ProviderEvent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "quota": {
+          "$ref": "#/$defs/QuotaStatus"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "AdapterManifest": {
+      "type": "object",
+      "properties": {
+        "binary": {
+          "type": "string"
+        },
+        "version_probe": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transport": {
+          "$ref": "#/$defs/AdapterTransport"
+        },
+        "start": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resume": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capabilities": {
+          "$ref": "#/$defs/ProviderCapabilities"
+        },
+        "billing_evidence": {
+          "type": "string"
+        },
+        "quota_signatures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "auth_signatures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "session_store_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "credential_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "binary",
+        "version_probe",
+        "transport",
+        "start",
+        "resume",
+        "capabilities",
+        "billing_evidence",
+        "quota_signatures",
+        "auth_signatures",
+        "session_store_paths",
+        "credential_paths"
+      ]
+    },
+    "HandoffPackage": {
+      "type": "object",
+      "properties": {
+        "approved_plan": {
+          "type": "object"
+        },
+        "plan_digest": {
+          "type": "string"
+        },
+        "diff": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_transcript": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "harness_manifest_digest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "approved_plan",
+        "plan_digest",
+        "diff",
+        "artifacts",
+        "public_transcript",
+        "receipts",
+        "open_questions",
+        "harness_manifest_digest"
+      ]
+    },
+    "ProviderAdapter": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/ProviderMethod"
+        },
+        "spec": {
+          "$ref": "#/$defs/SessionSpec"
+        },
+        "turn": {
+          "$ref": "#/$defs/ProviderTurn"
+        },
+        "resume": {
+          "$ref": "#/$defs/ResumeSpec"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "start_session"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "spec"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "send"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "turn"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "resume"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resume"
+            ]
+          }
+        }
+      ]
+    },
+    "SandboxExec": {
+      "type": "object",
+      "properties": {
+        "cmd": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "grants": {
+          "$ref": "#/$defs/GrantSet"
+        }
+      },
+      "required": [
+        "cmd",
+        "grants"
+      ]
+    },
+    "SandboxProvider": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/SandboxMethod"
+        },
+        "profile": {
+          "$ref": "#/$defs/SandboxProfile"
+        },
+        "execution": {
+          "$ref": "#/$defs/SandboxExec"
+        },
+        "snapshot_ref": {
+          "$ref": "#/$defs/SnapshotRef"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "create"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "profile"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "exec"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "execution"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "restore"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "snapshot_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "PolicyDecision": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/PolicyDecisionKind"
+        },
+        "plan_digest": {
+          "type": "string"
+        },
+        "grants": {
+          "$ref": "#/$defs/GrantSet"
+        },
+        "request": {
+          "type": "object"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "plan_digest",
+        "grants"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ask"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "request"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "deny"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "Gate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "evidence"
+      ]
+    },
+    "GateResult": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/GateResultKind"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "fail"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    "BillingPath": {
+      "type": "string",
+      "enum": [
+        "included",
+        "metered",
+        "unknown"
+      ]
+    },
+    "AdapterTransport": {
+      "type": "string",
+      "enum": [
+        "acp",
+        "headless-json"
+      ]
+    },
+    "ProviderMethod": {
+      "type": "string",
+      "enum": [
+        "capabilities",
+        "health",
+        "quota_status",
+        "start_session",
+        "send",
+        "stream_events",
+        "cancel",
+        "resume"
+      ]
+    },
+    "SandboxMethod": {
+      "type": "string",
+      "enum": [
+        "create",
+        "exec",
+        "snapshot",
+        "restore",
+        "destroy"
+      ]
+    },
+    "PolicyDecisionKind": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "ask",
+        "deny"
+      ]
+    },
+    "GateResultKind": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    }
+  }
+}

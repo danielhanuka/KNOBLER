@@ -1,0 +1,18 @@
+PASS MGR: contract + capability set + portable skill + contract test
+PASS ARC: contract + capability set + portable skill + contract test
+PASS COR: contract + capability set + portable skill + contract test
+PASS APL: contract + capability set + portable skill + contract test
+PASS WEB: contract + capability set + portable skill + contract test
+PASS HEB: contract + capability set + portable skill + contract test
+PASS SEC: contract + capability set + portable skill + contract test
+PASS PRV: contract + capability set + portable skill + contract test
+PASS ORC: contract + capability set + portable skill + contract test
+PASS HAR: contract + capability set + portable skill + contract test
+PASS QA: contract + capability set + portable skill + contract test
+PASS REL: contract + capability set + portable skill + contract test
+PASS INT: contract + capability set + portable skill + contract test
+PASS LRN: contract + capability set + portable skill + contract test
+PASS AUT: contract + capability set + portable skill + contract test
+PASS RNT: contract + capability set + portable skill + contract test
+OK: 16 roles, 16 capability sets, 16 portable skills and 16 exact-byte contract tests
+EXIT:0

@@ -1,0 +1,22 @@
+[package]
+name = "kn"
+description = "KNOBLER command-line client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knoblerd = { path = "../knoblerd" }
+knobler-proto = { path = "../knobler-proto" }
+
+[dev-dependencies]
+knobler-policy = { path = "../knobler-policy" }
+rusqlite = { version = "=0.39.0", features = ["bundled"] }
+tempfile = "=3.23.0"
+sha2 = "=0.10.9"
+tungstenite = { version = "=0.28.0", default-features = false, features = ["handshake"] }

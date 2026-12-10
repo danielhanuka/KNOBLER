@@ -1,0 +1,61 @@
+{
+  "seed": 26,
+  "calls": [
+    {
+      "request": {
+        "method": "start_session",
+        "spec": {
+          "grants": {
+            "sandbox": {
+              "read_roots": [
+                "/demo"
+              ],
+              "write_roots": [],
+              "network_destinations": [],
+              "commands": [
+                "test"
+              ],
+              "git_operations": [
+                "diff"
+              ],
+              "expires_at": "2026-12-06T01:00:00Z"
+            }
+          }
+        }
+      },
+      "response": {
+        "session_ref": "session-1"
+      }
+    },
+    {
+      "request": {
+        "method": "send",
+        "turn": {
+          "content": "Run the check"
+        }
+      },
+      "response": {}
+    },
+    {
+      "request": {
+        "method": "stream_events"
+      },
+      "events": [
+        {
+          "kind": "text",
+          "payload": {
+            "text": "Checking"
+          }
+        },
+        {
+          "kind": "quota_exhausted",
+          "quota": {
+            "exhausted": true,
+            "window": "daily",
+            "reset_at": "2026-12-07T00:00:00Z"
+          }
+        }
+      ]
+    }
+  ]
+}

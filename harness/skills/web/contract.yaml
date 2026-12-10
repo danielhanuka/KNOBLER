@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: WEB
+version: "1.0.0"
+name: Web & Surface
+tier: build
+purpose: Web client, Surface Kit (chat, diff, editor, DAG, Academy)
+capability_set: capabilities/WEB.yaml
+activation_skill: web
+contract_test: role-web-contract
+inputs:
+  - approved_design
+  - surface_bridge_contract
+  - hebrew_ux_requirements
+outputs:
+  - web_surface_changes
+  - browser_test_evidence
+  - accessibility_report
+required_gates:
+  - role_contract_test_passed
+  - web_tests
+  - surface_bridge_tests
+  - accessibility_audit

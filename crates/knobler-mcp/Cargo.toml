@@ -1,0 +1,20 @@
+[package]
+name = "knobler-mcp"
+description = "KNOBLER MCP client and policy-gated MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-policy = { path = "../knobler-policy" }
+knobler-proto = { path = "../knobler-proto" }
+knobler-store = { path = "../knobler-store" }
+knoblerd = { path = "../knoblerd" }
+
+[dev-dependencies]
+tempfile = "=3.23.0"

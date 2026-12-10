@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: AUT
+role_id: AUT
+version: "1.0.0"
+capabilities:
+  - spawn
+  - confine
+  - stop

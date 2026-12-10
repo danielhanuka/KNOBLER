@@ -1,0 +1,318 @@
+[
+  {
+    "type": "Command",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "a",
+      "method": "run.start",
+      "params": {
+        "op_id": "start-1",
+        "project_id": "demo",
+        "expected_rev": 0,
+        "schema": "0.0"
+      }
+    }
+  },
+  {
+    "type": "Command",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "rewind",
+      "method": "run.rewind",
+      "params": {
+        "op_id": "rewind-1",
+        "project_id": "demo",
+        "expected_rev": 2,
+        "schema": "0.0",
+        "step": "build"
+      }
+    }
+  },
+  {
+    "type": "Command",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "fork",
+      "method": "run.fork",
+      "params": {
+        "op_id": "fork-1",
+        "project_id": "demo",
+        "expected_rev": 2,
+        "schema": "0.0",
+        "step": "build",
+        "changes": {
+          "model": "sim"
+        }
+      }
+    }
+  },
+  {
+    "type": "Command",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "e",
+      "method": "events.subscribe",
+      "params": {
+        "op_id": "replay-1",
+        "project_id": "demo",
+        "expected_rev": 2,
+        "schema": "0.0",
+        "from_seq": 1
+      }
+    }
+  },
+  {
+    "type": "SuccessResponse",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "a",
+      "result": {
+        "rev": 1
+      }
+    }
+  },
+  {
+    "type": "ErrorResponse",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "c",
+      "error": {
+        "code": -32001,
+        "message": "stale_revision",
+        "data": {
+          "kind": "stale_revision",
+          "current_rev": 2
+        }
+      }
+    }
+  },
+  {
+    "type": "ErrorResponse",
+    "value": {
+      "jsonrpc": "2.0",
+      "id": "f",
+      "error": {
+        "code": -32002,
+        "message": "snapshot_required",
+        "data": {
+          "kind": "snapshot_required"
+        }
+      }
+    }
+  },
+  {
+    "type": "Event",
+    "value": {
+      "seq": 1,
+      "project_id": "demo",
+      "entity": "run-1",
+      "rev": 1,
+      "kind": "run.started",
+      "at": "2026-12-06T00:00:00Z",
+      "causation_op_id": "start-1",
+      "prev_hash": "",
+      "payload": {
+        "label": "הרצה",
+        "path": "/demo/main.rs",
+        "nested": [
+          null,
+          true,
+          9
+        ]
+      }
+    }
+  },
+  {
+    "type": "Event",
+    "value": {
+      "seq": 2,
+      "project_id": "demo",
+      "entity": "run-1",
+      "rev": 2,
+      "kind": "run.stopped",
+      "at": "2026-12-06T00:00:00Z",
+      "causation_op_id": "stop-1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  },
+  {
+    "type": "ProviderCapabilities",
+    "value": {
+      "auth_modes": [
+        "owner_login"
+      ],
+      "billing": "included",
+      "tools": [
+        "test"
+      ],
+      "cancel": true,
+      "resume": true,
+      "version": "0.0",
+      "evidence_at": "2026-12-06T00:00:00Z"
+    }
+  },
+  {
+    "type": "ProviderAdapter",
+    "value": {
+      "method": "start_session",
+      "spec": {
+        "grants": {
+          "sandbox": {
+            "read_roots": [
+              "/demo"
+            ],
+            "write_roots": [],
+            "network_destinations": [],
+            "commands": [
+              "test"
+            ],
+            "git_operations": [
+              "diff"
+            ],
+            "expires_at": "2026-12-06T01:00:00Z"
+          }
+        },
+        "context_pack": {
+          "items": [
+            {
+              "content": "fn main() {}",
+              "provenance": "src/main.rs",
+              "taint": true
+            }
+          ],
+          "digest": "context-digest"
+        }
+      }
+    }
+  },
+  {
+    "type": "ProviderAdapter",
+    "value": {
+      "method": "resume",
+      "resume": {
+        "session_ref": "session-1",
+        "grants": {
+          "sandbox": {
+            "read_roots": [
+              "/demo"
+            ],
+            "write_roots": [],
+            "network_destinations": [],
+            "commands": [
+              "test"
+            ],
+            "git_operations": [
+              "diff"
+            ],
+            "expires_at": "2026-12-06T01:00:00Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "ProviderEvent",
+    "value": {
+      "kind": "quota_exhausted",
+      "quota": {
+        "exhausted": true,
+        "window": "daily",
+        "reset_at": "2026-12-07T00:00:00Z"
+      }
+    }
+  },
+  {
+    "type": "SandboxProvider",
+    "value": {
+      "method": "exec",
+      "execution": {
+        "cmd": [
+          "test"
+        ],
+        "grants": {
+          "sandbox": {
+            "read_roots": [
+              "/demo"
+            ],
+            "write_roots": [],
+            "network_destinations": [],
+            "commands": [
+              "test"
+            ],
+            "git_operations": [
+              "diff"
+            ],
+            "expires_at": "2026-12-06T01:00:00Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "PolicyDecision",
+    "value": {
+      "kind": "ask",
+      "plan_digest": "plan-digest",
+      "grants": {
+        "sandbox": {
+          "read_roots": [
+            "/demo"
+          ],
+          "write_roots": [],
+          "network_destinations": [],
+          "commands": [
+            "test"
+          ],
+          "git_operations": [
+            "diff"
+          ],
+          "expires_at": "2026-12-06T01:00:00Z"
+        }
+      },
+      "request": {
+        "action": "network",
+        "redacted_preview": "[redacted]"
+      }
+    }
+  },
+  {
+    "type": "PolicyDecision",
+    "value": {
+      "kind": "deny",
+      "plan_digest": "plan-digest",
+      "grants": {
+        "sandbox": {
+          "read_roots": [
+            "/demo"
+          ],
+          "write_roots": [],
+          "network_destinations": [],
+          "commands": [
+            "test"
+          ],
+          "git_operations": [
+            "diff"
+          ],
+          "expires_at": "2026-12-06T01:00:00Z"
+        }
+      },
+      "reason": "not_granted"
+    }
+  },
+  {
+    "type": "Gate",
+    "value": {
+      "name": "test",
+      "evidence": {
+        "exit_code": 1
+      }
+    }
+  },
+  {
+    "type": "GateResult",
+    "value": {
+      "kind": "fail",
+      "reason": "test_failed"
+    }
+  }
+]

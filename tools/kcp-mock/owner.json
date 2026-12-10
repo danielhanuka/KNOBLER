@@ -1,0 +1,58 @@
+{
+  "initial_rev": 0,
+  "initial_seq": 0,
+  "steps": [
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-1", "method": "project.open", "params": {"op_id": "owner-1", "project_id": "demo", "expected_rev": 0, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-1", "result": {"rev": 1}},
+      "committed": [
+        {"seq": 1, "project_id": "demo", "entity": "project-1", "rev": 1, "kind": "project.opened", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-1", "prev_hash": "", "payload": {"name": "Demo", "root": "/demo"}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-2", "method": "conversation.create", "params": {"op_id": "owner-2", "project_id": "demo", "expected_rev": 1, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-2", "result": {"rev": 2}},
+      "committed": [
+        {"seq": 2, "project_id": "demo", "entity": "conversation-1", "rev": 2, "kind": "conversation.created", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-2", "prev_hash": "15a4e9fb7bd22feeeee2da083da30a390a6bd9d310801fec471ca83cfbbe510c", "payload": {"locale": "he", "model": "sim"}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-3", "method": "conversation.send", "params": {"op_id": "owner-3", "project_id": "demo", "expected_rev": 2, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-3", "result": {"rev": 3}},
+      "committed": [
+        {"seq": 3, "project_id": "demo", "entity": "conversation-1", "rev": 3, "kind": "conversation.answered", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-3", "prev_hash": "d51b200677cbbad2d9a509921d0c022c7558b0459b65b3d4975cfc285ae74263", "payload": {"text": "הפרויקט כולל קובץ בדיקה אחד. השינוי המוצע מוסיף לו בדיקה."}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-4", "method": "plan.propose", "params": {"op_id": "owner-4", "project_id": "demo", "expected_rev": 3, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-4", "result": {"rev": 4}},
+      "committed": [
+        {"seq": 4, "project_id": "demo", "entity": "plan-1", "rev": 4, "kind": "plan.proposed", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-4", "prev_hash": "937d158636fb1fb7b7e024f6de1458d55206a2afc66d2aac2973ff9d8a282356", "payload": {"state": "proposed", "paths": ["tests/demo.txt"], "specialists": ["worker-a", "worker-b"], "dependencies": {"review": ["worker-a", "worker-b"]}, "expected_evidence": ["diff", "check"], "budget_usd": 0}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-5", "method": "plan.approve", "params": {"op_id": "owner-5", "project_id": "demo", "expected_rev": 4, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-5", "result": {"rev": 5}},
+      "committed": [
+        {"seq": 5, "project_id": "demo", "entity": "plan-1", "rev": 5, "kind": "plan.approved", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-5", "prev_hash": "a013f455dd8591f67be0aa2ea4fc36d84878836539d118c2a753a1374a0f640d", "payload": {"state": "approved", "approved_rev": 4}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-6", "method": "run.start", "params": {"op_id": "owner-6", "project_id": "demo", "expected_rev": 5, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-6", "result": {"rev": 9}},
+      "committed": [
+        {"seq": 6, "project_id": "demo", "entity": "run-1", "rev": 6, "kind": "run.started", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-6", "prev_hash": "4ee87181380b19055f1f9adef9bf434e51310a18e694887b8027a15df1d206de", "payload": {"state": "running"}},
+        {"seq": 7, "project_id": "demo", "entity": "step-1", "rev": 7, "kind": "step.completed", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-6", "prev_hash": "42d4209e0dbc12f76a397c0d0d8d75686b3a15b861d912b80621c57934c56939", "payload": {"worker": "worker-a", "worktree": "/demo/worker-a", "evidence": "diff"}},
+        {"seq": 8, "project_id": "demo", "entity": "step-1", "rev": 8, "kind": "step.completed", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-6", "prev_hash": "54191fd214335cf01e0409b1d86454eeefe1563198c2bad52e12d2cc69cad51b", "payload": {"worker": "worker-b", "worktree": "/demo/worker-b", "evidence": "check"}},
+        {"seq": 9, "project_id": "demo", "entity": "step-1", "rev": 9, "kind": "step.reviewed", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-6", "prev_hash": "f233c3bc87fb0c010eb7c640df0ba0b7f0f395dcfbedff15b22f481609f790e5", "payload": {"state": "verifying", "reviewer": "reviewer", "diff": "+expect demo", "check": {"command": "demo-check", "exit_code": 0}}}
+      ]
+    },
+    {
+      "command": {"jsonrpc": "2.0", "id": "owner-10", "method": "run.stop", "params": {"op_id": "owner-10", "project_id": "demo", "expected_rev": 9, "schema": "0.0"}},
+      "response": {"jsonrpc": "2.0", "id": "owner-10", "result": {"rev": 10}},
+      "committed": [
+        {"seq": 10, "project_id": "demo", "entity": "run-1", "rev": 10, "kind": "run.stopped", "at": "2026-12-06T00:00:00Z", "causation_op_id": "owner-10", "prev_hash": "1883eb8be728f70e5468a6c863539f5962a07a78a87e62bf33e2def92195fb45", "payload": {"state": "stopped", "work_preserved": true}}
+      ]
+    }
+  ]
+}

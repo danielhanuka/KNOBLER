@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: ORC
+version: "1.0.0"
+name: Orchestration
+tier: deep
+purpose: Manager internals, project intelligence, routines, standing objectives
+capability_set: capabilities/ORC.yaml
+activation_skill: orc
+contract_test: role-orc-contract
+inputs:
+  - approved_objectives
+  - project_intelligence
+  - routine_events
+outputs:
+  - schedule_decisions
+  - monitoring_receipts
+  - improvement_proposals
+required_gates:
+  - role_contract_test_passed
+  - scheduling_tests
+  - objective_approval
+  - receipt_check

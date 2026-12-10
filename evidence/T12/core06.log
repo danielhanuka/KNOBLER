@@ -1,0 +1,31 @@
+   Compiling knobler-store v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T12/crates/knobler-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T12//knobler-T12-target/debug/build/knobler-store/6d3935ed43a0441e/out/knobler_store-6d3935ed43a0441e)
+
+running 1 test
+Manifest:
+KNOBLER export v1
+sha256 journal.sqlite3 bff96450cbd709a6acfddd2fa87e655672dec873e202bd2e729fefcaca92a3be
+events 7
+head 089ed86196fa153d009bad189678e4f7692589f744527fad74e9af3b9c2c1f94
+attachment 83c0337c11dbab10bbe1617cbf48e3e0b0f29fc7e3532293f56ce261a5338661 144033
+attachment fb1d8fabac622cd16fe7b9fb8bc6100515dc417bd56d036e496a49d4c20f63b8 200000
+re-pair provider-sign-ins
+re-pair device-keys
+re-pair device:iphone
+credentials 0
+
+Round trip: 7 events, head 089ed86196fa153d009bad189678e4f7692589f744527fad74e9af3b9c2c1f94, 2 attachments, table counts [7, 5, 4], Hebrew history readable
+Rejected (journal byte flipped): journal integrity failure: archive journal checksum
+Rejected (journal truncated): journal integrity failure: archive journal checksum
+Rejected (attachment byte flipped): journal integrity failure: attachment content
+Rejected (attachment missing): No such file or directory (os error 2)
+Rejected (extra attachment): journal integrity failure: archive attachment inventory
+Rejected (extra file in archive): journal integrity failure: archive layout
+Rejected (manifest version changed): journal integrity failure: archive version
+Rejected (manifest event count edited): journal integrity failure: archive inventory
+Rejected (history rewritten with forged checksum): journal integrity failure: event hash chain
+test tests::core06_export_restore_round_trip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.36s
+

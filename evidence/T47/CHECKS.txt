@@ -1,0 +1,37 @@
+$ sh scripts/ci.sh --fast
+exit 0
+ and a missing channel is reported (41.740625ms)
+✔ non-contiguous data-root seq is applied once (0.845667ms)
+✔ subscribe errors, snapshot cursor, malformed frames and one socket (0.9465ms)
+✔ unauthorized subscribe and snapshot_required against kcp-mock (230.39725ms)
+✔ replay keeps the same task id and Surface Kit shows Hebrew errors (45.613833ms)
+✔ every catalog error is rendered in Hebrew through Surface Kit (0.420708ms)
+✔ a second boot reuses the running client socket (32.155125ms)
+✔ a second open hands a new session to a disconnected owner (43.076875ms)
+✔ a reconnecting owner keeps its token when a handed-over one is refused (43.056542ms)
+✔ a live owner switches only to a session the daemon accepts (63.480167ms)
+✔ a stale cursor is discarded and replayed from the start (21.060708ms)
+✔ boot failures reject and the page shows a Hebrew notice (0.907333ms)
+✔ connection state is shown in Hebrew and clears when live (43.47475ms)
+✔ a failing event handler never skips the event (95.522ms)
+✔ a storage failure is not reported as an invalid request (23.615625ms)
+✔ the page boot path asks the running tab to take focus (23.854083ms)
+✔ skeleton (0.316625ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3147.175416
+ci: ok   web test (4s)
+100 tasks (59 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (1s)
+ci: ok   libintl scan selftest (1s)
+ci: PASS in 109s (--fast)
+
+
+CHECKS: PASS

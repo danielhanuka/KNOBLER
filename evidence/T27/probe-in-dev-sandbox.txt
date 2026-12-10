@@ -1,0 +1,7 @@
+os: macOS 27.2.1 (26B131)
+sandbox-exec present: true
+profile compiles: true
+kernel applies profile here: false
+detail: exit Some(71): sandbox-exec: sandbox_apply: Operation not permitted
+
+RESULT: UNAVAILABLE (nothing was run unconfined)

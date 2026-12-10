@@ -1,0 +1,42 @@
+$ sh scripts/ci.sh --fast
+exit 0
+n project create has the same id and revision in the picker (302.432833ms)
+✔ a non-repository path gets a Hebrew error (212.922333ms)
+✔ an existing project is refused for a non-repository or different path (5.105834ms)
+✔ a non-repository path gets a Hebrew error and nothing is opened (0.723459ms)
+✔ empty and relative paths are refused locally in Hebrew (0.05475ms)
+✔ a project already opened from the Mac app is read, with the same id and revision (0.144041ms)
+✔ other daemon failures are reported as unavailable, not as a bad path (0.056792ms)
+✔ the plan revision is shown beside the task (0.268042ms)
+✔ only project.* commands may name another project (5.254917ms)
+✔ skeleton (0.344792ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3456.678167
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (3.480834ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.508958ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.4615ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.587709
+ci: ok   web test (4s)
+ci: SKIP apps/mac (SwiftPM atomic writes blocked inside nested Seatbelt sandbox)
+110 tasks (86 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (2s)
+ci: ok   libintl scan selftest (3s)
+ci: PASS in 112s (--fast)
+
+
+CHECKS: PASS

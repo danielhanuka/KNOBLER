@@ -1,0 +1,43 @@
+$ sh scripts/ci.sh --fast
+exit 0
+wn in Hebrew and clears when live (41.805084ms)
+✔ a failing event handler never skips the event (93.835792ms)
+✔ a storage failure is not reported as an invalid request (23.269458ms)
+✔ the page boot path asks the running tab to take focus (23.897666ms)
+✔ explorer lists, navigates and searches the project (323.547875ms)
+✔ editor opens a file, edits it and saves through the daemon (987.730792ms)
+✔ diff shows git status and hunks and stages a hunk (86.899083ms)
+✔ terminal starts a PTY, runs a command and streams its output (206.570042ms)
+✔ activity renders the applied daemon event log (60.164042ms)
+✔ kanban places cards by daemon-delivered task state (111.368792ms)
+✔ skeleton (0.30375ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3094.485292
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (2.901375ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.383166ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.302667ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.8545
+ci: ok   web test (4s)
+ci: SKIP apps/mac (SwiftPM atomic writes blocked inside nested Seatbelt sandbox)
+109 tasks (82 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (1s)
+ci: ok   libintl scan selftest (1s)
+ci: PASS in 120s (--fast)
+
+
+CHECKS: PASS

@@ -1,0 +1,49 @@
+# main=a60e0e7222b9edb679a0dd4974e3ae09cb6da7e5; clean git-archive export; command: cargo test -q -p knobler-policy --test redact_acceptance real_project -- --nocapture
+real-project corpus: files=210 lines=50100 bytes=1813759 files_with_fp=3 findings=3 fp_rate_files=1.4286% fp_per_1k_lines=0.0599
+  fp: crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url("https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo
+  fp: crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = "[REDACTED:openai-key]";     let line = format
+  fp: crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = "[REDACTED:openai-key]";     const TITLE: &str
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s
+
+=== attempt 4: clean export of main a60e0e7222b9edb679a0dd4974e3ae09cb6da7e5 ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/redact_acceptance.rs (harness/target/debug/build/knobler-policy/3a1248a8a23c22a0/out/redact_acceptance-3a1248a8a23c22a0)
+
+running 1 test
+real-project corpus: files=227 lines=54461 bytes=1961539 files_with_fp=3 findings=3 fp_rate_files=1.3216% fp_per_1k_lines=0.0551
+  fp: crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url("https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo
+  fp: crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = "[REDACTED:openai-key]";     let line = format
+  fp: crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = "[REDACTED:openai-key]";     const TITLE: &str
+
+thread 'real_project_corpus_false_positive_rate_reported' (2083747) panicked at crates/knobler-policy/tests/redact_acceptance.rs:883:5:
+false-positive rate too high: 1.3216% of files, 0.0551/1k lines; details: ["crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url(\"https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo", "crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = \"[REDACTED:openai-key]\";     let line = format", "crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = \"[REDACTED:openai-key]\";     const TITLE: &str"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test real_project_corpus_false_positive_rate_reported ... FAILED
+
+failures:
+
+failures:
+    real_project_corpus_false_positive_rate_reported
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p knobler-policy --test redact_acceptance`
+exit 101
+
+=== attempt 7: clean export of main ab04c84004fc7637de1b8e8d5e7cc540c2b930ef; cargo test --offline -q -p knobler-policy --test redact_acceptance -- --nocapture; exit 101 ===
+...real-project corpus: files=232 lines=56803 bytes=2041551 files_with_fp=3 findings=3 fp_rate_files=1.2931% fp_per_1k_lines=0.0528
+  fp: crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url("https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo
+  fp: crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = "[REDACTED:openai-key]";     let line = format
+  fp: crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = "[REDACTED:openai-key]";     const TITLE: &str
+false-positive rate too high: 1.2931% of files, 0.0528/1k lines; details: ["crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url(\"https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo", "crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = \"[REDACTED:openai-key]\";     let line = format", "crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = \"[REDACTED:openai-key]\";     const TITLE: &str"]
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+error: test failed, to rerun pass `-p knobler-policy --test redact_acceptance`
+
+=== attempt 8: clean export of main fdff96c2d7216f0f5feee126e72d491144bd467d; cargo test --offline -q -p knobler-policy --test redact_acceptance -- --nocapture; exit 101 ===
+...real-project corpus: files=232 lines=56803 bytes=2041552 files_with_fp=3 findings=3 fp_rate_files=1.2931% fp_per_1k_lines=0.0528
+  fp: crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url("https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo
+  fp: crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = "[REDACTED:openai-key]";     let line = format
+  fp: crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = "[REDACTED:openai-key]";     const TITLE: &str
+false-positive rate too high: 1.2931% of files, 0.0528/1k lines; details: ["crates/knobler-projects/src/tests.rs:38 [url-credentials] emote_url(\"https://user:[REDACTED:url-credentials]@GitHub.com:443/Org/Repo", "crates/knobler-providers/tests/contract.rs:308 [openai-key] d() {     let secret = \"[REDACTED:openai-key]\";     let line = format", "crates/knobler-store/src/tests.rs:369 [openai-key]   const SECRET: &str = \"[REDACTED:openai-key]\";     const TITLE: &str"]
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+error: test failed, to rerun pass `-p knobler-policy --test redact_acceptance`

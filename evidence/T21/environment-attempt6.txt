@@ -1,0 +1,11 @@
+utc=2026-12-09T01:46:54Z
+revision=5ff1a094bbac366f4939515502193dea902b3191
+branch=task-T21
+merge_base=6db7aa1baa4527c793e8b3c6db6e219f548fc291
+model=Mac15,6
+arch=arm64
+memory_bytes=19327352832
+macos=27.2.1
+build=26B131
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)

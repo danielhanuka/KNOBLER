@@ -1,0 +1,7 @@
+{"adapter":"codex","cli_version":"codex-cli 0.174.0","knobler_recording":"1","model":"gpt-5","origin":"synthetic","prompt":"reply with the single word ok","recorded_at":"2026-12-06T00:00:00Z"}
+{"l":"{\"type\":\"thread.started\",\"thread_id\":\"thread-0001\"}","s":"stdout"}
+{"l":"{\"type\":\"turn.started\"}","s":"stdout"}
+{"l":"{\"type\":\"item.started\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\"}}","s":"stdout"}
+{"l":"{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"ok\"}}","s":"stdout"}
+{"l":"{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":10,\"output_tokens\":1}}","s":"stdout"}
+{"code":0,"s":"exit"}

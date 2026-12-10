@@ -1,0 +1,221 @@
+
+===== env =====
+proxy and OLLAMA_* variables: unset
+credential variable names omitted
+which ollama: /opt/homebrew/bin/ollama
+/opt/homebrew/bin/ollama: Mach-O 64-bit executable arm64
+
+===== eligible and manifests =====
+$ target/debug/knobler-providers eligible adapters
+codex
+ollama
+rc=0
+$ target/debug/knobler-providers manifests adapters
+codex binary=codex billing=Included eligible=true live=unverified
+ollama binary=ollama billing=Included eligible=true live=verified
+rc=0
+
+===== verify checked-in recording =====
+$ target/debug/knobler-providers verify adapters/ollama.json adapters/recordings/ollama.jsonl
+ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama replay[recorded] PASS zero_cost_gate billing included
+ollama replay[recorded] PASS send_before_start_rejected Err(Invalid)
+ollama replay[recorded] PASS start_session Ok("ollama-00006a87")
+ollama replay[recorded] PASS grants_active_after_start 
+ollama replay[recorded] PASS send Ok(())
+ollama replay[recorded] PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama replay[recorded] PASS text_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS turn_done_last kinds=["text", "turn_done"]
+ollama replay[recorded] PASS no_error_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS grants_cleared_after_turn 
+ollama replay[recorded] PASS spawned_once spawns=1
+ollama replay[recorded] PASS cancel Ok(())
+ollama replay[recorded] PASS cancelled_event kinds=["cancelled"]
+ollama replay[recorded] PASS grants_cleared_after_cancel 
+ollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)
+ollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)
+ollama replay[recorded] SUITE PASS
+rc=0
+header: {"adapter":"ollama","cli_version":"ollama version is 0.40.21","knobler_recording":"1","model":"qwen2.5-coder:1.5b","origin":"recorded","prompt":"reply with the single word ok","recorded_at":"2026-12-06T01:37:24Z"}
+
+===== live local model =====
+$ target/debug/knobler-providers live adapters/ollama.json qwen2.5-coder:1.5b reply with the single word ok
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live PASS start_session Ok("ollama-00006a89")
+ollama live PASS grants_active_after_start 
+ollama live PASS send Ok(())
+ollama live PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama live PASS text_event kinds=["text", "turn_done"]
+ollama live PASS turn_done_last kinds=["text", "turn_done"]
+ollama live PASS no_error_event kinds=["text", "turn_done"]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=1
+ollama live PASS cancel Ok(())
+ollama live PASS cancelled_event kinds=["cancelled"]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE PASS
+rc=0
+
+===== fm direct (not on the kit) =====
+$ fm respond --model system --no-stream --text=...
+[38;2;255;107;128mYOU HAVE NOT AGREED TO THE FOUNDATION MODELS CLI LEGAL NOTICE & TERMS.
+Agreeing to the Foundation Models CLI Legal Notice & Terms applies to every user on the machine, so it must be run as a privileged user (e.g. 'sudo fm license').
+[0mfm_rc=69
+apple-fm.json absent
+
+===== cloud tags must not spawn =====
+$ target/debug/knobler-providers live adapters/ollama.json qwen2.5-coder:1.5b:cloud ok
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live FAIL start_session Err(BudgetBlocked)
+ollama live FAIL grants_active_after_start 
+ollama live FAIL send Err(Invalid)
+ollama live PASS no_protocol_drift kinds=[]
+ollama live FAIL text_event kinds=[]
+ollama live FAIL turn_done_last kinds=[]
+ollama live PASS no_error_event kinds=[]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=0
+ollama live FAIL cancel Err(BudgetBlocked)
+ollama live FAIL cancelled_event kinds=[]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE FAIL
+rc=1
+$ target/debug/knobler-providers live adapters/ollama.json glm-4.6:CLOUD ok
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live FAIL start_session Err(BudgetBlocked)
+ollama live FAIL grants_active_after_start 
+ollama live FAIL send Err(Invalid)
+ollama live PASS no_protocol_drift kinds=[]
+ollama live FAIL text_event kinds=[]
+ollama live FAIL turn_done_last kinds=[]
+ollama live PASS no_error_event kinds=[]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=0
+ollama live FAIL cancel Err(BudgetBlocked)
+ollama live FAIL cancelled_event kinds=[]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE FAIL
+rc=1
+
+===== tampered recording =====
+$ target/debug/knobler-providers verify adapters/ollama.json /tmp/t66-ollama-tampered.jsonl
+ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama replay[recorded] PASS zero_cost_gate billing included
+ollama replay[recorded] PASS send_before_start_rejected Err(Invalid)
+ollama replay[recorded] PASS start_session Ok("ollama-00006ae2")
+ollama replay[recorded] PASS grants_active_after_start 
+ollama replay[recorded] PASS send Ok(())
+ollama replay[recorded] PASS no_protocol_drift kinds=["turn_done"]
+ollama replay[recorded] FAIL text_event kinds=["turn_done"]
+ollama replay[recorded] PASS turn_done_last kinds=["turn_done"]
+ollama replay[recorded] PASS no_error_event kinds=["turn_done"]
+ollama replay[recorded] PASS grants_cleared_after_turn 
+ollama replay[recorded] PASS spawned_once spawns=1
+ollama replay[recorded] PASS cancel Ok(())
+ollama replay[recorded] PASS cancelled_event kinds=["cancelled"]
+ollama replay[recorded] PASS grants_cleared_after_cancel 
+ollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)
+ollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)
+ollama replay[recorded] SUITE FAIL
+rc=1
+
+===== third-party router manifest =====
+$ target/debug/knobler-providers manifests /tmp/t66-bad
+endpoint openrouter.ai is not an official or loopback host
+router_rc=2
+
+===== codex recording is synthetic =====
+$ target/debug/knobler-providers verify adapters/codex.json adapters/recordings/codex.synthetic.jsonl
+codex replay[synthetic] PASS capabilities_declared version=codex-cli 0.174.0 evidence_at=2026-12-06T00:00:00Z
+codex replay[synthetic] PASS zero_cost_gate billing included
+codex replay[synthetic] PASS send_before_start_rejected Err(Invalid)
+codex replay[synthetic] PASS start_session Ok("codex-00006ae6")
+codex replay[synthetic] PASS grants_active_after_start 
+codex replay[synthetic] PASS send Ok(())
+codex replay[synthetic] PASS no_protocol_drift kinds=["text", "turn_done"]
+codex replay[synthetic] PASS text_event kinds=["text", "turn_done"]
+codex replay[synthetic] PASS turn_done_last kinds=["text", "turn_done"]
+codex replay[synthetic] PASS no_error_event kinds=["text", "turn_done"]
+codex replay[synthetic] PASS grants_cleared_after_turn 
+codex replay[synthetic] PASS spawned_once spawns=1
+codex replay[synthetic] PASS cancel Ok(())
+codex replay[synthetic] PASS cancelled_event kinds=["cancelled"]
+codex replay[synthetic] PASS grants_cleared_after_cancel 
+codex replay[synthetic] PASS cancel_twice_rejected Err(Invalid)
+codex replay[synthetic] PASS resume_with_fresh_grants Ok(())
+codex replay[synthetic] SUITE PASS
+rc=0
+codex origin synthetic live field checked via manifests above
+
+===== OLLAMA_HOST control: raw ollama --version =====
+$ OLLAMA_HOST=http://203.0.113.10:11434 ollama --version (8 times, overlapping)
+control_version_sample:
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.21
+control_hit_lines=0
+
+===== OLLAMA_HOST treatment: record then live =====
+$ OLLAMA_HOST=http://203.0.113.10:11434 target/debug/knobler-providers record ...
+recorded 4 items to /tmp/t66-ollama-fresh.jsonl
+record_rc=0
+fresh_header:
+{"adapter":"ollama","cli_version":"ollama version is 0.40.21","knobler_recording":"1","model":"qwen2.5-coder:1.5b","origin":"recorded","prompt":"reply with the single word ok","recorded_at":"2026-12-06T03:53:26Z"}
+$ OLLAMA_HOST=http://203.0.113.10:11434 target/debug/knobler-providers verify fresh
+ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama replay[recorded] PASS zero_cost_gate billing included
+ollama replay[recorded] PASS send_before_start_rejected Err(Invalid)
+ollama replay[recorded] PASS start_session Ok("ollama-0000830a")
+ollama replay[recorded] PASS grants_active_after_start 
+ollama replay[recorded] PASS send Ok(())
+ollama replay[recorded] PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama replay[recorded] PASS text_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS turn_done_last kinds=["text", "turn_done"]
+ollama replay[recorded] PASS no_error_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS grants_cleared_after_turn 
+ollama replay[recorded] PASS spawned_once spawns=1
+ollama replay[recorded] PASS cancel Ok(())
+ollama replay[recorded] PASS cancelled_event kinds=["cancelled"]
+ollama replay[recorded] PASS grants_cleared_after_cancel 
+ollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)
+ollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)
+ollama replay[recorded] SUITE PASS
+verify_rc=0
+$ OLLAMA_HOST=http://203.0.113.10:11434 target/debug/knobler-providers live ...
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live PASS start_session Ok("ollama-0000830b")
+ollama live PASS grants_active_after_start 
+ollama live PASS send Ok(())
+ollama live PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama live PASS text_event kinds=["text", "turn_done"]
+ollama live PASS turn_done_last kinds=["text", "turn_done"]
+ollama live PASS no_error_event kinds=["text", "turn_done"]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=1
+ollama live PASS cancel Ok(())
+ollama live PASS cancelled_event kinds=["cancelled"]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE PASS
+live_host_rc=0
+treatment_hit_lines=0
+
+===== lsof/netstat unique hits =====
+(no lines containing 203.0.113.10)
+control_version_files:
+   8 Warning: client version is 0.40.21
+   8 Warning: could not connect to a running Ollama instance

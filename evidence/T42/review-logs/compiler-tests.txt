@@ -1,0 +1,9 @@
+test_generation_refuses_symlink_components (test_role_contracts.RoleContractCompilerTests.test_generation_refuses_symlink_components) ... ok
+test_role_and_capability_versions_are_independent (test_role_contracts.RoleContractCompilerTests.test_role_and_capability_versions_are_independent) ... ok
+test_stale_projection_is_rejected (test_role_contracts.RoleContractCompilerTests.test_stale_projection_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.146s
+
+OK
+EXIT:0

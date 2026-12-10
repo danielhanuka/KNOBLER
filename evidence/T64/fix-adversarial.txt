@@ -1,0 +1,2 @@
+LEAF SWAP PASS: denied with path_outside_root; outside content not read
+DIRECTORY SWAP PASS: contained with not_a_file; outside content not read

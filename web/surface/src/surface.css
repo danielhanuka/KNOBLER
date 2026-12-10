@@ -1,0 +1,101 @@
+.knobler-surface {
+  font-family: "Arial Hebrew", Arial, sans-serif;
+  line-height: 1.5;
+  color: CanvasText;
+  background: Canvas;
+  color-scheme: light dark;
+  overflow-wrap: anywhere;
+}
+.knobler-surface[data-theme="light"] { color-scheme: light; }
+.knobler-surface[data-theme="dark"] { color-scheme: dark; }
+.knobler-surface section { padding-inline: .75em; }
+.knobler-surface p, .knobler-surface li {
+  margin-block: .4em;
+  text-align: start;
+  white-space: pre-wrap;
+}
+.knobler-surface pre {
+  overflow: auto;
+  text-align: start;
+  white-space: pre;
+}
+.knobler-surface pre, .knobler-surface code {
+  font-family: "Courier New", monospace;
+  line-height: 1.5;
+}
+.knobler-surface .surface-isolate { unicode-bidi: isolate; }
+.knobler-surface .surface-list { padding-inline-start: 0; list-style: none; }
+.knobler-surface td {
+  white-space: pre-wrap;
+  text-align: start;
+  padding-inline: .5em;
+  border: 1px solid GrayText;
+}
+.knobler-surface .surface-diff-line[data-kind="added"] {
+  background: light-dark(#d4f6dc, #193e2b);
+}
+.knobler-surface .surface-diff-line[data-kind="removed"] {
+  background: light-dark(#ffe1e2, #542b30);
+}
+.knobler-surface .surface-diff-line[data-kind="header"] { font-weight: bold; }
+.knobler-surface .surface-editor { border: 1px solid GrayText; }
+.knobler-surface .surface-editor .cm-editor { min-block-size: 12em; }
+.knobler-surface .surface-mermaid { margin-inline: 0; padding-inline: .75em; border-inline-start: 3px solid GrayText; }
+.knobler-surface .surface-mermaid-edges { padding-inline-start: 1.5em; }
+.knobler-surface .surface-review-group { border-block-start: 1px solid GrayText; padding-block: .5em; }
+.knobler-surface .surface-hunk { margin-block: .75em; }
+.knobler-surface .surface-hunk[data-decision="accept"] { outline: 2px solid light-dark(#1a7f37, #56d364); }
+.knobler-surface .surface-hunk[data-decision="reject"] { outline: 2px solid light-dark(#c62828, #ff7b72); }
+.knobler-surface .surface-hunk textarea { display: block; inline-size: 100%; box-sizing: border-box; min-block-size: 3em; }
+.knobler-surface .surface-action { margin-inline-end: .5em; min-block-size: 2em; }
+.knobler-surface .surface-gate-output { border-block-start: 1px dashed GrayText; }
+.knobler-surface .surface-academy {
+  border-block-start: 1px solid GrayText;
+  padding-block: .75em;
+  margin-block: .75em;
+}
+.knobler-surface .surface-academy-event {
+  margin-block: .5em;
+  padding-block: .5em;
+  padding-inline: .75em;
+  border-inline-start: 3px solid GrayText;
+  background: light-dark(#f4f6f8, #22262b);
+}
+.knobler-surface .surface-academy-event h3 {
+  margin-block: 0 .35em;
+  font-size: 1em;
+  text-align: start;
+}
+.knobler-surface .surface-academy-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin-block: .5em;
+}
+.knobler-surface .surface-academy-tabs button {
+  background: Canvas;
+  color: CanvasText;
+  border: 1px solid GrayText;
+  padding-block: .35em;
+  padding-inline: .75em;
+  min-block-size: 2em;
+  font: inherit;
+  cursor: pointer;
+}
+.knobler-surface .surface-academy-tabs button[aria-selected="true"] {
+  background: light-dark(#dbeafe, #1e3a5f);
+  color: CanvasText;
+  border-color: light-dark(#1d4ed8, #60a5fa);
+  font-weight: bold;
+}
+.knobler-surface .surface-academy-tabs button:focus-visible {
+  outline: 2px solid light-dark(#1d4ed8, #60a5fa);
+  outline-offset: 2px;
+}
+.knobler-surface .surface-academy-body { padding-block: .25em; }
+.knobler-surface .surface-academy-concepts {
+  margin-block-start: .5em;
+  padding-block-start: .35em;
+  border-block-start: 1px dashed GrayText;
+  font-size: .9em;
+}

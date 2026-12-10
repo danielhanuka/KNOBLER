@@ -1,0 +1,1 @@
+ADVERSARIAL PASS: outside content not read ('inside'); swap triggered=False

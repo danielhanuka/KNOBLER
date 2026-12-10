@@ -1,0 +1,36 @@
+     Running unittests src/main.rs (kn-4408f4aca2771bbb)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/acceptance.rs (acceptance-c3a8960adbc607af)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.40s
+     Running tests/adapters.rs (adapters-29680132777d1637)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/daily.rs (daily-e96fbf2b31d96115)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+     Running tests/phone.rs (phone-d6f784fbc098aaa7)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+     Running unittests src/lib.rs (knoblerd-cb3a9f5de619b540)
+test providers::tests::a_binary_outside_the_launchd_path_is_found_in_a_fallback_directory ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (knoblerd-856905ad3655ae15)
+test rpc::tests::a_stored_choice_that_stopped_being_eligible_is_refused_not_replaced ... ok
+test rpc::tests::adapter_selection_is_persisted_and_ineligible_is_a_hebrew_error ... ok
+test rpc::tests::a_failed_gate_is_reported_as_a_gate_failure_not_a_provider_failure ... ok
+test result: ok. 24 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.69s
+     Running tests/daemon.rs (daemon-cc06c702ca74cab3)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/daily.rs (daily-37894937de09c047)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+     Running tests/exec.rs (exec-e1a593d9daedc073)
+test results_that_pass_alone_but_break_together_are_caught_by_the_queue ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+     Running tests/guard.rs (guard-6da10dfeada330c2)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+     Running tests/media.rs (media-8ebf855484f7ccdb)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+     Running tests/notify.rs (notify-cf8323f191144e1f)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/notify_sim.rs (notify_sim-076011ff308c8486)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.07s
+     Running tests/workspace.rs (workspace-56e25f8ac9042671)
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

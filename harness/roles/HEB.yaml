@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: HEB
+version: "1.0.0"
+name: Hebrew UX
+tier: hebrew
+purpose: Corpus, audit, typography, accessibility, voice, BiDi rules
+capability_set: capabilities/HEB.yaml
+activation_skill: heb
+contract_test: role-heb-contract
+inputs:
+  - user_facing_surfaces
+  - hebrew_fixture_corpus
+  - accessibility_requirements
+outputs:
+  - hebrew_audit
+  - typography_measurements
+  - bidi_fixes
+required_gates:
+  - role_contract_test_passed
+  - hebrew_fixture_audit
+  - bidi_render_check
+  - voice_accessibility_check

@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: REL
+role_id: REL
+version: "1.0.0"
+capabilities:
+  - build
+  - ship
+  - audit

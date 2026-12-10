@@ -1,0 +1,10 @@
+Xcode 27.2
+Build version 27B52
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+v24.23.0
+Version: 2.46.0
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131

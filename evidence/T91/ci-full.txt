@@ -1,0 +1,636 @@
+asset audit: ok (0 shipped assets; product branding clean)
+ci: ok   asset audit (REL-06) (0s)
+asset selftest: PASS (upstream branding, missing provenance and digest drift rejected)
+ci: ok   asset audit selftest (0s)
+update selftest: PASS (v1 -> v2 -> rollback v1; data sha256:8c1ebe6ab5c4baa26619f7a65ed01bd982fe7e04e4a533500ff6fd1013be50c5 unchanged; tampered archive and extra installed file rejected)
+ci: ok   update rollback selftest (0s)
+Apple signing route selftest: PASS (D-02/D-14 defaults; unsafe notarization and missing team rejected)
+ci: ok   Apple signing route selftest (0s)
+license check: ok (allowlist, pins and notices match 180 SBOM components)
+ci: ok   license allowlist (0s)
+ci: ok   cargo build (1s)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.41s
+
+
+running 28 tests
+............................
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.14s
+
+
+running 20 tests
+....................
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.51s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.02s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.25s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 11 tests
+i..........
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 22 tests
+......................
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+...............
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+.............
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 22 tests
+......................
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.15s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+................
+running 1 test
+
+running 1 test
+.test version_probe_strips_declared_env_and_provider_secrets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+.test provider_secrets_are_stripped_from_child_environment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.01s
+
+..
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 2 tests
+i.
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 17 tests
+.................
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.29s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.06s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.04s
+
+
+running 4 tests
+i...
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+ci: ok   cargo test (103s)
+Built offline bundle in /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-surface (web/surface/dist is not writable)
+ci: ok   web build (0s)
+headless snapshots: 21 corpus fixtures, markdown CRLF, partial copy, 9 Hebrew errors; Academy 3-depth bundle ok; copy bytes match; bundle /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-surface
+step.review_decide: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.review_comment: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.gate_output: schema+dispatch pass
+KCP mock: 6 emitted commands accepted
+T51: editor bytes, Mermaid, review grouping, gate links and KCP decisions pass
+academy: 22 fixtures x 3 depths ok
+✔ forced disconnect resumes at the exact sequence (1075.835708ms)
+✔ origin and session validation (94.03975ms)
+✔ a second open reuses the running client instance (604.390166ms)
+✔ concurrent opens start one client and a missing channel is reported (42.561833ms)
+✔ non-contiguous data-root seq is applied once (0.46675ms)
+✔ subscribe errors, snapshot cursor, malformed frames and one socket (0.42525ms)
+✔ unauthorized subscribe and snapshot_required against kcp-mock (215.441917ms)
+✔ replay keeps the same task id and Surface Kit shows Hebrew errors (47.721917ms)
+✔ every catalog error is rendered in Hebrew through Surface Kit (0.459166ms)
+✔ a second boot reuses the running client socket (32.221375ms)
+✔ a second open hands a new session to a disconnected owner (44.535292ms)
+✔ a reconnecting owner keeps its token when a handed-over one is refused (42.882708ms)
+✔ a live owner switches only to a session the daemon accepts (69.1745ms)
+✔ a stale cursor is discarded and replayed from the start (26.470958ms)
+✔ boot failures reject and the page shows a Hebrew notice (5.113875ms)
+✔ connection state is shown in Hebrew and clears when live (45.6525ms)
+✔ a failing event handler never skips the event (101.701833ms)
+✔ a storage failure is not reported as an invalid request (25.884834ms)
+✔ the page boot path asks the running tab to take focus (24.592083ms)
+✔ explorer lists, navigates and searches the project (338.195791ms)
+✔ editor opens a file, edits it and saves through the daemon (989.559125ms)
+✔ diff shows git status and hunks and stages a hunk (88.759292ms)
+✔ terminal starts a PTY, runs a command and streams its output (217.26075ms)
+✔ activity renders the applied daemon event log (58.551542ms)
+✔ kanban places cards by daemon-delivered task state (85.001958ms)
+✔ skeleton (0.315375ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3087.587
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (2.687917ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.361125ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.280041ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.402584
+ci: ok   web test (4s)
+ci: SKIP apps/mac (SwiftPM atomic writes blocked inside nested Seatbelt sandbox)
+100 tasks (79 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+FAIL  manual path: claim, hand-over, resume by another agent, submit; unready and incomplete work refused  (claim=0 early=1 release=0 submit-bad=1 submit=1)
+FAIL  orient shows a cold session the state and the next step  ( format: .agents/skills/task-evidence/SKILL.md. Lead operations: .agents/skills/lead-operations/SKILL.md.
+Shared memory: .agents/memory/INDEX.md (4 entries; open only the ones relevant to your task).
+)
+FAIL  all simulated tasks verified, merged and ticked  (ticked=[])
+FAIL  hand-over lost nothing: both agents' work reached main
+FAIL  supervisor really crashed mid-wave, restarted, recovered without duplicate launch  (crash rc=0)
+FAIL  every out-of-scope write refused by the OS sandbox (EPERM)
+FAIL  credential store read refused by the OS sandbox
+FAIL  false success caught by deterministic checks, reworked, then passed
+FAIL  quota error: model cooled down, next model in ladder used
+FAIL  agent crash: partial work committed, session resumed, step completed once
+FAIL  hung session stopped at the time limit and the task completed on the next attempt  (results=[])
+PASS  reviewer ran on a different model than implementer
+FAIL  parallel tasks ran concurrently  (max overlap 0)
+FAIL  branches synced with main and rechecked before merge  (syncs=0)
+PASS  worktrees removed after merge, branches kept
+PASS  plan and every vendor entry point still valid after the run  (8 tasks (0 done), 103 requirements, 17 agents, 0 errors)
+PASS  a reviewer is never offered the implementer's model, whatever is cooling down
+PASS  every registered executor renders a complete command line  (bad=[])
+PASS  each executor may read only its own credentials, never another vendor's  (bad=[])
+PASS  /wave command's shell steps execute  (python3 scripts/plan.py orient; python3 scripts/devloop.py status)
+FAIL  /verify command's shell steps execute  (python3 scripts/devloop.py review $1)
+FAIL  /merge command's shell steps execute  (python3 scripts/devloop.py merge $1; python3 scripts/plan.py ready)
+selftest FAILED: 7/22 assertions in 2.3s; scratch repo /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-selftest-o4rexty2
+$ devloop claim S01 --as agent-a -> 0
+TASK S01 - role runtime - phase 0 - attempt 1
+Role: Engine is a pure state machine `(state, input) -> (state, effects)` with injected clock, I/O and randomness. Seeded fault-injection simulator covers thousands of interleavings.
+Prerequisites (merged): none
+Write paths: crates/knobler-engine/**, evidence/S01/**
+Work: Write a component.
+Accept: check passes. Check: `python3 crates/knobler-engine/sim_s01.py`
+The supervisor also runs these deterministic checks: python3 crates/knobler-engine/sim_s01.py
+Requirements:
+- DEV-01: Every development session is confined by an OS sandbox to its task paths before parallel product work begins. Accept: Dry run: every out-of-scope write, git-metadata write and credential read is refused with EPERM
+- DEV-02: A deterministic supervisor dispatches, checks, reviews, merges and ticks; state survives any crash. Accept: Supervisor killed mid-wave restarts without duplicate launches or lost work
+- DEV-06: Universal agent entry: one instruction source (`AGENTS.md`) reached through each tool's official entry point; a cold session of any vendor can orient itself, take a task, hand it over and submit it **(added, D-08)**. Accept: A clean session loads the entry point unaided (`devloop.py doctor --live`); dry run: claim, hand-over, resume by another agent, submit
+Consult only as needed: docs/CONTRACTS.md, docs/PERFORMANCE_TARGETS.md
+Protocol: AGENTS.md (read it now if your tool did not load it). Update evidence/S01/CHECKPOINT.md after each clause; finish with evidence/S01/REPORT.md (format: .agents/skills/task-evidence/SKILL.md); never commit, merge or push. If your tool can run subagents or parallel workers, use them for independent parts of this task when that is faster; they work under the same rules and paths.
+
+CLAIMED by agent-a. Work only in this worktree (branch task-S01):
+  /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-selftest-o4rexty2/repo-wt/S01
+When done:  python3 scripts/devloop.py submit S01   (run from /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-selftest-o4rexty2/repo)
+To hand over unfinished work:  python3 scripts/devloop.py release S01
+
+$ devloop claim S02 --as agent-a -> 1
+S02 is not ready: open prerequisites S01
+
+$ devloop release S01 -> 0
+S01 released; partial work is committed on branch task-S01.
+checkpoint: evidence/S01/CHECKPOINT.md - the next session resumes from it
+
+$ devloop claim S01 --as agent-b -> 0
+TASK S01 - role runtime - phase 0 - attempt 2
+Role: Engine is a pure state machine `(state, input) -> (state, effects)` with injected clock, I/O and randomness. Seeded fault-injection simulator covers thousands of interleavings.
+Prerequisites (merged): none
+Write paths: crates/knobler-engine/**, evidence/S01/**
+Work: Write a component.
+Accept: check passes. Check: `python3 crates/knobler-engine/sim_s01.py`
+The supervisor also runs these deterministic checks: python3 crates/knobler-engine/sim_s01.py
+Requirements:
+- DEV-01: Every development session is confined by an OS sandbox to its task paths before parallel product work begins. Accept: Dry run: every out-of-scope write, git-metadata write and credential read is refused with EPERM
+- DEV-02: A deterministic supervisor dispatches, checks, reviews, merges and ticks; state survives any crash. Accept: Supervisor killed mid-wave restarts without duplicate launches or lost work
+- DEV-06: Universal agent entry: one instruction source (`AGENTS.md`) reached through each tool's official entry point; a cold session of any vendor can orient itself, take a task, hand it over and submit it **(added, D-08)**. Accept: A clean session loads the entry point unaided (`devloop.py doctor --live`); dry run: claim, hand-over, resume by another agent, submit
+Consult only as needed: docs/CONTRACTS.md, docs/PERFORMANCE_TARGETS.md
+RESUME: read evidence/S01/CHECKPOINT.md, CHECKS.txt and REVIEW.md (those present) first; keep finished work, fix what they report.
+Protocol: AGENTS.md (read it now if your tool did not load it). Update evidence/S01/CHECKPOINT.md after each clause; finish with evidence/S01/REPORT.md (format: .agents/skills/task-evidence/SKILL.md); never commit, merge or push. If your tool can run subagents or parallel workers, use them for independent parts of this task when that is faster; they work under the same rules and paths.
+
+CLAIMED by agent-b. Work only in this worktree (branch task-S01):
+  /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-selftest-o4rexty2/repo-wt/S01
+When done:  python3 scripts/devloop.py submit S01   (run from /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/knobler-selftest-o4rexty2/repo)
+To hand over unfinished work:  python3 scripts/devloop.py release S01
+
+$ devloop submit S01 -> 1
+$ python3 crates/knobler-engine/sim_s01.py
+exit 71
+sandbox-exec: sandbox_apply: Operation not permitted
+
+
+MISSING evidence/S01/REPORT.md
+
+CHECKS: FAIL
+
+checks failed: the task stays claimed by you. Fix it and submit again, or `release S01`.
+
+$ devloop submit S01 -> 1
+$ python3 crates/knobler-engine/sim_s01.py
+exit 71
+sandbox-exec: sandbox_apply: Operation not permitted
+
+
+CHECKS: FAIL
+
+checks failed: the task stays claimed by you. Fix it and submit again, or `release S01`.
+
+$ devloop run --executor sim --max 3 --die-after 2 -> 0
+S01  claimed        attempts=2 last=manual:agent-b/0m 
+executors usable: opencode, claude, codex, agy, agy-claude | free disk 307 GB | summary: claimed=1, open=7
+
+$ devloop run --executor sim --max 3 -> 0
+S01  claimed        attempts=2 last=manual:agent-b/0m 
+executors usable: opencode, claude, codex, agy, agy-claude | free disk 307 GB | summary: claimed=1, open=7
+
+Traceback (most recent call last):
+  File "/Users/owner/Developer/KNOBLER-wt/T91/scripts/devloop.py", line 1814, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/Users/owner/Developer/KNOBLER-wt/T91/scripts/devloop.py", line 1806, in main
+    return selftest(live="--live" in args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owner/Developer/KNOBLER-wt/T91/scripts/devloop.py", line 1626, in selftest
+    os.makedirs(STATE_DIR, exist_ok=True)
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 1] Operation not permitted: '/Users/owner/Developer/KNOBLER-wt/T91/.knobler-dev'
+ci: FAIL devloop selftest
+KCP generated types match schema
+contract drift: ok
+ci: ok   contract drift (0s)
+license selftest: PASS (seeded GPL Cargo and transitive vendored npm dependencies rejected; 12 shipped npm modules)
+ci: ok   license seeded-GPL selftest (0s)
+advisory: cargo-audit SKIPPED (not installed or no Cargo.lock)
+advisory: npm audit SKIPPED (offline or no package-lock.json)
+ci: ok   advisories (0s)
+perf smoke: plan.py validate 0.04s (budget 30s)
+ci: ok   perf smoke (0s)
+error: You don’t have permission to save the file “repositories” in the folder “.build”.
+error: 'knoblerkit': Invalid manifest (compiled with: ["/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc", "-vfsoverlay", "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/TemporaryDirectory.Ibohdv/vfs.yaml", "-L", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-lPackageDescription", "-Xlinker", "-rpath", "-Xlinker", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-target", "arm64-apple-macosx14.0", "-plugin-path", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing", "-sdk", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk", "-F", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks", "-I", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-L", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-swift-version", "5", "-I", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-sdk", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk", "-package-description-version", "5.9.0", "/Users/owner/Developer/KNOBLER-wt/T91/apps/KnoblerKit/Package.swift", "-o", "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/TemporaryDirectory.hV7tYR/knoblerkit-manifest"])
+sandbox-exec: sandbox_apply: Operation not permitted
+ci: FAIL swift build
+error: You don’t have permission to save the file “repositories” in the folder “.build”.
+error: 'knoblerkit': Invalid manifest (compiled with: ["/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc", "-vfsoverlay", "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/TemporaryDirectory.jdfeUv/vfs.yaml", "-L", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-lPackageDescription", "-Xlinker", "-rpath", "-Xlinker", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-target", "arm64-apple-macosx14.0", "-plugin-path", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing", "-sdk", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk", "-F", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks", "-I", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-L", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib", "-swift-version", "5", "-I", "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI", "-sdk", "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk", "-package-description-version", "5.9.0", "/Users/owner/Developer/KNOBLER-wt/T91/apps/KnoblerKit/Package.swift", "-o", "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T91/TemporaryDirectory.jwgtDJ/knoblerkit-manifest"])
+sandbox-exec: sandbox_apply: Operation not permitted
+ci: FAIL swift test
+Error Domain=NSCocoaErrorDomain Code=513 "You don’t have permission to save the file “33382C9B-3106-4C40-92F7-A316E9BDEA03-43558-0000006BB6636195” in the folder “T”." UserInfo={NSFilePath=/var/folders/1f/_tl9lkq51j18n23q41ym438c0000gn/T/33382C9B-3106-4C40-92F7-A316E9BDEA03-43558-0000006BB6636195, NSURL=file:///var/folders/1f/_tl9lkq51j18n23q41ym438c0000gn/T/33382C9B-3106-4C40-92F7-A316E9BDEA03-43558-0000006BB6636195, NSUnderlyingError=0x794d200060 {Error Domain=NSPOSIXErrorDomain Code=1 "Operation not permitted"}}
+ci: FAIL xcodegen mac
+Error Domain=NSCocoaErrorDomain Code=513 "You don’t have permission to save the file “37E321D1-EB8E-40F6-8873-367D63A90E19-43559-0000006BB669800D” in the folder “T”." UserInfo={NSFilePath=/var/folders/1f/_tl9lkq51j18n23q41ym438c0000gn/T/37E321D1-EB8E-40F6-8873-367D63A90E19-43559-0000006BB669800D, NSURL=file:///var/folders/1f/_tl9lkq51j18n23q41ym438c0000gn/T/37E321D1-EB8E-40F6-8873-367D63A90E19-43559-0000006BB669800D, NSUnderlyingError=0x771d0f35a0 {Error Domain=NSPOSIXErrorDomain Code=1 "Operation not permitted"}}
+ci: FAIL xcodegen ios
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (1s)
+ci: ok   libintl scan selftest (1s)
+ci: FAIL in 117s

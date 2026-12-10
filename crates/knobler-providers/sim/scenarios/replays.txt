@@ -1,0 +1,26 @@
+# Scenario followed by cumulative virtual milliseconds and event kind.
+[success]
+0 text Checking
+0 side_effect ready
+0 success_claim Verification passed
+[false_success]
+0 text Checking
+0 side_effect broken
+0 success_claim Verification passed
+[quota_exhaustion]
+0 text Checking
+0 quota_exhausted
+[crash_after_side_effect]
+0 side_effect partial
+0 outcome_unknown
+[slow_stream]
+0 text Starting
+100 text Still working
+250 success_claim Verification passed
+[cancel]
+0 text Starting
+100 success_claim Verification passed
+[resume]
+0 text Starting
+100 text Continuing
+200 success_claim Verification passed

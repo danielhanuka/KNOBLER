@@ -1,0 +1,567 @@
+{
+ "_comment": "Executor registry for scripts/devloop.py: one entry per agent CLI the supervisor can drive. Adding a vendor is data, not code. A ladder entry in tasks/agents.json is `executor:model` (no prefix means the default executor). `enabled` is the owner's switch (D-01); `devloop.py doctor --live NAME` proves an entry on this machine and records it in tasks/executor_health.json. Placeholders: {prompt} {model} {session} {uuid} {agent} {title}. `model_args` is dropped when the model is `default`. `resume_argv` is used only to continue an interrupted attempt on the same model; executors without it resume from evidence/<TASK>/CHECKPOINT.md, which works for every vendor. `home_write` and `home_write_deny` are sandbox write rules relative to $HOME; `creds` are the executor's own credential locations, readable only by its own sessions; `exec_allow` lifts a process-exec deny the CLI needs. `quota` and `auth` are regexes matched on the tail of a failed session's output. `quota_scope: prefix` means a usage limit covers every model sharing the `plan/` prefix, so they cool down together.",
+ "default": "opencode",
+ "env_strip": [
+  "ANTHROPIC_API_KEY",
+  "ANTHROPIC_AUTH_TOKEN",
+  "CLAUDE_CODE_OAUTH_TOKEN",
+  "OPENAI_API_KEY",
+  "CODEX_API_KEY",
+  "GEMINI_API_KEY",
+  "GOOGLE_API_KEY",
+  "XAI_API_KEY",
+  "GROK_BUILD_API_KEY",
+  "CURSOR_API_KEY",
+  "OPENROUTER_API_KEY",
+  "AWS_ACCESS_KEY_ID",
+  "AWS_SECRET_ACCESS_KEY",
+  "AWS_SESSION_TOKEN",
+  "GITHUB_TOKEN",
+  "GH_TOKEN",
+  "KNOBLER_PROBE_SCRATCH",
+  "KNOBLER_SANDBOX_REQUIRE_LIVE",
+  "KNOBLER_VM_LIVE"
+ ],
+ "executors": {
+  "opencode": {
+   "enabled": true,
+   "vendor": "OpenCode (opencode.ai)",
+   "bin": "opencode",
+   "version_argv": [
+    "opencode",
+    "--version"
+   ],
+   "argv": [
+    "opencode",
+    "run",
+    "--standalone",
+    "--format",
+    "json",
+    "--auto",
+    "--session",
+    "{session}",
+    "--agent",
+    "{agent}",
+    "--title",
+    "{title}"
+   ],
+   "model_args": [
+    "-m",
+    "{model}"
+   ],
+   "prompt_args": [
+    "{prompt}"
+   ],
+   "resume_argv": "same",
+   "log": "opencode-json",
+   "entry_point": "AGENTS.md (native), .opencode/agents, .opencode/commands, .agents/skills",
+   "home_write": [
+    ".local/share/opencode",
+    ".local/state/opencode"
+   ],
+   "home_write_deny": [],
+   "creds": [
+    ".local/share/opencode/auth.json"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "quota",
+    "insufficient balance",
+    "payment required",
+    "governor",
+    "model unavailable",
+    "no-route"
+   ],
+   "auth": [
+    "not authenticated",
+    "unauthorized",
+    "invalid api key"
+   ],
+   "quota_scope": "prefix",
+   "max_sessions": 6,
+   "env_files": {
+    "DEEPSEEK_API_KEY": ".env"
+   }
+  },
+  "claude": {
+   "enabled": true,
+   "vendor": "Anthropic Claude Code",
+   "bin": "claude",
+   "version_argv": [
+    "claude",
+    "--version"
+   ],
+   "argv": [
+    "claude",
+    "--print",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--dangerously-skip-permissions",
+    "--exclude-dynamic-system-prompt-sections",
+    "--session-id",
+    "{uuid}"
+   ],
+   "model_args": [
+    "--model",
+    "{model}"
+   ],
+   "prompt_args": [
+    "{prompt}"
+   ],
+   "resume_argv": [
+    "claude",
+    "--print",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--dangerously-skip-permissions",
+    "--exclude-dynamic-system-prompt-sections",
+    "--resume",
+    "{uuid}"
+   ],
+   "log": "text",
+   "entry_point": "CLAUDE.md (imports AGENTS.md), .claude/skills (generated mirror)",
+   "home_write": [
+    ".claude",
+    ".claude.json",
+    ".claude.json.lock",
+    ".claude.json.backup"
+   ],
+   "home_write_deny": [
+    ".claude/settings.json",
+    ".claude/CLAUDE.md",
+    ".claude/skills",
+    ".claude/agents",
+    ".claude/commands",
+    ".claude/hooks",
+    ".claude/plugins"
+   ],
+   "creds": [
+    ".claude",
+    ".claude.json",
+    "Library/Keychains"
+   ],
+   "exec_allow": [
+    "/usr/bin/security"
+   ],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "limit reached",
+    "out of extra usage",
+    "quota",
+    "usage_limit",
+    "rate_limit",
+    "hit your",
+    "out of usage credits"
+   ],
+   "auth": [
+    "invalid api key",
+    "please run /login",
+    "not logged in",
+    "authentication_error",
+    "oauth token has expired",
+    "oauth_refresh_store_refused",
+    "failed to refresh oauth token"
+   ],
+   "family": "claude",
+   "billing": "subscription",
+   "max_sessions": 6
+  },
+  "codex": {
+   "enabled": true,
+   "vendor": "OpenAI Codex CLI",
+   "bin": "codex",
+   "version_argv": [
+    "codex",
+    "--version"
+   ],
+   "argv": [
+    "codex",
+    "exec",
+    "--json",
+    "--skip-git-repo-check",
+    "--dangerously-bypass-approvals-and-sandbox"
+   ],
+   "model_args": [
+    "-m",
+    "{model}"
+   ],
+   "prompt_args": [
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": "AGENTS.md (native), .agents/skills",
+   "home_write": [
+    ".codex"
+   ],
+   "home_write_deny": [
+    ".codex/config.toml",
+    ".codex/AGENTS.md",
+    ".codex/rules",
+    ".codex/skills",
+    ".codex/hooks"
+   ],
+   "creds": [
+    ".codex"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "limit reached",
+    "quota"
+   ],
+   "auth": [
+    "not logged in",
+    "401 unauthorized",
+    "token expired",
+    "please log in"
+   ],
+   "family": "gpt",
+   "max_sessions": 6
+  },
+  "gemini": {
+   "enabled": true,
+   "vendor": "Google Gemini CLI",
+   "bin": "gemini",
+   "version_argv": [
+    "gemini",
+    "--version"
+   ],
+   "argv": [
+    "gemini",
+    "--approval-mode",
+    "yolo",
+    "--skip-trust",
+    "--output-format",
+    "stream-json"
+   ],
+   "model_args": [
+    "-m",
+    "{model}"
+   ],
+   "prompt_args": [
+    "-p",
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": ".gemini/settings.json (context.fileName = AGENTS.md), .agents/skills",
+   "home_write": [
+    ".gemini"
+   ],
+   "home_write_deny": [
+    ".gemini/settings.json",
+    ".gemini/GEMINI.md",
+    ".gemini/skills",
+    ".gemini/extensions",
+    ".gemini/policies"
+   ],
+   "creds": [
+    ".gemini"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "quota",
+    "rate limit",
+    "resource_exhausted",
+    "limit reached"
+   ],
+   "auth": [
+    "please set an auth method",
+    "failed to login",
+    "unauthenticated",
+    "re-authenticate"
+   ],
+   "family": "gemini",
+   "max_sessions": 2
+  },
+  "grok": {
+   "enabled": false,
+   "vendor": "xAI Grok Build CLI",
+   "bin": "grok",
+   "version_argv": [
+    "grok",
+    "--version"
+   ],
+   "argv": [
+    "grok",
+    "--always-approve",
+    "--sandbox",
+    "disabled",
+    "--output-format",
+    "streaming-json",
+    "--session-id",
+    "{uuid}"
+   ],
+   "model_args": [
+    "-m",
+    "{model}"
+   ],
+   "prompt_args": [
+    "-p",
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": "AGENTS.md; CLAUDE.md and .claude/skills through its harness compatibility (only in a folder the owner trusted)",
+   "home_write": [
+    ".grok"
+   ],
+   "home_write_deny": [
+    ".grok/config.toml"
+   ],
+   "creds": [
+    ".grok"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "quota",
+    "limit reached",
+    "balance exhausted",
+    "payment required"
+   ],
+   "auth": [
+    "not logged in",
+    "not signed in",
+    "grok login",
+    "unauthorized"
+   ],
+   "family": "grok",
+   "max_sessions": 8,
+   "entry_via_brief": true
+  },
+  "cursor": {
+   "enabled": true,
+   "vendor": "Cursor Agent CLI",
+   "bin": "cursor-agent",
+   "version_argv": [
+    "cursor-agent",
+    "--version"
+   ],
+   "argv": [
+    "cursor-agent",
+    "--print",
+    "--force",
+    "--trust",
+    "--sandbox",
+    "disabled",
+    "--output-format",
+    "stream-json"
+   ],
+   "model_args": [
+    "--model",
+    "{model}"
+   ],
+   "prompt_args": [
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": "AGENTS.md (native)",
+   "home_write": [
+    ".cursor"
+   ],
+   "home_write_deny": [
+    ".cursor/cli-config.json",
+    ".cursor/rules",
+    ".cursor/skills",
+    ".cursor/hooks.json",
+    ".cursor/mcp.json"
+   ],
+   "creds": [
+    ".cursor",
+    ".config/cursor"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "quota",
+    "limit reached"
+   ],
+   "auth": [
+    "not logged in",
+    "authentication required",
+    "unauthorized"
+   ],
+   "max_sessions": 2
+  },
+  "agy": {
+   "enabled": true,
+   "vendor": "Google Antigravity CLI (Gemini quota pool)",
+   "bin": "agy",
+   "version_argv": [
+    "agy",
+    "--version"
+   ],
+   "argv": [
+    "agy",
+    "--output-format",
+    "stream-json",
+    "--dangerously-skip-permissions"
+   ],
+   "model_args": [
+    "--model",
+    "{model}"
+   ],
+   "prompt_args": [
+    "--print",
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": "AGENTS.md (native)",
+   "home_write": [
+    "Library/Application Support/antigravity",
+    ".gemini"
+   ],
+   "home_write_deny": [
+    ".gemini/settings.json"
+   ],
+   "creds": [
+    "Library/Application Support/antigravity",
+    ".gemini",
+    "Library/Keychains"
+   ],
+   "exec_allow": [
+    "/usr/bin/security"
+   ],
+   "quota": [
+    "quota",
+    "rate limit",
+    "resource_exhausted",
+    "limit reached"
+   ],
+   "auth": [
+    "not logged in",
+    "sign in",
+    "unauthenticated",
+    "login required"
+   ],
+   "family": "gemini",
+   "max_sessions": 5,
+   "quota_scope": "executor"
+  },
+  "agy-claude": {
+   "enabled": true,
+   "vendor": "Google Antigravity CLI (Claude quota pool)",
+   "bin": "agy",
+   "version_argv": [
+    "agy",
+    "--version"
+   ],
+   "argv": [
+    "agy",
+    "--output-format",
+    "stream-json",
+    "--dangerously-skip-permissions"
+   ],
+   "model_args": [
+    "--model",
+    "{model}"
+   ],
+   "prompt_args": [
+    "--print",
+    "{prompt}"
+   ],
+   "log": "text",
+   "entry_point": "AGENTS.md (native)",
+   "home_write": [
+    "Library/Application Support/antigravity",
+    ".gemini"
+   ],
+   "home_write_deny": [
+    ".gemini/settings.json"
+   ],
+   "creds": [
+    "Library/Application Support/antigravity",
+    ".gemini",
+    "Library/Keychains"
+   ],
+   "exec_allow": [
+    "/usr/bin/security"
+   ],
+   "quota": [
+    "quota",
+    "rate limit",
+    "resource_exhausted",
+    "limit reached"
+   ],
+   "auth": [
+    "not logged in",
+    "sign in",
+    "unauthenticated",
+    "login required"
+   ],
+   "family": "claude",
+   "max_sessions": 6,
+   "quota_scope": "executor"
+  },
+  "deepseek": {
+   "enabled": false,
+   "vendor": "DeepSeek API via OpenCode (D-12)",
+   "bin": "opencode",
+   "version_argv": [
+    "opencode",
+    "--version"
+   ],
+   "argv": [
+    "opencode",
+    "run",
+    "--standalone",
+    "--format",
+    "json",
+    "--auto",
+    "--session",
+    "{session}",
+    "--agent",
+    "{agent}",
+    "--title",
+    "{title}"
+   ],
+   "model_args": [
+    "-m",
+    "{model}"
+   ],
+   "prompt_args": [
+    "{prompt}"
+   ],
+   "resume_argv": "same",
+   "log": "opencode-json",
+   "entry_point": "AGENTS.md (native), .opencode/agents, .opencode/commands, .agents/skills",
+   "home_write": [
+    ".local/share/opencode",
+    ".local/state/opencode"
+   ],
+   "home_write_deny": [],
+   "creds": [
+    ".local/share/opencode/auth.json"
+   ],
+   "exec_allow": [],
+   "quota": [
+    "usage limit",
+    "rate limit",
+    "quota",
+    "insufficient balance",
+    "payment required",
+    "governor",
+    "model unavailable",
+    "no-route"
+   ],
+   "auth": [
+    "not authenticated",
+    "unauthorized",
+    "invalid api key"
+   ],
+   "family": "deepseek",
+   "quota_scope": "executor",
+   "max_sessions": 12,
+   "env_files": {
+    "DEEPSEEK_API_KEY": ".env"
+   }
+  }
+ }
+}

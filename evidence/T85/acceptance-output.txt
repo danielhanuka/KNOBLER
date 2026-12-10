@@ -1,0 +1,28 @@
+T85 academy acceptance (ACA-01, ACA-03)
+CLAUSE PASS: every command, error, decision and diff offers three depths citing the actual event
+evt-cmd: concepts=["git"]
+evt-err: concepts=["build"]
+evt-dec: concepts=["security"]
+evt-diff: concepts=["git", "review"]
+CLAUSE PASS: Hebrew sandbox exercise completes and is removed afterwards
+wrong=false right=true status=נכון. ההתקדמות נשמרה. sandboxLeftovers=0
+CLAUSE PASS: progress persists across a new store instance
+completed=["git-readme"] git=AcademyConceptState(score: 2, boxIndex: 1, nextReview: 1172800) explained=4
+CLAUSE PASS: mastered concepts stop being explained by default; owner can still ask
+auto=nil forced=lesson git=AcademyConceptState(score: 7, boxIndex: 0, nextReview: 1086400)
+CLAUSE PASS: learning mode off hides all teaching, keeps data, and persists the switch
+off: lesson=nil explain=nil offer=false review=[] exercise=learningOff; data kept; switch persisted
+CLAUSE PASS: spaced review offers weak concepts only when due
+due after 1 day: ["git"]
+CLAUSE PASS: Hebrew chrome has no bidi controls and the module installs into the registry
+availability Optional(KnoblerMac.FeatureAvailability.planned(taskID: "T84")) -> Optional(KnoblerMac.FeatureAvailability.active); view constructed
+CLAUSE PASS: sandbox refuses repositories, bad ids and bad file names; errors are reported truthfully
+repo/sub/bad id/bad names refused; messages distinct and not learningOff
+CLAUSE PASS: corrupt progress is backed up, never silently overwritten; duplicate events collapse
+backup=corrupt.corrupt-7-1BB5AEA5-B7F8-470F-9035-307EF1267ED6.json kept bytes; events=1
+CLAUSE PASS: native fallback text carries no bidi controls even for hostile events
+stripped; direction by first strong
+RESULT pass
+T85 academy surface acceptance (ACA-01, WebKit)
+WebKit: 3 tabs, depth switch ok, DOM free of bidi controls, event cited (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T85/knobler-surface/index.html)
+RESULT pass

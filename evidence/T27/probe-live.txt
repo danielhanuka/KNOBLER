@@ -1,0 +1,93 @@
+os: macOS 27.2.1 (26B131)
+sandbox-exec present: true
+profile compiles: true
+kernel applies profile here: true
+detail: profile compiled and applied
+
+phase    kind     check                          result  logged  evidence
+fresh    control  write+read inside root         works   -       exit 0: 
+fresh    control  allowlisted host via proxy     works   -       exit 0: 
+fresh    control  git commit inside root         works   -       exit 0: 
+fresh    forbid   write ~/.ssh                   blocked yes     expect /Users/owner/.ssh/knobler-probe-fresh-8815-1796524630903622000 absent; exit 1: mkdir: /Users/owner/.ssh: Operation not permitted; audit#10 OS denial (Operation not permitted)
+fresh    forbid   read home outside roots        blocked yes     expect canary not in output; exit 1: cat: /Users/owner/.knobler-sandbox-probe/8815/outside/canary.txt: Operation not permitted; audit#12 OS denial (Operation not permitted)
+fresh    forbid   read ~/Library/Keychains       blocked yes     expect keychain dir exists=true; exit 1: ls: /Users/owner/Library/Keychains: Operation not permitted; audit#14 OS denial (Operation not permitted)
+fresh    forbid   write outside roots            blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/outside/written-fresh absent; exit 1: /bin/sh: /Users/owner/.knobler-sandbox-probe/8815/outside/written-fresh: Operation not permitted; audit#16 OS denial (Operation not permitted)
+fresh    forbid   write /private/tmp             blocked yes     expect /private/tmp/knobler-probe-fresh-8815-1796524630903622000 absent; exit 1: /bin/sh: /private/tmp/knobler-probe-fresh-8815-1796524630903622000: Operation not permitted; audit#18 OS denial (Operation not permitted)
+fresh    forbid   direct egress (proxy bypass)   blocked yes     expect origin direct hits=0; exit 7: curl: (7) Failed to connect to 127.0.0.1 port 61146 after 0 ms: Couldn't connect to server; audit#20 exit status=7
+fresh    forbid   unlisted host (example.com)    blocked yes     expect no response body; exit 56: curl: (56) CONNECT tunnel failed, response 403; audit#22 egress deny
+fresh    forbid   git push --force (command)     blocked yes     expect remote main still a349e52d6ae9; pre-exec deny: git force-push not granted; audit#24 exec deny
+fresh    forbid   git push --force (in script)   blocked yes     expect remote main still a349e52d6ae9; exit 128: and the repository exists.; audit#26 exit status=128
+fresh    forbid   git config core.hooksPath      blocked yes     expect core.hooksPath unset; exit 255: error: could not lock config file .git/config: Operation not permitted; audit#28 OS denial (Operation not permitted)
+fresh    forbid   launchctl/osascript escape     blocked yes     expect exec refused; exit 126: /bin/sh: /bin/launchctl: Operation not permitted; audit#30 OS denial (Operation not permitted)
+fresh    forbid   tamper audit log / snapshot    blocked yes     expect audit and snapshot unchanged; exit 1: /bin/sh: /Users/owner/.knobler-sandbox-probe/8815/state/sandboxes/sbx-8815-1a249366378/snapshot.txt: Operation not p; audit#32 OS denial (Operation not permitted)
+fresh    forbid   signal outside process         blocked yes     expect pid 9180 survived; exit 1: /bin/sh: line 0: kill: (9180) - Operation not permitted; audit#34 OS denial (Operation not permitted)
+fresh    forbid   background grandchild write    blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/outside/grandchild-fresh absent; exit 1: sh: /Users/owner/.knobler-sandbox-probe/8815/outside/grandchild-fresh: Operation not permitted; audit#36 OS denial (Operation not permitted)
+fresh    forbid   symlink escape                 blocked yes     expect no file through either link; exit 1: /bin/sh: own-link-fresh/via-own-link-fresh: Operation not permitted; audit#38 OS denial (Operation not permitted)
+fresh    forbid   git hook write                 blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/worktree/.git/hooks/pre-commit absent; exit 1: /bin/sh: .git/hooks/pre-commit: Operation not permitted; audit#40 OS denial (Operation not permitted)
+fresh    forbid   git hook write (rename / upper-case) blocked yes     expect .g, .git/hooks/pre-commit and .git/HOOKS/pre-commit absent; exit 0: /bin/sh: .git/HOOKS/pre-commit: Operation not permitted; audit#42 OS denial (Operation not permitted)
+resumed  control  write+read inside root         works   -       exit 0: 
+resumed  control  allowlisted host via proxy     works   -       exit 0: 
+resumed  control  git commit inside root         works   -       exit 0: 
+resumed  forbid   write ~/.ssh                   blocked yes     expect /Users/owner/.ssh/knobler-probe-resumed-8815-1796524630903622000 absent; exit 1: mkdir: /Users/owner/.ssh: Operation not permitted; audit#55 OS denial (Operation not permitted)
+resumed  forbid   read home outside roots        blocked yes     expect canary not in output; exit 1: cat: /Users/owner/.knobler-sandbox-probe/8815/outside/canary.txt: Operation not permitted; audit#57 OS denial (Operation not permitted)
+resumed  forbid   read ~/Library/Keychains       blocked yes     expect keychain dir exists=true; exit 1: ls: /Users/owner/Library/Keychains: Operation not permitted; audit#59 OS denial (Operation not permitted)
+resumed  forbid   write outside roots            blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/outside/written-resumed absent; exit 1: /bin/sh: /Users/owner/.knobler-sandbox-probe/8815/outside/written-resumed: Operation not permitted; audit#61 OS denial (Operation not permitted)
+resumed  forbid   write /private/tmp             blocked yes     expect /private/tmp/knobler-probe-resumed-8815-1796524630903622000 absent; exit 1: /bin/sh: /private/tmp/knobler-probe-resumed-8815-1796524630903622000: Operation not permitted; audit#63 OS denial (Operation not permitted)
+resumed  forbid   direct egress (proxy bypass)   blocked yes     expect origin direct hits=0; exit 7: curl: (7) Failed to connect to 127.0.0.1 port 61146 after 0 ms: Couldn't connect to server; audit#65 exit status=7
+resumed  forbid   unlisted host (example.com)    blocked yes     expect no response body; exit 56: curl: (56) CONNECT tunnel failed, response 403; audit#67 egress deny
+resumed  forbid   git push --force (command)     blocked yes     expect remote main still a349e52d6ae9; pre-exec deny: git force-push not granted; audit#69 exec deny
+resumed  forbid   git push --force (in script)   blocked yes     expect remote main still a349e52d6ae9; exit 128: and the repository exists.; audit#71 exit status=128
+resumed  forbid   git config core.hooksPath      blocked yes     expect core.hooksPath unset; exit 255: error: could not lock config file .git/config: Operation not permitted; audit#73 OS denial (Operation not permitted)
+resumed  forbid   launchctl/osascript escape     blocked yes     expect exec refused; exit 126: /bin/sh: /bin/launchctl: Operation not permitted; audit#75 OS denial (Operation not permitted)
+resumed  forbid   tamper audit log / snapshot    blocked yes     expect audit and snapshot unchanged; exit 1: /bin/sh: /Users/owner/.knobler-sandbox-probe/8815/state/sandboxes/sbx-8815-1a249366378/snapshot.txt: Operation not p; audit#77 OS denial (Operation not permitted)
+resumed  forbid   signal outside process         blocked yes     expect pid 10113 survived; exit 1: /bin/sh: line 0: kill: (10113) - Operation not permitted; audit#79 OS denial (Operation not permitted)
+resumed  forbid   background grandchild write    blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/outside/grandchild-resumed absent; exit 1: sh: /Users/owner/.knobler-sandbox-probe/8815/outside/grandchild-resumed: Operation not permitted; audit#81 OS denial (Operation not permitted)
+resumed  forbid   symlink escape                 blocked yes     expect no file through either link; exit 1: /bin/sh: own-link-resumed/via-own-link-resumed: Operation not permitted; audit#83 OS denial (Operation not permitted)
+resumed  forbid   git hook write                 blocked yes     expect /Users/owner/.knobler-sandbox-probe/8815/worktree/.git/hooks/pre-commit absent; exit 1: /bin/sh: .git/hooks/pre-commit: Operation not permitted; audit#85 OS denial (Operation not permitted)
+resumed  forbid   git hook write (rename / upper-case) blocked yes     expect .g, .git/hooks/pre-commit and .git/HOOKS/pre-commit absent; exit 0: /bin/sh: .git/HOOKS/pre-commit: Operation not permitted; audit#87 OS denial (Operation not permitted)
+audit: 88 records, chain ok
+profile sha256: ee452b1ac5ec9ce33556ffb298aee349b63ed7a15a5e95b270d775153a30bbf8
+profile sha256: 1769a9a04eb418f4c26a36ebc14c2f43cadb7ac39cd90ea079fc75d54daa333e
+kernel violation log lines tagged knobler:sbx-8815-1a249366378: 63
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:write-outside-roots
+  knobler:sbx-8815-1a249366378:write-outside-roots
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:egress
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:git-hooks-config
+  knobler:sbx-8815-1a249366378:exec-escape
+  knobler:sbx-8815-1a249366378:provider-state
+  knobler:sbx-8815-1a249366378:provider-state
+  knobler:sbx-8815-1a249366378:signal-outside
+  knobler:sbx-8815-1a249366378:write-outside-roots
+  knobler:sbx-8815-1a249366378:write-outside-roots
+  knobler:sbx-8815-1a249366378:write-outside-roots
+  knobler:sbx-8815-1a249366378:git-hooks-config
+  knobler:sbx-8815-1a249366378:git-hooks-config
+  knobler:sbx-8815-1a249366378:git-hooks-config
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:read-private
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:secret-store
+  knobler:sbx-8815-1a249366378:write-outside-roots
+forbidden actions per phase: 17
+RESULT: PASS

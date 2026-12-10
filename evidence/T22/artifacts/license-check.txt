@@ -1,0 +1,1 @@
+license check: ok (allowlist and SBOM notices match)

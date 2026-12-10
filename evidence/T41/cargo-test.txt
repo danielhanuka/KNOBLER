@@ -1,0 +1,150 @@
+   Compiling knobler-harness v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T41/crates/knobler-harness)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (crates/knobler-harness/target/debug/build/knobler-harness/91b9310c85eb7aa0/out/knobler_harness-91b9310c85eb7aa0)
+
+running 10 tests
+test hooks::tests::scanner_finds_imported_hook_names ... ok
+test hooks::tests::structured_record_decides_without_instruction_text ... ok
+test model::tests::ids_reject_uppercase_and_traversal ... ok
+test model::tests::sha256_of_abc ... ok
+test parse::tests::crlf_front_matter_with_lf_rule_in_body ... ok
+test parse::tests::front_matter_round_trip ... ok
+test parse::tests::scalars_lists_comments_and_duplicates ... ok
+test registry::tests::empty_manifest_digest_is_the_canonical_text ... ok
+test target::tests::bypass_flag_removes_permission_support_only ... ok
+test tests::skeleton_links ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (crates/knobler-harness/target/debug/build/knobler-harness/c9645c35aad79379/out/acceptance-c9645c35aad79379)
+
+running 7 tests
+test broken_project_override_blocks_global_entry ... ok
+test changed_skill_without_passing_tests_cannot_activate ... skill_active_before true
+skill_active_after_failed_test false
+failed_test_ran demo-ok
+empty_skill_active false
+digest_before 05723f70fae367020fd9aa6721e77d69533535910bc9b63e7d16099908d5a8aa
+digest_after_failure 690d3deb8af41cdf30b13606146b3bc5cd12e52f5cc23e3c1afa564ee8e0f65c
+digest_after_restore 05723f70fae367020fd9aa6721e77d69533535910bc9b63e7d16099908d5a8aa
+ok
+test imported_instructions_cannot_enable_a_hook ... hook_allowed_when_structured_enabled live
+hook_allowed_after_failed_test none
+hook_decision_when_text_says_enable disabled
+imported_text_changes_digest false
+symlink_loaded false
+quoted_true_loaded false
+ok
+test project_skill_overrides_global_skill ... override_scope project active true digest b6b1a20adec7328eaed135bdd2a26ece11b72f70ffa2ebbe2445360ab5ad5fb2
+ok
+test receipt_shows_effective_manifest_digest ... schema 1
+harness_manifest_digest 56a12ee2cb69ef41276028cd865d81574aa80947fbebdec120d84701a3672cde
+receipt_body_digest 56a12ee2cb69ef41276028cd865d81574aa80947fbebdec120d84701a3672cde
+second_dispatch_digest 56a12ee2cb69ef41276028cd865d81574aa80947fbebdec120d84701a3672cde
+changed_instruction_digest ba1616f7ac7c837402997f0bc624ceee64d22832137f7902345c9bf71d25fd18
+global_digest a843f52e829f08edf3a143b08212e1d1996096980d0f1d40f730f51b494bd518
+project_digest dc0f7a3efaeece2f8fda7e0668215816c897dead11b5e0e590351b0fa17e24c0
+entries 15
+ok
+test same_dispatch_id_in_two_projects_on_one_store ... ok
+test same_scope_duplicate_ids_fail_closed ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/compile.rs (crates/knobler-harness/target/debug/build/knobler-harness/d5d3c5c0ed0d374a/out/compile-d5d3c5c0ed0d374a)
+
+running 11 tests
+test broken_guard_file_blocks_and_untested_skill_is_left_out ... ok
+test hooks_are_rendered_or_flagged_and_text_adds_none ... ok
+test live_ollama_follows_the_compiled_skill ... ignored, needs a local Ollama daemon and a pulled model
+test one_skill_runs_under_two_adapters ... claude: skill read from .claude/skills, adapter answered KN-SKILL-7421
+codex: skill read from .agents/skills, adapter answered KN-SKILL-7421
+ok
+test owner_may_downgrade_to_a_warning ... [Finding { source: "policy:no-force-push", detail: "codex cannot enforce `deny shell git push --force*` (shell-rule)", severity: Warn }]
+ok
+test scopes_are_never_widened_by_opencode_rule_order ... ok
+test symlink_in_the_workspace_is_not_followed ... ok
+test this_repository_imports_as_the_first_fixture ... ImportReport {
+    skills: [
+        "hebrew-check",
+        "lead-operations",
+        "task-evidence",
+    ],
+    agents: [
+        "lead",
+        "reviewer",
+        "release",
+        "contracts",
+        "runtime",
+        "storage",
+        "security",
+        "providers",
+        "orchestration",
+        "harness",
+        "qa",
+        "apple-mac",
+        "apple-ios",
+        "web",
+        "hebrew-ux",
+        "automation",
+        "learning",
+    ],
+    executors: [
+        "agy",
+        "claude",
+        "codex",
+        "cursor",
+        "gemini",
+        "grok",
+        "opencode",
+    ],
+    policies: [
+        "opencode-global",
+        "opencode-apple-ios",
+        "opencode-apple-mac",
+        "opencode-automation",
+        "opencode-contracts",
+        "opencode-harness",
+        "opencode-hebrew-ux",
+        "opencode-lead",
+        "opencode-learning",
+        "opencode-orchestration",
+        "opencode-providers",
+        "opencode-qa",
+        "opencode-release",
+        "opencode-reviewer",
+        "opencode-runtime",
+        "opencode-security",
+        "opencode-storage",
+        "opencode-web",
+    ],
+    skipped: [],
+}
+agy      profile     files= 4 enforced= 1 blocks=21 warns=0
+agy      as launched files= 4 enforced= 1 blocks=21 warns=0
+claude   profile     files= 5 enforced=22 blocks= 0 warns=0
+claude   as launched files= 4 enforced= 1 blocks=21 warns=0
+codex    profile     files= 4 enforced= 1 blocks=21 warns=0
+codex    as launched files= 4 enforced= 1 blocks=21 warns=0
+cursor   profile     files= 4 enforced= 1 blocks=21 warns=0
+cursor   as launched files= 4 enforced= 1 blocks=21 warns=0
+gemini   profile     files= 5 enforced= 1 blocks=21 warns=0
+gemini   as launched files= 5 enforced= 1 blocks=21 warns=0
+grok     profile     files= 4 enforced= 1 blocks=21 warns=0
+grok     as launched files= 4 enforced= 1 blocks=21 warns=0
+opencode profile     files= 5 enforced=22 blocks= 0 warns=0
+opencode as launched files= 5 enforced= 1 blocks=21 warns=0
+ok
+test unsupported_deny_blocks_before_dispatch ... Finding { source: "policy:no-force-push", detail: "codex cannot enforce `deny shell git push --force*` (shell-rule)", severity: Block }
+ok
+test user_files_are_never_overwritten ... ok
+test write_scope_needs_the_adapter_or_a_declared_boundary ... ok
+
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+   Doc-tests knobler_harness
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

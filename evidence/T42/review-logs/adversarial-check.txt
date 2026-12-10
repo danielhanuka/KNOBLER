@@ -1,0 +1,4 @@
+APPEND check: REFUSED stale generated file: skills/rnt/contract.yaml; run role_contracts.py generate
+EXTRA FILE check: REFUSED RNT: unexpected skill bundle files
+STALE VERSION check: REFUSED stale generated file: skills/qa/SKILL.md; run role_contracts.py generate
+done

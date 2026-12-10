@@ -1,0 +1,48 @@
+   Compiling knobler-browser v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T60/automation/browser)
+    Building [                             ] 0/6: knobler-browser, knobler_br…    Building [===>                         ] 1/6: knobler-browser                 Building [=============>               ] 3/6: accept(test), knobler-brows…    Building [==================>          ] 4/6: accept(test), knobler-brows…    Building [=======================>     ] 5/6: accept(test)                    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.81s
+     Running unittests src/lib.rs (automation/browser/target/debug/build/knobler-browser/a09671f1203a459d/out/knobler_browser-a09671f1203a459d)
+
+running 6 tests
+test grant::tests::rejects_userinfo_and_dotdot ... ok
+test fixture::tests::click_reveals_hidden_text ... ok
+test grant::tests::tainted_navigation_asks_even_when_the_origin_is_granted ... ok
+test grant::tests::trusted_navigate_allows_and_other_origin_denies ... ok
+test grant::tests::revoked_beats_a_stale_allow_and_stop_beats_ask ... ok
+test grant::tests::default_https_port_matches_and_other_port_does_not ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/knobler-browser.rs (automation/browser/target/debug/build/knobler-browser/b0d8794129b9c7b5/out/knobler_browser-b0d8794129b9c7b5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/accept.rs (automation/browser/target/debug/build/knobler-browser/0e6232ff0680188c/out/accept-0e6232ff0680188c)
+
+running 15 tests
+test host_browser_profile_is_refused ... ok
+test missing_grant_denies_the_origin ... ok
+test granted_https_origin_does_not_launch_a_browser ... ok
+test export_cookies_asks_and_leaves_the_jar ... ok
+test dotdot_url_is_denied ... ok
+test grant_is_reread_between_steps ... ok
+test headless_fixture_workflow_runs ... ok
+test read_only_grant_cannot_navigate ... ok
+test cli_stop_reaches_a_broker_in_another_process ... ok
+test tainted_page_url_is_not_fetched ... ok
+test stop_halts_the_worker_and_its_children ... ok
+test sibling_grant_survives_revoke_and_reconnect ... ok
+test revoked_grant_is_honored_after_reconnect ... ok
+test stop_persists_until_resume ... ok
+test acceptance_command_prints_the_three_clauses ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+   Doc-tests knobler_browser
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+TEST_EXIT:0

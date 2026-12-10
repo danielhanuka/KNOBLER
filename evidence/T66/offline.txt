@@ -1,0 +1,47 @@
+$ cargo test --offline -p knobler-providers --test offline -- --include-ignored --nocapture --test-threads=1   (run 1)
+running 2 tests
+test offline_scenario_from_the_recording ... ok
+test offline_scenario_on_the_local_model ... network reachable: true
+answer lines: 153
+samples: 87; peers seen: {"127.0.0.1:11434", "127.0.0.1:64489", "127.0.0.1:64964", "127.0.0.1:64968"}
+outbound (non-loopback) connections: []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.54s
+
+$ cargo test --offline -p knobler-providers --test offline -- --include-ignored --nocapture --test-threads=1   (run 2)
+running 2 tests
+test offline_scenario_from_the_recording ... ok
+test offline_scenario_on_the_local_model ... network reachable: true
+answer lines: 151
+samples: 83; peers seen: {"127.0.0.1:11434", "127.0.0.1:64489", "127.0.0.1:64976", "127.0.0.1:64980"}
+outbound (non-loopback) connections: []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.23s
+
+$ cargo test --offline -p knobler-providers --test offline -- --include-ignored --nocapture --test-threads=1   (run 3)
+running 2 tests
+test offline_scenario_from_the_recording ... ok
+test offline_scenario_on_the_local_model ... network reachable: true
+answer lines: 153
+samples: 85; peers seen: {"127.0.0.1:11434", "127.0.0.1:64489", "127.0.0.1:65003", "127.0.0.1:65007"}
+outbound (non-loopback) connections: []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.57s
+
+$ KNOBLER_REQUIRE_OFFLINE=1 cargo test ... --ignored
+network reachable: true
+disable the network and run again
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+
+$ cargo test --offline -p knobler-providers --tests -- --include-ignored --nocapture --test-threads=1   (attempt 13, full log evidence/T66/cargo-test.txt)
+test offline_scenario_from_the_recording ... ok
+test offline_scenario_on_the_local_model ... network reachable: true
+answer lines: 22
+samples: 31; peers seen: {"127.0.0.1:11434", "127.0.0.1:55648", "127.0.0.1:55851", "127.0.0.1:55855"}
+outbound (non-loopback) connections: []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s

@@ -1,0 +1,5 @@
+{"adapter":"apple-fm","cli_version":"27.2.1","knobler_recording":"1","model":"system","origin":"recorded","prompt":"reply with the single word ok","recorded_at":"2026-12-06T03:00:00Z"}
+{"l":"\u001b[38;2;255;107;128mYOU HAVE NOT AGREED TO THE FOUNDATION MODELS CLI LEGAL NOTICE & TERMS.","s":"stderr"}
+{"l":"Agreeing to the Foundation Models CLI Legal Notice & Terms applies to every user on the machine, so it must be run as a privileged user (e.g. 'sudo fm license').","s":"stderr"}
+{"l":"\u001b[0m","s":"stderr"}
+{"code":69,"s":"exit"}

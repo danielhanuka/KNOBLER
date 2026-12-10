@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running tests/daemon_clients.rs (tests/e2e/target/debug/build/knobler-e2e/93518d95029bbd7b/out/daemon_clients-93518d95029bbd7b)
+
+running 1 test
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+native plan.propose: policy_denied
+native plan.approve: policy_denied
+native run.start: policy_denied
+native run.stop: policy_denied
+native run.resume: policy_denied
+native approval.answer: policy_denied
+web plan.propose: policy_denied
+web plan.approve: policy_denied
+web run.start: policy_denied
+web run.stop: policy_denied
+web run.resume: policy_denied
+web approval.answer: policy_denied
+test workflow_families_are_refused_without_side_effect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.42s
+
+
+exit 0

@@ -1,0 +1,22 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: ARC
+version: "1.0.0"
+name: Architect
+tier: deep
+purpose: Architecture decisions, ADRs, tech stack, cross-cutting concerns
+capability_set: capabilities/ARC.yaml
+activation_skill: arc
+contract_test: role-arc-contract
+inputs:
+  - approved_goal
+  - current_architecture
+  - cross_cutting_constraints
+outputs:
+  - architecture_decision
+  - adr
+  - implementation_boundaries
+required_gates:
+  - role_contract_test_passed
+  - decision_review
+  - contract_traceability

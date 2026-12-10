@@ -1,0 +1,4 @@
+{"adapter":"codex","cli_version":"codex-cli 0.174.0","knobler_recording":"1","model":"gpt-5","origin":"synthetic","prompt":"reply with the single word ok","recorded_at":"2026-12-06T00:00:00Z"}
+{"l":"{\"type\":\"thread.started\",\"thread_id\":\"thread-0002\"}","s":"stdout"}
+{"l":"{\"type\":\"turn.failed\",\"error\":{\"message\":\"You have hit your usage limit. Try again in the weekly window.\"}}","s":"stdout"}
+{"code":1,"s":"exit"}

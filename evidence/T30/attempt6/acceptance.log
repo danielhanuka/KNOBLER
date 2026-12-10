@@ -1,0 +1,22 @@
+T30 acceptance
+CLAUSE PASS: registry install appends an active service module
+availability=Optional(KnoblerMac.FeatureAvailability.active) order=chat,diff,history,terminal,workspace,preview,activity,notify,academy,voice,specs,service
+CLAUSE PASS: launch agent plist names the daemon, runs at load and keeps alive
+label=com.knobler.knoblerd program=Contents/MacOS/knoblerd escaped=true
+CLAUSE PASS: registration status mapping and recording
+afterRegister=enabled afterUnregister=notRegistered registerCount=1
+CLAUSE PASS: recovery never relaunches a user-disabled service and starts it otherwise
+blocked=blockedByUser(KnoblerMac.ServiceRegistrationStatus.requiresApproval) firstRun=started(socketPath: "/tmp/knobler/daemon.sock") registers=1 started=started(socketPath: "/tmp/knobler/daemon.sock") already=alreadyRunning launchesAfterBlocked=0 launchesAfterStarted=1 launchesAfterAlready=1
+CLAUSE PASS: one instance and one socket: health reflects the daemon lock and socket
+running=running stopped=stopped stale=unreachable socket=unixSocket(path: "/Users/x/.knobler/daemon.sock")
+CLAUSE PASS: data root parity with knoblerd (KNOBLER_HOME else ~/.knobler)
+default=/Users/owner/.knobler fromEnv=/tmp/knobler-data fallback=/home/owner/.knobler
+CLAUSE PASS: power assertion held only while enabled and a run is active, released on completion
+disabledHeld=false enabledHeld=true acquires=2 releasedOnDone=true reacquired=true releasedOnDisable=true
+CLAUSE PASS: wake re-acquires the assertion only when a run is still active
+heldBeforeSleep=true reacquiredOnWake=true idleHeld=false
+CLAUSE PASS: Hebrew chrome has no bidi controls and complete wording
+staticClean=true disabledCopyClean=true strings=28
+CLAUSE UNVERIFIED: live SMAppService agent status and daemon launch
+process bundle is /Users/owner/Developer/KNOBLER-wt/T30/evidence/T30/attempt6. SMAppService.agent(...).status and a real launch are named in REPORT.md for the lead to run outside the sandbox.
+RESULT pass

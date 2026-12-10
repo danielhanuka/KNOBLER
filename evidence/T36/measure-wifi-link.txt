@@ -1,0 +1,10 @@
+# route to own en0 address:
+  interface: lo0
+$ ping -c 100 -i 0.2 <wifi gateway>
+--- <gateway> ping statistics ---
+100 packets transmitted, 100 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 2.774/4.292/16.470/2.590 ms
+$ ping -c 100 -i 0.2 -s 1200 <wifi gateway>
+--- <gateway> ping statistics ---
+100 packets transmitted, 100 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 2.968/3.912/14.020/1.316 ms

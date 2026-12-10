@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: RNT
+version: "1.0.0"
+name: Runtime & Workspace
+tier: deep
+purpose: PTYs, file tree, search, Git, LSP broker, project discovery
+capability_set: capabilities/RNT.yaml
+activation_skill: rnt
+contract_test: role-rnt-contract
+inputs:
+  - workspace_root
+  - runtime_requests
+  - project_discovery_rules
+outputs:
+  - workspace_services
+  - project_index
+  - filesystem_watch_events
+required_gates:
+  - role_contract_test_passed
+  - runtime_integration_tests
+  - workspace_isolation_check
+  - watcher_tests

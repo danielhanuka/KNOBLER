@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/offline.rs (target/debug/build/knobler-providers/26ee199e70569ffd/out/offline-26ee199e70569ffd)
+
+running 1 test
+network reachable: true
+answer lines: 153
+samples: 70; peers seen: {"127.0.0.1:11434", "127.0.0.1:59963", "127.0.0.1:60642", "127.0.0.1:60722", "127.0.0.1:60726"}
+outbound (non-loopback) connections: []
+test offline_scenario_on_the_local_model ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.07s
+

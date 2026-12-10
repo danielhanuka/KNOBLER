@@ -1,0 +1,18 @@
+[package]
+name = "knobler-sandbox"
+description = "KNOBLER SandboxProvider: host (macOS Seatbelt) and vm (Linux guest) backends"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = "=0.10.9"
+
+[[bin]]
+name = "knobler-sandbox-probe"
+path = "src/bin/knobler-sandbox-probe.rs"

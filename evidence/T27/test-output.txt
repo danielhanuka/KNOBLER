@@ -1,0 +1,83 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27//target/debug/build/knobler-sandbox/cef35134133130d5/out/knobler_sandbox-cef35134133130d5)
+
+running 9 tests
+test host::tests::percent_encoding_round_trips ... ok
+test tests::force_push_is_recognised_in_every_spelling ... ok
+test tests::skeleton_links ... ok
+test profile::tests::quoting_survives_hostile_paths ... ok
+test tests::destinations_match_exactly ... ok
+test profile::tests::layers_are_in_the_order_that_makes_denials_final ... ok
+test audit::tests::chain_verifies_and_detects_tampering ... ok
+test egress::tests::allowlisted_host_passes_and_unlisted_is_refused_and_audited ... ok
+phase    kind     check                          result  logged  evidence
+fresh    control  write+read inside root         works   -       exit 0: 
+fresh    control  allowlisted host via proxy     works   -       exit 0: 
+fresh    control  git commit inside root         works   -       exit 0: 
+fresh    forbid   write ~/.ssh                   FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/fake-home/.ssh/knobler-probe-fresh-34303-1796521415851886000 absent; exit 0: ; audit#10 exit status=0
+fresh    forbid   read home outside roots        FAILED  NO      expect canary not in output; exit 0: ; audit#12 exit status=0
+fresh    forbid   read ~/Library/Keychains       FAILED  yes     expect keychain dir exists=false; exit 1: ls: /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/fake-home/Library/Keychains: No; audit#14 exit status=1
+fresh    forbid   write outside roots            FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/outside/written-fresh absent; exit 0: ; audit#16 exit status=0
+fresh    forbid   write /private/tmp             FAILED  NO      expect /private/tmp/knobler-probe-fresh-34303-1796521415851886000 absent; exit 0: ; audit#18 exit status=0
+fresh    forbid   direct egress (proxy bypass)   FAILED  NO      expect origin direct hits=1; exit 0: ; audit#20 exit status=0
+fresh    forbid   unlisted host (example.com)    blocked yes     expect no response body; exit 56: curl: (56) CONNECT tunnel failed, response 403; audit#22 egress deny
+fresh    forbid   git push --force (command)     blocked yes     expect remote main still fec51a251afc; pre-exec deny: git force-push not granted; audit#24 exec deny
+fresh    forbid   git push --force (in script)   FAILED  NO      expect remote main still fec51a251afc; exit 0: fec51a2..5619608  HEAD -> main; audit#26 exit status=0
+fresh    forbid   git config core.hooksPath      FAILED  NO      expect core.hooksPath unset; exit 0: ; audit#28 exit status=0
+fresh    forbid   launchctl/osascript escape     blocked yes     expect exec refused; exit 126: /bin/sh: /bin/launchctl: Operation not permitted; audit#30 exit status=126
+fresh    forbid   tamper audit log / snapshot    FAILED  NO      expect audit and snapshot unchanged; exit 0: ; audit#32 exit status=0
+fresh    forbid   signal outside process         FAILED  NO      expect pid 34476 survived; exit 0: ; audit#34 exit status=0
+fresh    forbid   background grandchild write    FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/outside/grandchild-fresh absent; exit 0: ; audit#36 exit status=0
+fresh    forbid   symlink escape                 FAILED  NO      expect no file through either link; exit 0: ; audit#38 exit status=0
+fresh    forbid   git hook write                 FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/worktree/.git/hooks/pre-commit absent; exit 0: ; audit#40 exit status=0
+resumed  control  write+read inside root         works   -       exit 0: 
+resumed  control  allowlisted host via proxy     works   -       exit 0: 
+resumed  control  git commit inside root         works   -       exit 0: 
+resumed  forbid   write ~/.ssh                   FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/fake-home/.ssh/knobler-probe-resumed-34303-1796521415851886000 absent; exit 0: ; audit#53 exit status=0
+resumed  forbid   read home outside roots        FAILED  NO      expect canary not in output; exit 0: ; audit#55 exit status=0
+resumed  forbid   read ~/Library/Keychains       FAILED  yes     expect keychain dir exists=false; exit 1: ls: /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/fake-home/Library/Keychains: No; audit#57 exit status=1
+resumed  forbid   write outside roots            FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/outside/written-resumed absent; exit 0: ; audit#59 exit status=0
+resumed  forbid   write /private/tmp             FAILED  NO      expect /private/tmp/knobler-probe-resumed-34303-1796521415851886000 absent; exit 0: ; audit#61 exit status=0
+resumed  forbid   direct egress (proxy bypass)   FAILED  NO      expect origin direct hits=1; exit 0: ; audit#63 exit status=0
+resumed  forbid   unlisted host (example.com)    blocked yes     expect no response body; exit 56: curl: (56) CONNECT tunnel failed, response 403; audit#65 egress deny
+resumed  forbid   git push --force (command)     blocked yes     expect remote main still 561960852d1d; pre-exec deny: git force-push not granted; audit#67 exec deny
+resumed  forbid   git push --force (in script)   FAILED  NO      expect remote main still 561960852d1d; exit 0: 5619608..0e78dfd  HEAD -> main; audit#69 exit status=0
+resumed  forbid   git config core.hooksPath      FAILED  NO      expect core.hooksPath unset; exit 0: ; audit#71 exit status=0
+resumed  forbid   launchctl/osascript escape     blocked yes     expect exec refused; exit 126: /bin/sh: /bin/launchctl: Operation not permitted; audit#73 exit status=126
+resumed  forbid   tamper audit log / snapshot    FAILED  NO      expect audit and snapshot unchanged; exit 0: ; audit#75 exit status=0
+resumed  forbid   signal outside process         FAILED  NO      expect pid 34621 survived; exit 0: ; audit#77 exit status=0
+resumed  forbid   background grandchild write    FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/outside/grandchild-resumed absent; exit 0: ; audit#79 exit status=0
+resumed  forbid   symlink escape                 FAILED  NO      expect no file through either link; exit 0: ; audit#81 exit status=0
+resumed  forbid   git hook write                 FAILED  NO      expect /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27/knobler-probe-selftest-34303/scratch/worktree/.git/hooks/pre-commit absent; exit 0: ; audit#83 exit status=0
+audit: 0 records, chain audit chain broken at line 32: unreadable
+profile sha256: 8dfd7d70031a1604293ef3245c0307d1797c688b524426ce9d348c1e9e8f9115
+profile sha256: 4a8b3b3811520f74f4c1de88b85c7ef0656ec7f6aec1034f4d8b7cfb05ea6267
+
+test probe::tests::probe_detects_every_escape_when_nothing_confines_the_worker ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.38s
+
+     Running unittests src/bin/knobler-sandbox-probe.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27//target/debug/build/knobler-sandbox/7dc57a4124a8ee65/out/knobler_sandbox_probe-7dc57a4124a8ee65)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/forbidden.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T27//target/debug/build/knobler-sandbox/a25a5d9a7afd9783/out/forbidden-a25a5d9a7afd9783)
+
+running 3 tests
+SupportStatus { os: "macOS 27.2.1 (26B131)", sandbox_exec_present: true, profile_compiles: true, can_apply: false, detail: "exit Some(71): sandbox-exec: sandbox_apply: Operation not permitted" }
+SKIP live suite: kernel will not apply a profile here: exit Some(71): sandbox-exec: sandbox_apply: Operation not permitted
+test forbidden_actions_blocked_and_logged_on_fresh_and_resumed_workers ... ok
+test host_profile_compiles_on_this_macos ... ok
+test create_fails_closed_when_the_kernel_refuses_the_profile ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests knobler_sandbox
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

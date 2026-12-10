@@ -1,0 +1,26 @@
+$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/license_check.py --selftest
+license selftest: PASS (seeded GPL Cargo and transitive vendored npm dependencies rejected; 12 shipped npm modules)
+$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/license_check.py
+license check: ok (allowlist, pins and notices match 180 SBOM components)
+$ PYTHONDONTWRITEBYTECODE=1 python3 scripts/license_check.py --sbom > evidence/T91/sbom.json
+SBOM validation: PASS {'cargo': 164, 'npm': 12, 'swiftpm': 4}
+$ PYTHONDONTWRITEBYTECODE=1 python3 packaging/audit_assets.py
+asset audit: ok (0 shipped assets; product branding clean)
+$ PYTHONDONTWRITEBYTECODE=1 python3 packaging/audit_assets.py --selftest
+asset selftest: PASS (upstream branding, missing provenance and digest drift rejected)
+$ PYTHONDONTWRITEBYTECODE=1 python3 packaging/update.py selftest
+update selftest: PASS (v1 -> v2 -> rollback v1; data sha256:8c1ebe6ab5c4baa26619f7a65ed01bd982fe7e04e4a533500ff6fd1013be50c5 unchanged; tampered archive and extra installed file rejected)
+$ PYTHONDONTWRITEBYTECODE=1 python3 packaging/apple_release.py selftest
+Apple signing route selftest: PASS (D-02/D-14 defaults; unsafe notarization and missing team rejected)
+$ sh scripts/ci.sh --scan-only target/debug/kn
+libintl scan: 1 binaries
+$ bash scripts/ci.sh --scan-only target/debug/kn
+libintl scan: 1 binaries
+$ shellcheck scripts/ci.sh && sh -n scripts/ci.sh && bash -n scripts/ci.sh
+$ ruby -ryaml -e 'YAML.load_file(".github/workflows/release.yml"); puts "workflow YAML syntax: ok"'
+workflow YAML syntax: ok
+$ python3 scripts/plan.py validate
+105 tasks (79 done), 103 requirements, 17 agents, 0 errors
+$ python3 scripts/plan.py scope T91
+34 files changed, 0 out of scope
+$ git diff --check

@@ -1,0 +1,21 @@
+[package]
+name = "knobler-harness"
+description = "KNOBLER versioned harness registry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+knobler-store = { path = "../knobler-store" }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+knobler-providers = { path = "../knobler-providers" }
+knobler-store = { path = "../knobler-store" }
+tempfile = "=3.23.0"
+
+[lints]
+workspace = true

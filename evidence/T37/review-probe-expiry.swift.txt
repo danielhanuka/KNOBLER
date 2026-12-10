@@ -1,0 +1,13 @@
+import Foundation
+@testable import KnoblerMac
+@main struct P { @MainActor static func main() async {
+  for (label, jump) in [("at_expiry", UInt64(50)), ("one_before", UInt64(49))] {
+    let start: UInt64 = 1_700_000_000
+    let b = NotifyBench(unix: start); let c = b.box
+    b.biometric.duringEvaluation = { c.unix = start &+ jump }
+    b.helper.start()
+    _ = b.helper.ingest(NotifyEventFactory.make(seq: 1, kind: "plan.proposed", rev: 3, payload: ["plan_digest": .string(ApprovalHex.encode(Data(repeating: 0x22, count: 32))), "expires_at": .number(ApprovalHex.decimal(start &+ 50))]))
+    let o = await b.helper.perform(.approve, notificationID: "knobler-1")
+    print(label, o, "signs", b.keys.signCount, "sent", b.commands.calls.filter{$0.method=="plan.approve"}.count)
+  }
+}}

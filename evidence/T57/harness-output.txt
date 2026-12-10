@@ -1,0 +1,17 @@
+PASS beginner hides terminal
+PASS professional shows terminal, front=workspace
+PASS reopened state equals state at quit
+PASS pane + sidebar restored
+PASS files + root restored
+PASS terminal restored
+PASS scroll positions restored
+PASS saved layout restored
+PASS corrupt file recovered
+PASS corrupt file kept aside, not deleted
+PASS palette Hebrew prefix
+PASS palette English keyword
+PASS palette no match
+PASS palette offers find/definition/stage/review
+PASS palette runs preset switch
+PASS copy audit
+ALL PASS

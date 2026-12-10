@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: QA
+version: "1.0.0"
+name: Quality
+tier: build
+purpose: Gate runner, acceptance, e2e, chaos, benchmark, adversarial
+capability_set: capabilities/QA.yaml
+activation_skill: qa
+contract_test: role-qa-contract
+inputs:
+  - acceptance_criteria
+  - candidate_changes
+  - benchmark_fixtures
+outputs:
+  - gate_results
+  - adversarial_findings
+  - benchmark_report
+required_gates:
+  - role_contract_test_passed
+  - independent_review
+  - acceptance_replay
+  - failure_record

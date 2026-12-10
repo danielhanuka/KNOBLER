@@ -1,0 +1,26 @@
+[package]
+name = "knobler-policy"
+description = "KNOBLER execution-boundary policy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+knobler-store = { path = "../knobler-store" }
+sha2 = "=0.10.9"
+aws-lc-rs = "=1.19.0"
+rcgen = { version = "=0.13.2", default-features = false, features = ["aws_lc_rs"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["aws_lc_rs", "std"] }
+time = { version = "=0.3.44", default-features = false, features = ["std"] }
+zeroize = { version = "=1.8.1", features = ["alloc"] }
+tempfile = "=3.23.0"
+
+[dev-dependencies]
+knobler-provider-sim = { path = "../knobler-providers/sim" }
+rusqlite = "=0.39.0"

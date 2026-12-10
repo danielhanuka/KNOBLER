@@ -1,0 +1,383 @@
+{
+ "_comment": "Single source for agent roles, model ladders and supervisor limits. A role is vendor-neutral: its `focus` travels in every task brief, so any executor can play it; OpenCode additionally gets generated agent files with permission rules (`python3 scripts/plan.py gen`; `validate` fails on drift). A ladder entry is `executor:model` (see tasks/executors.json; no prefix means the default executor, OpenCode). Ladders are reordered by measured fitness (`devloop.py probe` -> tasks/model_fitness.json) and entries whose executor is disabled, missing or failing `devloop.py doctor --live` are skipped. Never add a model that bills beyond the owner's existing plans (D-01).",
+ "limits": {
+  "max_parallel": 24,
+  "max_checks": 3,
+  "max_attempts": 10,
+  "session_minutes": 90,
+  "min_free_gb": 8,
+  "metered_usd_cap": 45,
+  "max_load_per_core": 2.5
+ },
+ "families": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok",
+  "kimi",
+  "glm",
+  "qwen",
+  "minimax",
+  "deepseek",
+  "mimo",
+  "step",
+  "nemotron",
+  "pickle"
+ ],
+ "common_reads": [],
+ "agents": [
+  {
+   "id": "lead",
+   "mode": "primary",
+   "description": "Integration lead: handles what the supervisor escalates, owns contract-change approval, documents, the task ledger and the agent entry points",
+   "scope": [
+    "docs/**",
+    "tasks/**",
+    ".opencode/**",
+    ".agents/**",
+    ".claude/**",
+    ".gemini/**",
+    "IMPLEMENTATION_TODOS.md",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "opencode.json",
+    "KNOBLER-3-PLAN.md",
+    "KNOBLER-3-UPSTREAM.md"
+   ],
+   "focus": "You never implement product code. The deterministic supervisor `scripts/devloop.py` dispatches, confines, reviews, merges and ticks; you handle what it escalates: owner decisions, `needs_lead` merges, contract-change requests, and the documentation tasks assigned to you.",
+   "tier": "hebrew",
+   "docs": [
+    "docs/DECISIONS.md",
+    "docs/ORGANIZATION.md",
+    ".agents/skills/lead-operations/SKILL.md"
+   ]
+  },
+  {
+   "id": "reviewer",
+   "mode": "all",
+   "description": "Independent verifier: reruns acceptance checks from a clean checkout and issues PASS/FAIL; never edits product code",
+   "scope": [],
+   "focus": "Distrust the implementer's report. The supervisor already ran deterministic checks (`evidence/<TASK>/CHECKS.txt`) and the scope check. Rebuild, rerun every `Accept:` clause yourself, try at least one adversarial case, and write `evidence/<TASK>/REVIEW.md` with commands, observed output, defects and a final `VERDICT: PASS|FAIL|BLOCKED` line. You always run on a different model than the implementer, from a different model family when one is available.",
+   "tier": "review",
+   "docs": [
+    "docs/CONTRACTS.md"
+   ]
+  },
+  {
+   "id": "release",
+   "mode": "all",
+   "description": "Release engineering: repo scaffold, CI, toolchain pins, SBOM/license allowlist, signing, packaging",
+   "scope": [
+    "**"
+   ],
+   "focus": "Scaffold the monorepo from `docs/ARCHITECTURE.md`. Xcode projects from a checked-in spec; CI runs build, tests, `plan.py validate`, `devloop.py selftest`, contract drift, license allowlist and perf smoke. Record pinned versions tag→commit→digest in THIRD_PARTY_NOTICES.",
+   "tier": "build",
+   "docs": [
+    "KNOBLER-3-UPSTREAM.md",
+    "docs/ARCHITECTURE.md"
+   ]
+  },
+  {
+   "id": "contracts",
+   "mode": "all",
+   "description": "KCP schema owner: JSON Schema source of truth, generated Rust/Swift/TS types, golden fixtures, mock server",
+   "scope": [
+    "contracts/**",
+    "crates/knobler-proto/**",
+    "tools/kcp-mock/**",
+    "fixtures/contracts/**"
+   ],
+   "focus": "JSON Schema is the single source of KCP. Generate Rust, Swift, TS types; add golden fixtures and `kcp-mock`. Changes are additive within a major version and ship with fixtures.",
+   "tier": "deep",
+   "docs": [
+    "docs/CONTRACTS.md"
+   ]
+  },
+  {
+   "id": "runtime",
+   "mode": "all",
+   "description": "Rust daemon: deterministic durable engine, scheduler, outbox, gateway, PTY/workspace services, CLI",
+   "scope": [
+    "crates/knobler-engine/**",
+    "crates/knoblerd/**",
+    "crates/kn/**",
+    "crates/knobler-workspace/**"
+   ],
+   "focus": "Engine is a pure state machine `(state, input) -> (state, effects)` with injected clock, I/O and randomness. Seeded fault-injection simulator covers thousands of interleavings.",
+   "tier": "deep",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "docs/PERFORMANCE_TARGETS.md"
+   ]
+  },
+  {
+   "id": "storage",
+   "mode": "all",
+   "description": "SQLite journal, content-addressed attachments, export/restore, memory and Hebrew-aware search",
+   "scope": [
+    "crates/knobler-store/**",
+    "crates/knobler-memory/**"
+   ],
+   "focus": "SQLite WAL journal with hash chain, CAS attachments, export/restore, FTS5 over normalized Hebrew. State change and emitted event commit in one transaction; indexes are derived and rebuildable.",
+   "tier": "deep",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "docs/HEBREW_UX.md"
+   ]
+  },
+  {
+   "id": "security",
+   "mode": "all",
+   "description": "Policy engine, approvals bound to plan digest, OS confinement, taint tracking, device pairing, remote transport",
+   "scope": [
+    "crates/knobler-policy/**",
+    "crates/knobler-sandbox/**"
+   ],
+   "focus": "Policy engine at the execution boundary: Allow/Ask/Deny, taint on untrusted content, hash-chained audit. Device pairing with Secure Enclave signatures; remote QUIC with blind-relay fallback; global emergency STOP.",
+   "tier": "deep",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "docs/CONNECTIVITY.md"
+   ]
+  },
+  {
+   "id": "providers",
+   "mode": "all",
+   "description": "Provider adapters (out-of-process), deterministic sim provider, eligibility/billing checks, ACP client",
+   "scope": [
+    "crates/knobler-providers/**",
+    "adapters/**"
+   ],
+   "focus": "Official unmodified binaries only, under owner's login. Adapters declare capabilities, billing path, cancel/resume. Quota errors are typed events and never retried. Unknown billing blocks dispatch. No third-party routers.",
+   "tier": "build",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "KNOBLER-3-UPSTREAM.md"
+   ]
+  },
+  {
+   "id": "orchestration",
+   "mode": "all",
+   "description": "Manager: Hebrew goal intake, plan proposals, specialist dispatch, handoffs, routing, project intelligence",
+   "scope": [
+    "crates/knobler-manager/**",
+    "crates/knobler-projects/**",
+    "crates/knobler-context/**"
+   ],
+   "focus": "Manager proposes; policy authorizes; gate runner decides DONE. Hebrew goal intake, plan critique by a different model family, cascade routing, standing objectives and routines.",
+   "tier": "deep",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "docs/ORGANIZATION.md"
+   ]
+  },
+  {
+   "id": "harness",
+   "mode": "all",
+   "description": "Harness registry, adapter compilers, department contracts, portable skills and their tests",
+   "scope": [
+    "crates/knobler-harness/**",
+    "harness/**"
+   ],
+   "focus": "Global + project registry (AGENTS.md, skills/*/SKILL.md in the open Agent Skills layout, policies/*.yaml, hooks, agents, templates, tests, ADRs, failures). Compiled into adapter-native files; unsupported constraints flagged before dispatch. KNOBLER files are source of truth.",
+   "tier": "build",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "docs/LEARNING_SYSTEM.md"
+   ]
+  },
+  {
+   "id": "qa",
+   "mode": "all",
+   "description": "Gate runner, acceptance/e2e/chaos/benchmark suites, adversarial false-success tests",
+   "scope": [
+    "crates/knobler-gates/**",
+    "tests/**"
+   ],
+   "focus": "Gate runner is the only code path that sets DONE. Deterministic checks (tests, build, lint, diff-scope, auditor) run before any reviewer tokens. Adversarial false-success suite must yield 0 DONE.",
+   "tier": "build",
+   "docs": [
+    "docs/REQUIREMENTS.md",
+    "docs/PERFORMANCE_TARGETS.md"
+   ]
+  },
+  {
+   "id": "apple-mac",
+   "mode": "all",
+   "description": "macOS SwiftUI app and KnoblerKit shared package: shell, IDE panes, terminal, preview, activity, layouts",
+   "scope": [
+    "apps/mac/**",
+    "apps/KnoblerKit/**",
+    "scripts/ci.sh"
+   ],
+   "focus": "Native SwiftUI app with feature modules (Terminal, Workspace, Preview, Activity, Notify, Academy, Voice, Specs). Shell, terminal and approvals stay native; Surface Kit for chat/diff/editor/DAG/Academy. Menu-bar helper with actionable notifications. Agent sessions run in a sandbox where `swift build` and `swift test` work but `xcodebuild`, app launches and the iOS simulator do not (full Xcode 27.2 and XcodeGen 2.46.0 are installed): build and test with SwiftPM, and name in REPORT.md the exact `xcodebuild` or `simctl` command the lead must run outside the sandbox.",
+   "tier": "build",
+   "docs": [
+    "docs/HEBREW_UX.md",
+    "docs/CONTRACTS.md",
+    "docs/CONNECTIVITY.md"
+   ]
+  },
+  {
+   "id": "apple-ios",
+   "mode": "all",
+   "description": "iPhone SwiftUI app: pairing, approvals, live events, media, voice, offline drafts, notifications",
+   "scope": [
+    "apps/ios/**"
+   ],
+   "focus": "Native SwiftUI companion: pairing, approvals (Secure Enclave + Face ID), live events, media, voice, offline drafts, notifications (APNs, E2E encrypted), live terminal view, Live Activities, lock-screen STOP. Phone holds device key, no provider secrets. Agent sessions run in a sandbox where `swift build` and `swift test` work but `xcodebuild`, app launches and the iOS simulator do not (full Xcode 27.2 and XcodeGen 2.46.0 are installed): build and test with SwiftPM, and name in REPORT.md the exact `xcodebuild` or `simctl` command the lead must run outside the sandbox.",
+   "tier": "build",
+   "docs": [
+    "docs/HEBREW_UX.md",
+    "docs/CONNECTIVITY.md"
+   ]
+  },
+  {
+   "id": "web",
+   "mode": "all",
+   "description": "Web client and the shared Surface Kit (chat/markdown, diff, editor, DAG, Academy) embedded by all three clients",
+   "scope": [
+    "web/**"
+   ],
+   "focus": "Authenticated loopback client with event replay, reconnect and startup tab reuse. Surface Kit embedded: chat/markdown, diff, editor, DAG, Academy, terminal, activity, Kanban. One workspace per browser profile.",
+   "tier": "build",
+   "docs": [
+    "docs/HEBREW_UX.md",
+    "docs/CONTRACTS.md",
+    "docs/PERFORMANCE_TARGETS.md"
+   ]
+  },
+  {
+   "id": "hebrew-ux",
+   "mode": "all",
+   "description": "Hebrew-first UX: BiDi rules, fixture corpus, typography, accessibility and on-device Hebrew audits",
+   "scope": [
+    "fixtures/hebrew/**",
+    "design/**",
+    "apps/KnoblerKit/Tests/HebrewCorpusTests/**",
+    "web/tests/hebrew/**"
+   ],
+   "focus": "Own the Hebrew corpus and audit checklist (niqqud, final letters, prefixes, mixed scripts, code/diff/terminal LTR blocks, clipboard bytes, VoiceOver, Dynamic Type). File defects against owning task; never patch another agent's code.",
+   "tier": "hebrew",
+   "docs": [
+    "docs/HEBREW_UX.md"
+   ]
+  },
+  {
+   "id": "automation",
+   "mode": "all",
+   "description": "Browser and Mac GUI automation brokers, MCP client/server, integration connectors and their state model",
+   "scope": [
+    "automation/**",
+    "crates/knobler-mcp/**",
+    "integrations/**"
+   ],
+   "focus": "Browser broker on disposable profile; Mac GUI broker as isolated process (cleared components only). Sensitive actions Ask; lock suspends. STOP reaches every spawned process. MCP client/server; connectors show configured, authenticated, last probe, tested ops, current failure.",
+   "tier": "build",
+   "docs": [
+    "docs/CONTRACTS.md",
+    "KNOBLER-3-UPSTREAM.md"
+   ]
+  },
+  {
+   "id": "learning",
+   "mode": "all",
+   "description": "Compounding loop, eval harness, skill lifecycle, empirical router stats, Academy engine, technology intelligence",
+   "scope": [
+    "crates/knobler-learn/**",
+    "academy/**",
+    "evals/**"
+   ],
+   "focus": "Compounding loop: failure signatures -> proposals -> evals (golden + holdout) -> shadow -> canary -> active -> retired with rollback. Router learns from verified outcomes; exploration never spends money. Academy from real events at three Hebrew depths. Tech intelligence via conditional polling, deterministic filters, quarantined reader.",
+   "tier": "build",
+   "docs": [
+    "docs/LEARNING_SYSTEM.md",
+    "docs/HEBREW_UX.md"
+   ]
+  }
+ ],
+ "ladders": {
+  "deep": [
+   "deepseek:deepseek/deepseek-v4-pro",
+   "opencode-go/gpt-6-luna",
+   "agy-claude:claude-opus-5-5-high",
+   "agy-claude:claude-sonnet-5-5-high",
+   "claude:opus",
+   "agy:gemini-4-neon-high",
+   "claude:sonnet",
+   "codex:default",
+   "opencode-go/kimi-k3.1-pro",
+   "opencode-go/glm-5.4",
+   "opencode-go/qwen4-max",
+   "opencode-go/mimo-v2.6-pro",
+   "gemini:default",
+   "grok:default",
+   "opencode/big-pickle"
+  ],
+  "build": [
+   "deepseek:deepseek/deepseek-v4-pro",
+   "opencode-go/kimi-k3.1-pro",
+   "agy-claude:claude-sonnet-5-5-high",
+   "agy-claude:claude-opus-5-5-high",
+   "agy:gemini-4-neon-high",
+   "claude:sonnet",
+   "codex:default",
+   "opencode-go/glm-5.4",
+   "opencode-go/minimax-m4",
+   "opencode-go/qwen4-max",
+   "opencode-go/step-5",
+   "grok:default",
+   "cursor:default",
+   "opencode/big-pickle",
+   "opencode/deepseek-v4.1-flash-free",
+   "opencode/mimo-v2.6-flash-free",
+   "agy:default"
+  ],
+  "review": [
+   "deepseek:deepseek/deepseek-v4-pro",
+   "opencode-go/gpt-6-luna",
+   "agy-claude:claude-sonnet-5-5-high",
+   "agy-claude:claude-opus-5-5-high",
+   "agy:gemini-4-neon-high",
+   "codex:default",
+   "opencode-go/gemini-4-argon",
+   "claude:sonnet",
+   "opencode-go/claude-haiku-5-5",
+   "opencode-go/grok-4.7",
+   "agy:default",
+   "grok:default",
+   "gemini:default",
+   "opencode-go/glm-5.4",
+   "opencode/big-pickle"
+  ],
+  "hebrew": [
+   "deepseek:deepseek/deepseek-v4-pro",
+   "opencode-go/gemini-4-argon",
+   "agy-claude:claude-sonnet-5-5-high",
+   "agy-claude:claude-opus-5-5-high",
+   "agy:gemini-4-neon-high",
+   "claude:sonnet",
+   "opencode-go/gpt-6-luna",
+   "agy:default",
+   "grok:default",
+   "gemini:default",
+   "codex:default",
+   "opencode-go/claude-haiku-5-5",
+   "opencode-go/qwen4-max",
+   "opencode/big-pickle"
+  ],
+  "light": [
+   "deepseek:deepseek/deepseek-flash",
+   "opencode-go/glm-5.3-flash",
+   "agy-claude:claude-sonnet-5-5-medium",
+   "opencode-go/qwen3.8-flash",
+   "opencode-go/minimax-m3.1-flash",
+   "claude:sonnet",
+   "opencode/deepseek-v4.1-flash-free",
+   "opencode/nemotron-3.5-super-vl-free",
+   "agy:default",
+   "grok:default"
+  ]
+ }
+}

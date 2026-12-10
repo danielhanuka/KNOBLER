@@ -1,0 +1,21 @@
+$ t36-link-spike <en0 IPv4>   # same host: the kernel routes this over lo0
+bind=lan-interface connects=30 round_trips=200 request=1024B reply=256B profile=release
+iroh-direct: selected path = ip
+iroh-direct: cold bind+connect               n=30   min=3.883 median=3.983 p95=4.328 max=25.807 ms
+iroh-direct: cold bind+connect+approval      n=30   min=4.097 median=4.208 p95=4.626 max=26.038 ms
+iroh-direct: warm approval round trip        n=200  min=0.067 median=0.103 p95=0.135 max=0.311 ms
+iroh-direct: unpaired key handshake=accepted request_served=false
+iroh-relay-only: selected path = relay
+iroh-relay-only: cold bind+connect           n=30   min=5.244 median=6.711 p95=7.114 max=7.118 ms
+iroh-relay-only: cold bind+connect+approval  n=30   min=5.574 median=7.344 p95=7.700 max=7.770 ms
+iroh-relay-only: warm approval round trip    n=200  min=0.067 median=0.173 p95=0.327 max=0.526 ms
+iroh-relay-only: relay->client bytes=868580 control(sender public key visible)=true plaintext_marker_visible=false
+iroh-relay-only: unpaired key admitted by relay within 3 s=false
+iroh-relay-then-direct: selected path = ip
+iroh-relay-then-direct: cold bind+connect    n=30   min=5.469 median=6.670 p95=7.111 max=7.322 ms
+iroh-relay-then-direct: cold bind+connect+approval n=30   min=5.992 median=7.326 p95=7.801 max=7.915 ms
+iroh-relay-then-direct: warm approval round trip n=200  min=0.066 median=0.100 p95=0.139 max=0.234 ms
+iroh-relay-then-direct: until direct path selected n=30   min=7.263 median=9.506 p95=9.977 max=10.226 ms
+wireguard(boringtun): handshake              n=30   min=0.257 median=0.267 p95=0.284 max=0.370 ms
+wireguard(boringtun): datagram round trip    n=200  min=0.036 median=0.063 p95=0.067 max=0.072 ms
+exit=0

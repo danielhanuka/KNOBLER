@@ -1,0 +1,17 @@
+[package]
+name = "t42-review-probe"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.85"
+
+[workspace]
+
+[dependencies]
+knobler-harness = { path = "../../../crates/knobler-harness" }
+knobler-store = { path = "../../../crates/knobler-store" }
+tempfile = "=3.23.0"
+
+[lints.rust]
+unsafe_code = "forbid"

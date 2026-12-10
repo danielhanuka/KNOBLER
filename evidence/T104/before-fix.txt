@@ -1,0 +1,68 @@
+   Compiling libc v0.2.191
+   Compiling rustix v1.1.6
+   Compiling bitflags v2.13.2
+   Compiling knobler-proto v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T104/crates/knobler-proto)
+   Compiling errno v0.3.15
+   Compiling knobler-workspace v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T104/crates/knobler-workspace)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.87s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104//knobler-t104-target/debug/build/knobler-workspace/348a62a4eb5b8abb/out/knobler_workspace-348a62a4eb5b8abb)
+
+running 16 tests
+test pty::tests::utf8_tail_is_held_back ... ok
+test lsp::tests::uri_round_trip ... ok
+test lsp::tests::word_and_declaration_matching ... ok
+test tests::skeleton_links ... ok
+test tests::lexical_escapes_are_refused_in_hebrew ... FAILED
+test tests::dangling_symlink_to_outside_is_refused ... FAILED
+test search::tests::finds_text_and_skips_binary_and_target ... ok
+test tests::confine_refuses_escapes ... ok
+test files::tests::tree_and_watch_report_changes ... ok
+test lsp::tests::lexical_fallback_resolves_across_files ... ok
+test tests::symlinked_parent_directory_is_refused ... FAILED
+test tests::symlink_chain_leaving_the_root_is_refused ... FAILED
+test tests::links_that_stay_inside_still_resolve ... FAILED
+test pty::tests::interactive_input_resize_and_incremental_reads ... ok
+test git::tests::stages_one_hunk_of_two ... ok
+test pty::tests::runs_a_command_and_keeps_scrollback_after_exit ... ok
+
+failures:
+
+---- tests::lexical_escapes_are_refused_in_hebrew stdout ----
+
+thread 'tests::lexical_escapes_are_refused_in_hebrew' (2502693) panicked at crates/knobler-workspace/src/lib.rs:205:17:
+../x: refusal is not Hebrew: path escapes the project
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::dangling_symlink_to_outside_is_refused stdout ----
+
+thread 'tests::dangling_symlink_to_outside_is_refused' (2502692) panicked at crates/knobler-workspace/src/lib.rs:214:22:
+link: expected a Hebrew refusal, got Ok("/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104/kw-t104-81937-dangling/root/link")
+
+---- tests::symlinked_parent_directory_is_refused stdout ----
+
+thread 'tests::symlinked_parent_directory_is_refused' (2502701) panicked at crates/knobler-workspace/src/lib.rs:205:17:
+parent/new.txt: refusal is not Hebrew: path escapes the project
+
+---- tests::symlink_chain_leaving_the_root_is_refused stdout ----
+
+thread 'tests::symlink_chain_leaving_the_root_is_refused' (2502699) panicked at crates/knobler-workspace/src/lib.rs:214:22:
+a: expected a Hebrew refusal, got Ok("/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104/kw-t104-81937-chain/root/a")
+
+---- tests::links_that_stay_inside_still_resolve stdout ----
+
+thread 'tests::links_that_stay_inside_still_resolve' (2502695) panicked at crates/knobler-workspace/src/lib.rs:305:13:
+assertion `left == right` failed: later
+  left: "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104/kw-t104-81937-inside/root/later"
+ right: "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104/kw-t104-81937-inside/root/sub/later.txt"
+
+
+failures:
+    tests::dangling_symlink_to_outside_is_refused
+    tests::lexical_escapes_are_refused_in_hebrew
+    tests::links_that_stay_inside_still_resolve
+    tests::symlink_chain_leaving_the_root_is_refused
+    tests::symlinked_parent_directory_is_refused
+
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p knobler-workspace --lib`

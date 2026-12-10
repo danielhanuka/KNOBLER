@@ -1,0 +1,2 @@
+    Checking knobler-harness v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T41/crates/knobler-harness)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s

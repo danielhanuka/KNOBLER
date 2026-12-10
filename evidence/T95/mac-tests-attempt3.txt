@@ -1,0 +1,70 @@
+SwiftTerm checkout: ec2cb009ad72ff56ef7046c5977278ea674f4f85
+apps/mac/Features/Terminal/TerminalScreenView.swift:80:20: warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 78 | /// SwiftTerm's native view wired to a daemon-owned PTY.
+ 79 | @MainActor
+ 80 | public final class DaemonTerminalView: NSView, TerminalScreen, @preconcurrency TerminalViewDelegate {
+    |                    `- warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 81 |     public static let scrollbackLines = 20_000
+ 82 | 
+apps/mac/Features/Terminal/TerminalScreenView.swift:80:20: warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 78 | /// SwiftTerm's native view wired to a daemon-owned PTY.
+ 79 | @MainActor
+ 80 | public final class DaemonTerminalView: NSView, TerminalScreen, @preconcurrency TerminalViewDelegate {
+    |                    `- warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 81 |     public static let scrollbackLines = 20_000
+ 82 | 
+built: SwiftTerm KnoblerKit KnoblerMac Knobler
+[90m◇[0m Test run started.
+[90m↳ Testing Library Version: 2403[0m
+[90m↳ Target Platform: arm64e-apple-macos14.0[0m
+[90m◇[0m Suite "T53 terminal pane" started.
+[90m◇[0m Suite "Workspace confinement (T95: symlink escape from T54 review)" started.
+[90m◇[0m Suite "Mac Feature-Module Registry" started.
+[90m◇[0m Suite "Activity commands through ManagerController (T95)" started.
+[90m◇[0m Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" started.
+[90m◇[0m Test "writes through a symlink are refused and nothing lands outside" started.
+[90m◇[0m Test "a dangling directory link that points outside, and a link loop, are refused" started.
+[90m◇[0m Suite "HEB-01 Mac RTL and String Audit" started.
+[90m◇[0m Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" started.
+[90m◇[0m Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" started.
+[90m◇[0m Test "a symlinked directory and a symlinked file cannot be read" started.
+[90m◇[0m Test "a link target that climbs out through another link is refused" started.
+[90m◇[0m Test "Dynamic registration replaces planned slots in place and supports new modules" started.
+[90m◇[0m Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" started.
+[90m◇[0m Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" started.
+[90m◇[0m Test "without a connection the command fails closed with Hebrew catalog copy" started.
+[90m◇[0m Test "ordinary files and new files inside the project still work" started.
+[90m◇[0m Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" started.
+[90m◇[0m Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" started.
+[90m◇[0m Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" started.
+[92m✔[0m Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" passed after 0.001 seconds.
+[92m✔[0m Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" passed after 0.022 seconds.
+[92m✔[0m Test "writes through a symlink are refused and nothing lands outside" passed after 0.028 seconds.
+[92m✔[0m Test "a symlinked directory and a symlinked file cannot be read" passed after 0.033 seconds.
+[92m✔[0m Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" passed after 0.042 seconds.
+[92m✔[0m Suite "HEB-01 Mac RTL and String Audit" passed after 0.043 seconds.
+[92m✔[0m Test "a dangling directory link that points outside, and a link loop, are refused" passed after 0.058 seconds.
+[92m✔[0m Test "ordinary files and new files inside the project still work" passed after 0.082 seconds.
+[92m✔[0m Test "a link target that climbs out through another link is refused" passed after 0.082 seconds.
+[92m✔[0m Suite "Workspace confinement (T95: symlink escape from T54 review)" passed after 0.082 seconds.
+[92m✔[0m Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" passed after 0.160 seconds.
+[92m✔[0m Test "Dynamic registration replaces planned slots in place and supports new modules" passed after 0.718 seconds.
+[92m✔[0m Suite "Mac Feature-Module Registry" passed after 0.719 seconds.
+[92m✔[0m Test "without a connection the command fails closed with Hebrew catalog copy" passed after 0.719 seconds.
+[92m✔[0m Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" passed after 0.917 seconds.
+[92m✔[0m Suite "Activity commands through ManagerController (T95)" passed after 0.917 seconds.
+[92m✔[0m Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" passed after 1.075 seconds.
+[92m✔[0m Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" passed after 1.075 seconds.
+[92m✔[0m Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 1.178 seconds.
+[90m◇[0m Test "Hebrew PTY output survives the daemon and a reopen byte for byte" started.
+[92m✔[0m Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.294 seconds.
+[90m◇[0m Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" started.
+[92m✔[0m Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" passed after 0.291 seconds.
+[90m◇[0m Test "a line that does not end in a newline is not given one, and a blank line is kept" started.
+[92m✔[0m Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.007 seconds.
+[90m◇[0m Test "terminal program cannot read or write the clipboard or open links" started.
+[92m✔[0m Test "terminal program cannot read or write the clipboard or open links" passed after 0.002 seconds.
+[90m◇[0m Test "write chunks split on scalar boundaries and rejoin exactly" started.
+[92m✔[0m Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.005 seconds.
+[92m✔[0m Suite "T53 terminal pane" passed after 1.781 seconds.
+[92m✔[0m Test run with 19 tests in 6 suites passed after 1.781 seconds.

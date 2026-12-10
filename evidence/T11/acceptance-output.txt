@@ -1,0 +1,112 @@
+   Compiling knoblerd v0.0.0 (~/Developer/KNOBLER-wt/T11/evidence/T11/.verify/crates/knoblerd)
+   Compiling kn v0.0.0 (~/Developer/KNOBLER-wt/T11/evidence/T11/.verify/crates/kn)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
+     Running unittests src/main.rs (target/debug/build/kn/53ad78ea1d298060/out/kn-53ad78ea1d298060)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (target/debug/build/kn/f143059fca73ccb6/out/acceptance-f143059fca73ccb6)
+
+running 1 test
+daemon ready: {"origin":"http://127.0.0.1:54618","pid":19127,"socket":"~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock"}
+second instance: exit Some(75) השירות כבר פועל עבור ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root⁩. לא הופעל מופע שני והנתונים לא שונו. בדקו עם ⁨kn doctor⁩.
+socket mode 0600, root mode 0700
+ws live event seq 2 delivered
+ws resumed after forced disconnect from_seq 2: [3, 4]
+ws cross-project / local method: ["{\"error\":{\"code\":-32003,\"data\":{\"kind\":\"not_authorized\"},\"message\":\"אין הרשאה לפרויקט. הנתונים נשמרו. פתחו הפעלה עם הרשאה לפרויקט.\"},\"id\":\"x1\",\"jsonrpc\":\"2.0\"}", "{\"error\":{\"code\":-32003,\"data\":{\"kind\":\"not_authorized\"},\"message\":\"אין הרשאה לפרויקט. הנתונים נשמרו. פתחו הפעלה עם הרשאה לפרויקט.\"},\"id\":\"x2\",\"jsonrpc\":\"2.0\"}"]
+probe control GET / with session: 200 <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>KNOBLER</title><p>השער המקומי פעיל עבור הפרויקט <bdi>p1</bdi>. לקוח הרשת מתחבר לנתיב <bdi dir="ltr">/kcp</bdi>.</p></html>
+probe control upgrade with session: 101 
+probe DNS rebinding GET (Host evil.example): 421 שם המארח אינו מוכר ולכן הבקשה נדחתה. דבר לא השתנה. פתחו את הכתובת שהפקודה kn web מציגה.
+probe DNS rebinding upgrade (Host evil.example): 421 שם המארח אינו מוכר ולכן הבקשה נדחתה. דבר לא השתנה. פתחו את הכתובת שהפקודה kn web מציגה.
+probe forged Host without port: 421 שם המארח אינו מוכר ולכן הבקשה נדחתה. דבר לא השתנה. פתחו את הכתובת שהפקודה kn web מציגה.
+probe missing Host: 421 שם המארח אינו מוכר ולכן הבקשה נדחתה. דבר לא השתנה. פתחו את הכתובת שהפקודה kn web מציגה.
+probe duplicate Host: 400 כותרות כפולות נדחו. דבר לא השתנה.
+probe foreign Origin GET: 403 מקור הבקשה אינו מורשה. דבר לא השתנה. פתחו את הממשק מהכתובת המקומית בלבד.
+probe foreign Origin upgrade: 403 מקור הבקשה אינו מורשה. דבר לא השתנה. פתחו את הממשק מהכתובת המקומית בלבד.
+probe null Origin upgrade: 403 מקור הבקשה אינו מורשה. דבר לא השתנה. פתחו את הממשק מהכתובת המקומית בלבד.
+probe upgrade without Origin: 403 מקור הבקשה אינו מורשה. דבר לא השתנה. פתחו את הממשק מהכתובת המקומית בלבד.
+probe unauthenticated upgrade: 401 נדרשת הפעלה מאומתת. דבר לא השתנה. הריצו kn web כדי לקבל כתובת חדשה.
+probe forged token upgrade: 401 ההפעלה אינה תקפה או שפגה. דבר לא השתנה. הריצו kn web כדי לקבל כתובת חדשה.
+probe unauthenticated GET: 401 נדרשת הפעלה מאומתת. דבר לא השתנה. הריצו kn web כדי לקבל כתובת חדשה.
+doctor with the service down (exit 1):
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root⁩ פרטית (0700).
+✓ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock⁩ בהרשאות 0600.
+✗ שירות (knoblerd): אינו עונה. הנתונים שמורים במאגר. הצעד הבא: ⁨kn service start⁩.
+! שלמות המאגר: לא נבדק, כי השירות אינו זמין.
+! מתאם (adapter): לא נבדק, כי השירות אינו זמין.
+נמצאו תקלות. בצעו את הצעד הבא שליד כל תקלה.
+
+daemon ready: {"origin":"http://127.0.0.1:54618","pid":19197,"socket":"~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock"}
+after restart project.get rev 4: {"project":{"at":"2026-12-06T01:38:53.8463Z","causation_op_id":"b639276f99df562b8ba952e0c4f122888534e23ef748c656114926533ef43933","entity":"p1","kind":"project.updated","payload":{},"prev_hash":"42d00c3a5237787c15ae066ec198a92729deae93bcdeb8f731cf64ab5fd95cc9","project_id":"p1","rev":4,"seq":4}}
+ws reconnected after daemon restart, live seq 5
+doctor healthy (exit 0):
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root⁩ פרטית (0700).
+✓ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock⁩ בהרשאות 0600.
+✓ שירות (knoblerd): פועל, תהליך ⁨19197⁩.
+✓ שלמות המאגר: שרשרת הגיבוב של היומן (journal) תקינה.
+! מתאם (adapter): לא הוגדר מתאם. הצעד הבא: הפעילו את השירות עם ⁨--adapter sim:success⁩ לבדיקה, או חברו מתאם כשיהיה זמין.
+כל הבדיקות עברו.
+
+doctor with socket mode 0666 (exit 1):
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root⁩ פרטית (0700).
+✗ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock⁩ אינו פרטי (נדרשים בעלים נוכחי והרשאות 0600) ולכן החיבור נחסם. הצעד הבא: ⁨kn service stop⁩ ואז ⁨kn service start⁩.
+! שירות (knoblerd): לא נבדק, כי השקע אינו בטוח. תקנו קודם את השקע.
+! שלמות המאגר: לא נבדק, כי השירות אינו זמין.
+! מתאם (adapter): לא נבדק, כי השירות אינו זמין.
+נמצאו תקלות. בצעו את הצעד הבא שליד כל תקלה.
+
+kn refuses an unsafe socket (exit 77): השקע (socket) אינו פרטי ולכן החיבור נחסם. הנתונים לא שונו. הריצו ⁨kn doctor⁩ לפרטים.
+doctor with a tampered journal row (exit 1):
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root⁩ פרטית (0700).
+✓ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/daemon.sock⁩ בהרשאות 0600.
+✓ שירות (knoblerd): פועל, תהליך ⁨19197⁩.
+✗ שלמות המאגר: בדיקת היומן (journal) נכשלה: ⁨journal integrity failure: event hash chain⁩. אל תמחקו קבצים; הנתונים נשארו במקומם. הצעד הבא: עצרו את השירות, גבו את ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/root/store⁩ ושחזרו מגיבוי תקין.
+! מתאם (adapter): לא הוגדר מתאם. הצעד הבא: הפעילו את השירות עם ⁨--adapter sim:success⁩ לבדיקה, או חברו מתאם כשיהיה זמין.
+נמצאו תקלות. בצעו את הצעד הבא שליד כל תקלה.
+
+daemon ready: {"origin":"http://127.0.0.1:54636","pid":19238,"socket":"~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/adapter-root/daemon.sock"}
+doctor with a crashing adapter (exit 1):
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/adapter-root⁩ פרטית (0700).
+✓ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T11/.tmpBwBKdi/adapter-root/daemon.sock⁩ בהרשאות 0600.
+✓ שירות (knoblerd): פועל, תהליך ⁨19238⁩.
+✓ שלמות המאגר: שרשרת הגיבוב של היומן (journal) תקינה.
+✗ מתאם (adapter): ⁨sim:crash_after_side_effect⁩ אינו תקין (⁨outcome_unknown⁩). לא נשלחה עבודה חדשה. הצעד הבא: בדקו את המתאם והפעילו מחדש עם ⁨kn service stop && kn service start⁩.
+נמצאו תקלות. בצעו את הצעד הבא שליד כל תקלה.
+
+test clients_reconnect_probes_fail_closed_and_doctor_names_faults ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.36s
+
+     Running unittests src/lib.rs (target/debug/build/knoblerd/4f352f4863296cf1/out/knoblerd-4f352f4863296cf1)
+
+running 2 tests
+test tests::plist_escapes_paths_and_names_the_service ... ok
+test tests::read_line_rejects_oversized_frames ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/knoblerd/cfa894bdc22ba929/out/knoblerd-cfa894bdc22ba929)
+
+running 3 tests
+test rpc::tests::adapter_probe_reports_seeded_faults ... ok
+test rpc::tests::unwired_families_are_refused_with_policy_denied ... ok
+test rpc::tests::web_sessions_expire_persist_hashed_and_stay_in_their_project ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/daemon.rs (target/debug/build/knoblerd/eb4281c14fcf0a97/out/daemon-eb4281c14fcf0a97)
+
+running 2 tests
+test prints_a_user_launch_agent ... ok
+test refuses_a_data_root_other_users_can_read ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests knoblerd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

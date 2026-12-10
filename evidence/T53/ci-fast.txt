@@ -1,0 +1,15 @@
+$ sh scripts/ci.sh --fast
+ci: ok   cargo build (1s)
+ci: ok   cargo test (88s)
+ci: ok   web build (1s)
+ci: ok   web test (0s)
+libintl scan: 38 binaries
+ci: ok   libintl scan (REL-06) (2s)
+ci: ok   libintl scan selftest (0s)
+ci: ok   plan validate (0s)
+ci: PASS in 92s (--fast)
+
+# Separate probe, object removed afterwards. intl_scan_product caught it:
+# libintl symbol or load command in target/debug/intl-review-probe/s.o
+# POISON-CAUGHT
+# After rm -rf: libintl scan: 38 binaries, clean-rc:0

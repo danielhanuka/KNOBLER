@@ -1,0 +1,28 @@
+! מתאם (adapter): מצב המתאמים מה־manifests מוצג בהמשך.
+! מתאם (adapter): ⁨codex⁩ אינו מוצע לבחירה; מצב ⁨unverified⁩ ⁨codex-cli 0.174.0⁩ ⁨adapter verification or authentication is incomplete⁩.
+✓ מתאם (adapter): ⁨ollama⁩ כשיר לבחירה (⁨ollama version is 0.40.21⁩); ההתחברות תיבדק בעת הפעלת הפעלה.
+✓ בחירת מודל: ⁨ollama⁩ / ⁨qwen2.5-coder:1.5b⁩.
+{"rev":1,"seq":2}
+{"digest":"90992f39cb7790d2342c22934bf11631dafd0a6b60f7b3deedcbecea3cdc2c75","plan_id":"plan-1","presentation":"תוכנית גרסה 1 (חתימה 90992f39cb7790d2342c22934bf11631dafd0a6b60f7b3deedcbecea3cdc2c75)
+מטרה: Change the greeting from \"Hello\" to \"Shalom\" and add a test.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting from \"Hello\" to \"Shalom\" and add a test. [COR] תלוי ב: - | פקודה: git diff --check | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+","rev":1,"seq":3,"state":"proposed"}
+
+תוכנית גרסה 1 (חתימה 90992f39cb7790d2342c22934bf11631dafd0a6b60f7b3deedcbecea3cdc2c75)
+מטרה: Change the greeting from "Hello" to "Shalom" and add a test.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting from "Hello" to "Shalom" and add a test. [COR] תלוי ב: - | פקודה: git diff --check | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+$ kn plan approve --project greeting --plan plan-1 --rev 1 --digest 90992f39cb7790d2342c22934bf11631dafd0a6b60f7b3deedcbecea3cdc2c75
+הפקודה חסומה או שהשירות הדרוש עדיין לא מחובר. הנתונים נשמרו. בדקו את השירות לפני ניסיון נוסף. (⁨policy_denied⁩)
+exit 1
+$ git log --oneline --all
+6123c65 seed

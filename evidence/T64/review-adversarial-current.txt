@@ -1,0 +1,1 @@
+ADVERSARIAL PASS: open-time leaf symlink swap denied with path_outside_root; outside content not read

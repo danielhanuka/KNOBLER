@@ -1,0 +1,89 @@
+=== filesystem-local persisted integration state ===
+{
+  "activated": true,
+  "auth_status": "not_required",
+  "authenticated": true,
+  "configured": true,
+  "current_failure": {
+    "code": "not_found",
+    "failed_at": "2026-12-06T02:27:57.745Z",
+    "message": "File does not exist: missing.txt",
+    "operation": "read_text"
+  },
+  "integration_id": "filesystem-local",
+  "kind": "filesystem",
+  "last_probe": {
+    "detail": "Filesystem root is accessible",
+    "failure": null,
+    "probed_at": "2026-12-06T02:27:57.740Z",
+    "status": "succeeded"
+  },
+  "tested_operations": [
+    {
+      "decision": "permitted",
+      "detail": "Read 19 UTF-8 bytes from hello.txt",
+      "failure": null,
+      "operation": "read_text",
+      "status": "succeeded",
+      "tested_at": "2026-12-06T02:27:57.742Z"
+    },
+    {
+      "decision": "permitted",
+      "detail": "File does not exist: missing.txt",
+      "failure": {
+        "code": "not_found",
+        "failed_at": "2026-12-06T02:27:57.745Z",
+        "message": "File does not exist: missing.txt",
+        "operation": "read_text"
+      },
+      "operation": "read_text",
+      "status": "failed",
+      "tested_at": "2026-12-06T02:27:57.745Z"
+    }
+  ]
+}
+=== mcp-fixture persisted integration state ===
+{
+  "activated": true,
+  "auth_status": "not_required",
+  "authenticated": true,
+  "configured": true,
+  "current_failure": {
+    "code": "mcp_remote_error",
+    "failed_at": "2026-12-06T02:27:57.823Z",
+    "message": "MCP peer returned error -32602",
+    "operation": "call_tool"
+  },
+  "integration_id": "mcp-fixture",
+  "kind": "mcp",
+  "last_probe": {
+    "detail": "MCP protocol 2026-07-28 verified; peer advertised 2 tools",
+    "failure": null,
+    "probed_at": "2026-12-06T02:27:57.774Z",
+    "status": "succeeded"
+  },
+  "tested_operations": [
+    {
+      "decision": "permitted",
+      "detail": "MCP tool fixture.echo completed successfully",
+      "failure": null,
+      "operation": "call_tool",
+      "status": "succeeded",
+      "tested_at": "2026-12-06T02:27:57.800Z"
+    },
+    {
+      "decision": "permitted",
+      "detail": "MCP peer returned error -32602",
+      "failure": {
+        "code": "mcp_remote_error",
+        "failed_at": "2026-12-06T02:27:57.823Z",
+        "message": "MCP peer returned error -32602",
+        "operation": "call_tool"
+      },
+      "operation": "call_tool",
+      "status": "failed",
+      "tested_at": "2026-12-06T02:27:57.823Z"
+    }
+  ]
+}
+PASS: AUT-03 — 2/2 activated integrations expose configured, authenticated, last probe, tested operations and current failure; each has one permitted operation and one failure path.

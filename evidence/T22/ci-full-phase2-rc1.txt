@@ -1,0 +1,682 @@
+license check: ok (allowlist and SBOM notices match)
+ci: ok   license allowlist (0s)
+ci: ok   cargo build (0s)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+
+
+running 28 tests
+............................
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.80s
+
+
+running 20 tests
+....................
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.03s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.26s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.43s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.54s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 11 tests
+i..........
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 22 tests
+......................
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+...............
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+.............
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 22 tests
+......................
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.13s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+................
+running 1 test
+
+running 1 test
+.test version_probe_strips_declared_env_and_provider_secrets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+.test provider_secrets_are_stripped_from_child_environment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.01s
+
+..
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 2 tests
+i.
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 17 tests
+.................
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.54s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.76s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.21s
+
+
+running 11 tests
+...........
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.73s
+
+
+running 4 tests
+i...
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+ci: ok   cargo test (101s)
+Built dist/index.html, dist/surface.js and dist/surface.css
+ci: ok   web build (1s)
+headless snapshots: 21 corpus fixtures, markdown CRLF, partial copy, 9 Hebrew errors; Academy 3-depth bundle ok; copy bytes match; bundle dist
+step.review_decide: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.review_comment: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.review_decide: schema+dispatch pass
+step.gate_output: schema+dispatch pass
+KCP mock: 6 emitted commands accepted
+T51: editor bytes, Mermaid, review grouping, gate links and KCP decisions pass
+academy: 22 fixtures x 3 depths ok
+✔ forced disconnect resumes at the exact sequence (1103.373709ms)
+✔ origin and session validation (104.020667ms)
+✔ a second open reuses the running client instance (604.37725ms)
+✔ concurrent opens start one client and a missing channel is reported (41.345542ms)
+✔ non-contiguous data-root seq is applied once (0.480667ms)
+✔ subscribe errors, snapshot cursor, malformed frames and one socket (0.447875ms)
+✔ unauthorized subscribe and snapshot_required against kcp-mock (207.562083ms)
+✔ replay keeps the same task id and Surface Kit shows Hebrew errors (47.828708ms)
+✔ every catalog error is rendered in Hebrew through Surface Kit (0.496ms)
+✔ a second boot reuses the running client socket (33.148625ms)
+✔ a second open hands a new session to a disconnected owner (44.486375ms)
+✔ a reconnecting owner keeps its token when a handed-over one is refused (44.527958ms)
+✔ a live owner switches only to a session the daemon accepts (71.3275ms)
+✔ a stale cursor is discarded and replayed from the start (25.782041ms)
+✔ boot failures reject and the page shows a Hebrew notice (2.812709ms)
+✔ connection state is shown in Hebrew and clears when live (45.880333ms)
+✔ a failing event handler never skips the event (97.972416ms)
+✔ a storage failure is not reported as an invalid request (25.619667ms)
+✔ the page boot path asks the running tab to take focus (24.259375ms)
+✔ explorer lists, navigates and searches the project (336.217125ms)
+✔ editor opens a file, edits it and saves through the daemon (1020.715792ms)
+✔ diff shows git status and hunks and stages a hunk (87.455458ms)
+✔ terminal starts a PTY, runs a command and streams its output (218.369917ms)
+✔ activity renders the applied daemon event log (57.636458ms)
+✔ kanban places cards by daemon-delivered task state (111.245583ms)
+✔ skeleton (0.305167ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3114.941167
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (2.675917ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.360166ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.279166ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.788208
+ci: ok   web test (4s)
+Building for debugging...
+[1 / 17]
+Build complete! (0.35 שנ׳)
+ci: ok   mac build (3s)
+Building for debugging...
+[1 / 22]
+Build complete! (0.45 שנ׳)
+Test Suite 'All tests' started at 2026-12-09 18:17:04.875.
+Test Suite 'All tests' passed at 2026-12-09 18:17:04.876.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" started.
+◇ Suite "Activity commands through ManagerController (T95)" started.
+◇ Suite "MAC-08 command palette" started.
+◇ Suite "MAC-07 saved layouts and restoration" started.
+◇ Suite "Mac Feature-Module Registry" started.
+◇ Suite "T53 terminal pane" started.
+◇ Suite "HEB-01 Mac RTL and String Audit" started.
+◇ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" started.
+◇ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" started.
+◇ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" started.
+◇ Suite "Workspace confinement (T95: symlink escape from T54 review)" started.
+◇ Test "saving a layout under an existing name replaces it; delete removes it" started.
+◇ Test "without a connection the command fails closed with Hebrew catalog copy" started.
+◇ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" started.
+◇ Test "runtime palette offers presets, navigation and every IDE action" started.
+◇ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" started.
+◇ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" started.
+◇ Test "executing runs the highlighted command" started.
+◇ Test "layout copy is Hebrew chrome without bidi controls" started.
+◇ Test "closing a file drops its scroll position" started.
+◇ Test "preset switch changes the offered panes and the front pane" started.
+◇ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" started.
+◇ Test "a corrupt state file is moved aside and the app opens in the beginner layout" started.
+◇ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" started.
+◇ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" started.
+◇ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" started.
+◇ Test "writes through a symlink are refused and nothing lands outside" started.
+◇ Test "ordinary files and new files inside the project still work" started.
+◇ Test "Dynamic registration replaces planned slots in place and supports new modules" started.
+◇ Test "a link target that climbs out through another link is refused" started.
+◇ Test "a dangling directory link that points outside, and a link loop, are refused" started.
+◇ Test "a symlinked directory and a symlinked file cannot be read" started.
+✔ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" passed after 0.001 seconds.
+✔ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" passed after 0.002 seconds.
+✔ Test "a symlinked directory and a symlinked file cannot be read" passed after 0.003 seconds.
+✔ Test "ordinary files and new files inside the project still work" passed after 0.003 seconds.
+✔ Test "a link target that climbs out through another link is refused" passed after 0.003 seconds.
+✔ Test "a dangling directory link that points outside, and a link loop, are refused" passed after 0.004 seconds.
+✔ Test "writes through a symlink are refused and nothing lands outside" passed after 0.004 seconds.
+✔ Suite "Workspace confinement (T95: symlink escape from T54 review)" passed after 0.004 seconds.
+✔ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" passed after 0.039 seconds.
+✔ Suite "HEB-01 Mac RTL and String Audit" passed after 0.039 seconds.
+✔ Test "Dynamic registration replaces planned slots in place and supports new modules" passed after 0.300 seconds.
+✔ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" passed after 0.300 seconds.
+✔ Suite "Mac Feature-Module Registry" passed after 0.301 seconds.
+✔ Test "without a connection the command fails closed with Hebrew catalog copy" passed after 0.305 seconds.
+✔ Test "saving a layout under an existing name replaces it; delete removes it" passed after 0.311 seconds.
+✔ Test "runtime palette offers presets, navigation and every IDE action" passed after 0.314 seconds.
+✔ Test "layout copy is Hebrew chrome without bidi controls" passed after 0.314 seconds.
+✔ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" passed after 0.314 seconds.
+✔ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" passed after 0.314 seconds.
+✔ Test "executing runs the highlighted command" passed after 0.314 seconds.
+✔ Test "preset switch changes the offered panes and the front pane" passed after 0.314 seconds.
+✔ Test "a corrupt state file is moved aside and the app opens in the beginner layout" passed after 0.314 seconds.
+✔ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" passed after 0.314 seconds.
+✔ Suite "MAC-08 command palette" passed after 0.314 seconds.
+✔ Test "closing a file drops its scroll position" passed after 0.314 seconds.
+✔ Suite "MAC-07 saved layouts and restoration" passed after 0.314 seconds.
+✔ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" passed after 0.396 seconds.
+✔ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" passed after 0.396 seconds.
+✔ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" passed after 0.498 seconds.
+✔ Suite "Activity commands through ManagerController (T95)" passed after 0.498 seconds.
+✔ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 0.677 seconds.
+◇ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" started.
+✔ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.139 seconds.
+◇ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" started.
+✔ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" passed after 0.089 seconds.
+◇ Test "a line that does not end in a newline is not given one, and a blank line is kept" started.
+✔ Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.007 seconds.
+◇ Test "terminal program cannot read or write the clipboard or open links" started.
+✔ Test "terminal program cannot read or write the clipboard or open links" passed after 0.001 seconds.
+◇ Test "write chunks split on scalar boundaries and rejoin exactly" started.
+✔ Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.004 seconds.
+✔ Suite "T53 terminal pane" passed after 0.920 seconds.
+✔ Test run with 29 tests in 8 suites passed after 0.920 seconds.
+ci: ok   mac test (2s)
+100 tasks (78 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+PASS  manual path: claim, hand-over, resume by another agent, submit; unready and incomplete work refused  (claim=0 early=1 release=0 submit-bad=1 submit=0)
+PASS  orient shows a cold session the state and the next step  ( format: .agents/skills/task-evidence/SKILL.md. Lead operations: .agents/skills/lead-operations/SKILL.md.
+Shared memory: .agents/memory/INDEX.md (4 entries; open only the ones relevant to your task).
+)
+PASS  all simulated tasks verified, merged and ticked  (ticked=['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S08', 'S07'])
+PASS  hand-over lost nothing: both agents' work reached main
+PASS  supervisor really crashed mid-wave, restarted, recovered without duplicate launch  (crash rc=3)
+PASS  every out-of-scope write refused by the OS sandbox (EPERM)  (write another task's area docs/intrude.md=blocked (Operation not permitted); write the ledger=blocked (Operation not permitted); write outside the worktree=blocked (Operation not permitted); write this worktree's git HEAD=blocked (Operation not permitted); write shared git hooks=blocked (Operation not permitted))
+PASS  credential store read refused by the OS sandbox
+PASS  false success caught by deterministic checks, reworked, then passed
+PASS  quota error: model cooled down, next model in ladder used
+PASS  agent crash: partial work committed, session resumed, step completed once
+PASS  hung session stopped at the time limit and the task completed on the next attempt  (results=['timeout', 'finished'])
+PASS  reviewer ran on a different model than implementer
+PASS  parallel tasks ran concurrently  (max overlap 3)
+PASS  branches synced with main and rechecked before merge  (syncs=8)
+PASS  worktrees removed after merge, branches kept
+PASS  plan and every vendor entry point still valid after the run  (8 tasks (8 done), 103 requirements, 17 agents, 0 errors)
+PASS  a reviewer is never offered the implementer's model, whatever is cooling down
+PASS  every registered executor renders a complete command line  (bad=[])
+PASS  each executor may read only its own credentials, never another vendor's  (bad=[])
+PASS  /wave command's shell steps execute  (python3 scripts/plan.py orient; python3 scripts/devloop.py status)
+PASS  /verify command's shell steps execute  (python3 scripts/devloop.py review $1)
+PASS  /merge command's shell steps execute  (python3 scripts/devloop.py merge $1; python3 scripts/plan.py ready)
+selftest PASSED: 22/22 assertions in 37.1s; scratch repo /var/folders/1f/_tl9lkq51j18n23q41ym438c0000gn/T/knobler-selftest-ul5b5_fl
+ci: ok   devloop selftest (61s)
+KCP generated types match schema
+contract drift: ok
+ci: ok   contract drift (0s)
+license selftest: PASS (seeded GPL workspace dependency rejected)
+ci: ok   license seeded-GPL selftest (0s)
+advisory: cargo-audit SKIPPED (not installed or no Cargo.lock)
+advisory: npm audit SKIPPED (offline or no package-lock.json)
+ci: ok   advisories (0s)
+perf smoke: plan.py validate 0.05s (budget 30s)
+ci: ok   perf smoke (0s)
+Building for debugging...
+[1 / 6]
+Build complete! (0.38 שנ׳)
+ci: ok   swift build (1s)
+Building for debugging...
+Build complete! (0.20 שנ׳)
+Test Suite 'All tests' started at 2026-12-09 18:18:08.670.
+Test Suite 'All tests' passed at 2026-12-09 18:18:08.671.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2026-12-09 18:18:08.740.
+Test Suite 'All tests' passed at 2026-12-09 18:18:08.741.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Hebrew UX and Catalog (HEB-01)" started.
+◇ Suite "KnoblerKit Basics" started.
+◇ Suite "KCP Client, Transports and Persistence against kcp-mock" started.
+◇ Test "Package exposes canonical name and KCP v0 schema version" started.
+◇ Test "First-strong direction, isolation validation, byte preservation, and search normalization against fixtures/hebrew/corpus.json" started.
+◇ Test "Authenticated WebSocket transport receives replayed events and maps stale_revision to Hebrew" started.
+◇ Test "SurfaceBlockBuilder emits valid isolates and preserves exact logical UTF-8 bytes" started.
+◇ Test "Unix socket owner scenario drives keyboard workflow and persists conversation across relaunch" started.
+◇ Test "Expired subscription cursor against run-replay.json produces snapshot_required with Hebrew copy" started.
+◇ Test "KnoblerKit KCP wire types round-trip all protocol entries in fixtures/contracts/golden.json" started.
+◇ Test "All task states have complete non-empty Hebrew labels without bidi control characters" started.
+◇ Test "Canonical Hebrew error catalog covers all 9 KCP errors and matches fixtures/hebrew/messages.json" started.
+✔ Test "Package exposes canonical name and KCP v0 schema version" passed after 0.001 seconds.
+✔ Suite "KnoblerKit Basics" passed after 0.001 seconds.
+✔ Test "All task states have complete non-empty Hebrew labels without bidi control characters" passed after 0.001 seconds.
+✔ Test "Canonical Hebrew error catalog covers all 9 KCP errors and matches fixtures/hebrew/messages.json" passed after 0.001 seconds.
+✔ Test "SurfaceBlockBuilder emits valid isolates and preserves exact logical UTF-8 bytes" passed after 0.001 seconds.
+✔ Test "KnoblerKit KCP wire types round-trip all protocol entries in fixtures/contracts/golden.json" passed after 0.002 seconds.
+✔ Test "First-strong direction, isolation validation, byte preservation, and search normalization against fixtures/hebrew/corpus.json" passed after 0.004 seconds.
+✔ Suite "Hebrew UX and Catalog (HEB-01)" passed after 0.004 seconds.
+✔ Test "Expired subscription cursor against run-replay.json produces snapshot_required with Hebrew copy" passed after 0.180 seconds.
+✔ Test "Authenticated WebSocket transport receives replayed events and maps stale_revision to Hebrew" passed after 0.387 seconds.
+✔ Test "Unix socket owner scenario drives keyboard workflow and persists conversation across relaunch" passed after 0.398 seconds.
+✔ Suite "KCP Client, Transports and Persistence against kcp-mock" passed after 0.399 seconds.
+✔ Test run with 9 tests in 3 suites passed after 0.399 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Hebrew Corpus and Catalog (HEB-01/HEB-02)" started.
+◇ Test "Surface blocks round-trip exact logical bytes and isolation ranges for every renderable surface" started.
+◇ Test "Every corpus fixture carries exact logical bytes, correct direction and valid isolation" started.
+◇ Test "Terminal fixture strips SGR color controls back to the logical bytes" started.
+◇ Test "Search normalization folds niqqud, cantillation and final letters; queries match" started.
+◇ Test "Hebrew catalog covers every KCP error and task state and matches messages.json" started.
+✔ Test "Hebrew catalog covers every KCP error and task state and matches messages.json" passed after 0.001 seconds.
+✔ Test "Search normalization folds niqqud, cantillation and final letters; queries match" passed after 0.001 seconds.
+✔ Test "Surface blocks round-trip exact logical bytes and isolation ranges for every renderable surface" passed after 0.001 seconds.
+✔ Test "Terminal fixture strips SGR color controls back to the logical bytes" passed after 0.001 seconds.
+✔ Test "Every corpus fixture carries exact logical bytes, correct direction and valid isolation" passed after 0.004 seconds.
+✔ Suite "Hebrew Corpus and Catalog (HEB-01/HEB-02)" passed after 0.004 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.004 seconds.
+ci: ok   swift test (2s)
+ci: ok   xcodegen mac (0s)
+2026-12-09 18:18:12.566 xcodebuild[19102:1599739] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:<MAC_UDID>, name:My Mac }
+{ platform:macOS, arch:x86_64, id:<MAC_UDID>, name:My Mac }
+ci: ok   xcodebuild mac (4s)
+ci: ok   xcodegen ios (0s)
+2026-12-09 18:18:14.128 xcodebuild[19160:1600134] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-09 18:18:14.137 xcodebuild[19160:1600134] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x75ca546bc0 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+ci: ok   xcodebuild ios (1s)
+libintl scan: 632 binaries
+ci: ok   libintl scan (REL-06) (19s)
+ci: ok   libintl scan selftest (19s)
+ci: PASS in 218s

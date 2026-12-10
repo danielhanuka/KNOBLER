@@ -1,0 +1,22 @@
+test_cli_mcp_configure_execute_and_show (test_connectors.ConnectorTestCase.test_cli_mcp_configure_execute_and_show) ... ok
+test_failed_probe_is_visible_and_success_clears_it (test_connectors.ConnectorTestCase.test_failed_probe_is_visible_and_success_clears_it) ... ok
+test_filesystem_denies_absolute_parent_and_symlink_escapes (test_connectors.ConnectorTestCase.test_filesystem_denies_absolute_parent_and_symlink_escapes) ... ok
+test_filesystem_root_replacement_cannot_redirect_next_execution (test_connectors.ConnectorTestCase.test_filesystem_root_replacement_cannot_redirect_next_execution) ... ok
+test_filesystem_success_failure_and_persistent_display (test_connectors.ConnectorTestCase.test_filesystem_success_failure_and_persistent_display) ... ok
+test_filesystem_symlink_loop_and_empty_inputs (test_connectors.ConnectorTestCase.test_filesystem_symlink_loop_and_empty_inputs) ... ok
+test_filesystem_symlink_swap_at_open_cannot_escape_root (test_connectors.ConnectorTestCase.test_filesystem_symlink_swap_at_open_cannot_escape_root) ... ok
+test_mcp_invalid_utf8_is_recorded_with_and_without_timeout (test_connectors.ConnectorTestCase.test_mcp_invalid_utf8_is_recorded_with_and_without_timeout) ... ok
+test_mcp_success_failure_provenance_and_persistent_display (test_connectors.ConnectorTestCase.test_mcp_success_failure_provenance_and_persistent_display) ... ok
+test_mcp_timeout_is_recorded (test_connectors.ConnectorTestCase.test_mcp_timeout_is_recorded) ... ok
+test_mcp_unlisted_tool_is_denied_before_process_start (test_connectors.ConnectorTestCase.test_mcp_unlisted_tool_is_denied_before_process_start) ... ok
+test_mcp_unpinned_peer_fails_probe_closed (test_connectors.ConnectorTestCase.test_mcp_unpinned_peer_fails_probe_closed) ... ok
+test_mcp_unpinned_peer_never_receives_operation (test_connectors.ConnectorTestCase.test_mcp_unpinned_peer_never_receives_operation) ... ok
+test_state_model_supports_unauthenticated_inactive_integration (test_connectors.ConnectorTestCase.test_state_model_supports_unauthenticated_inactive_integration) ... ok
+test_store_rejects_boolean_schema_version (test_connectors.ConnectorTestCase.test_store_rejects_boolean_schema_version) ... ok
+test_store_rejects_missing_required_display_fields (test_connectors.ConnectorTestCase.test_store_rejects_missing_required_display_fields) ... ok
+test_success_clears_current_failure_but_retains_history (test_connectors.ConnectorTestCase.test_success_clears_current_failure_but_retains_history) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.266s
+
+OK

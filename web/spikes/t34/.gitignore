@@ -1,0 +1,4 @@
+/.build/
+/.npm-cache/
+/node_modules/
+/dist/

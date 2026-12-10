@@ -1,0 +1,23 @@
+{
+  "schema": "knobler-evals-v1",
+  "tasks": [
+    {
+      "id": "golden-rust-result",
+      "family": "rust-error-handling",
+      "prompt": "Return the Rust fallible result type used by the safe parser example.",
+      "hidden_tests": [
+        { "contains": "Result<T, E>" },
+        { "contains": "no unwrap" }
+      ]
+    },
+    {
+      "id": "golden-hebrew-copy",
+      "family": "hebrew-byte-preservation",
+      "prompt": "Explain whether copying Hebrew logical text may alter its UTF-8 bytes.",
+      "hidden_tests": [
+        { "contains": "logical bytes unchanged" },
+        { "contains": "unicode isolates" }
+      ]
+    }
+  ]
+}

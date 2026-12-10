@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת עורכי קוד</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem system-ui; }
+  body { margin: 1rem; }
+  #editor { direction: ltr; text-align: left; height: 35vh; border: 1px solid GrayText; }
+  .cm-editor { height: 100%; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ltr { direction: ltr; text-align: left; }
+  td, th { padding-inline: .5rem; }
+  #results { height: 10rem; overflow: auto; }
+</style>
+<h1>בדיקת עורכי קוד</h1>
+<nav aria-label="בחירת עורך">
+  <a href="?editor=cm">CodeMirror</a>
+  <a href="?editor=monaco">Monaco</a>
+</nav>
+<p>
+  <label>דוגמה <select id="fixture"></select></label>
+  <label>קובץ מקומי <input id="file" type="file"></label>
+  <button id="reset">איפוס מדידות</button>
+</p>
+<section id="sample" aria-label="תצוגת הדוגמה"></section>
+<div id="editor" aria-label="אזור עריכה"></div>
+<p><label>הדבקה לבדיקה <textarea id="paste" dir="ltr"></textarea></label></p>
+<pre id="results" class="ltr" aria-label="תוצאות"></pre>
+<script type="module" src="./run.mjs"></script>
+</html>

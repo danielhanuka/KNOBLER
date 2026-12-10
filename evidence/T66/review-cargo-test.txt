@@ -1,0 +1,66 @@
+   Compiling knobler-store v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T66/crates/knobler-store)
+    Building [=======================>   ] 46/51: knobler-store                  Compiling knobler-providers v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T66/crates/knobler-providers)
+    Building [=======================>   ] 47/51: offline(test), knobler_prov…    Building [========================>  ] 48/51: offline(test), knobler_prov…    Building [========================>  ] 49/51: offline(test), contract(tes…    Building [=========================> ] 50/51: offline(test)                   Finished `test` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running unittests src/lib.rs (target/debug/build/knobler-providers/58bd166467eeb2e9/out/knobler_providers-58bd166467eeb2e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/knobler-providers/b0c79bdaa0e0aec0/out/knobler_providers-b0c79bdaa0e0aec0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contract.rs (target/debug/build/knobler-providers/26f438cfdf525ce6/out/contract-26f438cfdf525ce6)
+
+running 20 tests
+test a_cloud_model_on_the_local_runtime_blocks_dispatch ... ok
+test a_failing_version_probe_is_unhealthy_and_never_dispatches ... ok
+test a_refused_license_is_auth_required_and_is_not_on_the_kit ... ok
+test an_unlisted_model_blocks_dispatch ... ok
+test both_adapters_pass_from_recordings ... ok
+test eligibility_and_selected_model_recorded ... ok
+test executors_json_is_the_first_manifest_fixture_and_never_dispatches ... ok
+test new_adapter_needs_no_shared_code_change ... ok
+test no_adapter_code_opens_credential_files ... ok
+test outbound_hosts_are_official_or_loopback ... ok
+test paid_or_unknown_billing_blocks_dispatch ... ok
+test provider_secrets_are_stripped_from_child_environment ... 
+running 1 test
+test provider_secrets_are_stripped_from_child_environment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.01s
+
+ok
+test quota_is_typed_never_retried_and_pauses_or_falls_back ... ok
+test recording_roundtrip_is_stable ... ok
+test recordings_are_redacted ... ok
+test seeded_drift_fails_the_suite ... ok
+test synthetic_fixture_is_labelled_and_codex_is_unverified_live ... ok
+test the_kit_offers_no_adapter_without_a_passing_recording ... ok
+test the_sim_provider_is_the_reference_for_the_suite ... ok
+test version_probe_strips_declared_env_and_provider_secrets ... 
+running 1 test
+test version_probe_strips_declared_env_and_provider_secrets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/offline.rs (target/debug/build/knobler-providers/26ee199e70569ffd/out/offline-26ee199e70569ffd)
+
+running 2 tests
+test offline_scenario_from_the_recording ... ok
+test offline_scenario_on_the_local_model ... network reachable: true
+answer lines: 9
+samples: 25; peers seen: {"127.0.0.1:11434", "127.0.0.1:56725", "127.0.0.1:56726", "127.0.0.1:56736"}
+outbound (non-loopback) connections: []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.70s
+
+TEST_RC=0

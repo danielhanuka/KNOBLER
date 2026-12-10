@@ -1,0 +1,4 @@
+# additive shared files of a crate: keep both sides' lines (see scripts/plan.py crate_shared)
+crates/*/Cargo.toml merge=union
+crates/*/src/lib.rs merge=union
+crates/*/src/main.rs merge=union

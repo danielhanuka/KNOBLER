@@ -1,0 +1,14 @@
+// Appended to the tests module of crates/knoblerd/src/rpc.rs in a scratch clone ($TMPDIR/t93-a5-clone @ cc8de8e); never written to the worktree.
+// Run: CARGO_TARGET_DIR=$TMPDIR/t93-rev-target cargo test --offline --locked -q -p knoblerd --bin knoblerd t93a5_probe -- --nocapture
+#[test]
+fn t93a5_probe() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut rt = runtime(dir.path(), Arc::new(AtomicU64::new(1_000)));
+    let r = call_step(&mut rt, "op-forge", "pX", 0, "never-planned-step", None);
+    println!("PROBE step.complete => {}", r.response.to_json());
+    let mut pl = Object::new();
+    pl.insert("steps".into(), vec!["forged-a".to_string(), "forged-b".to_string()].encode());
+    let r2 = call_op(&mut rt, "run.resume", "op-res-forge", "pY", 0, Some(pl), None);
+    println!("PROBE run.resume => {}", r2.response.to_json());
+    assert!(super::public_method("step.complete") && super::public_method("run.resume"));
+}

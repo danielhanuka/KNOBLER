@@ -1,0 +1,199 @@
+===== cargo test -p knobler-learn =====
+   Compiling knobler-learn v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T90/crates/knobler-learn)
+    Building [=======================>   ] 75/84: knobler_learn(test), knoble…    Building [=======================>   ] 76/84: knobler-learn                   Building [========================>  ] 78/84: knobler-learn(bin), intel(t…    Building [========================>  ] 79/84: knobler-learn(bin), intel(t…    Building [========================>  ] 80/84: intel(test), academy(test),…    Building [=========================> ] 81/84: intel(test), compounding(te…    Building [=========================> ] 82/84: intel(test), compounding(te…    Building [=========================> ] 83/84: intel(test)                     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/cfcc0bf2c4ae3f61/out/knobler_learn-cfcc0bf2c4ae3f61)
+
+running 13 tests
+test intel::brief::tests::iso_weeks_match_known_dates ... ok
+test intel::document::tests::license_expression_matches_the_allowlist_cases ... ok
+test intel::brief::tests::untrusted_bidi_cannot_break_the_hebrew_quote ... ok
+test intel::document::tests::arxiv_atom_title_is_data ... ok
+test intel::document::tests::raw_gpl_text_and_feed_headers_are_distinct ... ok
+test evals::guard::tests::sensitive_classification_covers_named_guards_without_aggregate_false_positive ... ok
+test intel::filter::tests::cli_upgrade_without_replay_is_rejected ... ok
+test tests::crate_links ... ok
+test intel::document::tests::json_registry_and_advisory_ids_are_extracted ... ok
+test intel::filter::tests::license_denial_beats_a_commit_move_and_a_clean_pin_stays_put ... ok
+test intel::poll::tests::conditional_get_sends_etag_and_does_not_follow_redirects ... ok
+test intel::catalog::tests::builtin_catalog_covers_the_upstream_table_and_round_trips ... ok
+test intel::reader::tests::summary_is_tainted_has_no_capabilities_and_mints_nothing ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/main.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/744a4fa6072a0ff7/out/knobler_learn-744a4fa6072a0ff7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/academy.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/2720bf370f070a32/out/academy-2720bf370f070a32)
+
+running 15 tests
+test exercise_errors_follow_hebrew_ux_rules ... ok
+test mastered_concepts_excluded_from_spaced_review_until_weakened ... ok
+test mastered_concepts_stop_being_explained_unless_asked ... ok
+test cited_values_are_isolated_and_whole_text_cited_and_no_stale_cache ... ok
+test any_event_yields_three_hebrew_explanations_citing_it ... ok
+test spaced_review_offers_weak_concepts_when_due ... ok
+test store_rejects_corrupt_data_preserves_cr_and_respects_toggle ... ok
+test unmatched_event_yields_three_distinct_hebrew_depths ... ok
+test toggle_hides_all_teaching_but_keeps_data ... ok
+test run_exercise_cleans_up_sandbox_on_error ... ok
+test sandbox_refuses_to_replace_a_non_sandbox_directory ... ok
+test hebrew_corpus_fixtures_preserve_bytes_isolates_and_roundtrip_store ... ok
+test exercise_runs_in_disposable_project_and_progress_persists ... ok
+test sandbox_cannot_escape_or_sit_in_a_repo ... ok
+test builtin_exercises_cover_all_concepts_and_leave_no_sandbox_behind ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compounding.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/8c85a29d1019eaa6/out/compounding-8c85a29d1019eaa6)
+
+running 8 tests
+test validation_fails_closed_on_missing_evidence_and_empty_inputs ... ok
+test hebrew_summary_isolates_values_and_raw_bytes_stay_clean ... ok
+test repeated_plan_revision_request_drafts_policy_rule_with_guard_flag ... ok
+test approve_edit_idempotency_and_invalid_transitions ... ok
+test real_knobler_gates_failure_logs_feed_compounding_loop ... ok
+test third_occurrence_updates_pending_proposal_without_duplicating ... ok
+test declined_signature_stays_suppressed_until_new_evidence_appears ... ok
+test seeded_repeated_failure_and_seeded_repeated_rejection_each_yield_one_proposal_with_linked_evidence ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/evals.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/1916bec87bae18ca/out/evals-1916bec87bae18ca)
+
+running 11 tests
+test corpus_exposes_only_golden_prompts_and_rejects_split_leaks ... ok
+test proposal_requires_changed_artifact_and_proposal_specific_isolation ... ok
+test metered_unknown_and_nonzero_cost_adapters_are_rejected_before_any_call ... ok
+test rollback_drill_is_mandatory_and_never_reuses_a_nonempty_store ... ok
+test review_must_be_independent_and_comparison_cannot_be_replayed ... ok
+test holdout_win_cannot_hide_a_golden_regression ... ok
+test sensitive_proposal_requires_explicit_owner_approval_not_canary_results ... ok
+test holdout_tie_cannot_activate_even_with_passing_review_and_canary_history ... ok
+test active_can_retire_after_fresh_review_and_rollback_still_restores_baseline ... ok
+test acceptance_promotion_requires_holdout_win_and_one_command_rollback_restores_prior_artifact ... ok
+test canary_is_bounded_and_shadow_never_changes_routing ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/intel.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/b24728fa342fb796/out/intel-b24728fa342fb796)
+
+running 7 tests
+test phone_stays_quiet_unless_a_decision_changes ... ok
+test builtin_catalog_cycle_is_offline_and_within_the_weekly_budget ... ok
+test license_file_byte_change_is_a_decision_even_when_the_spdx_stays ... ok
+test binary_cycle_prints_the_hebrew_report ... ok
+test pinned_upstream_change_is_detected_evaluated_and_reported_in_hebrew ... ok
+test provider_cli_upgrade_replays_recorded_sessions_before_use ... ok
+test advisories_registry_terms_and_protocol_are_filtered_without_a_model ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+   Doc-tests knobler_learn
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_ALL 0
+===== cargo test -p knobler-learn --test intel -- --nocapture =====
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/intel.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/b24728fa342fb796/out/intel-b24728fa342fb796)
+
+running 7 tests
+test phone_stays_quiet_unless_a_decision_changes ... ok
+builtin pins 30 first baselined 30 second not_modified 30 elapsed_ms 5
+test builtin_catalog_cycle_is_offline_and_within_the_weekly_budget ... ok
+binary status exit status: 0
+STDOUT
+POLLED 1
+BASELINED 1
+NOT_MODIFIED 0
+ALERTS 0
+POLLED 1
+BASELINED 0
+NOT_MODIFIED 0
+ALERTS 1
+CHANGE up-codex pin:aaa111:Apache-2.0:1.0.0:kcp-v0 block:license:GPL-3.0-only c7e034c9369c0743388bf6870baba739f924379f0f1172e96c99b633dc519d40
+HEBREW
+מודיעין טכנולוגי
+מקור מוצמד ⁦up-codex⁩ השתנה. המסנן זיהה רישיון (⁦license⁩).
+ההחלטה הקודמת: ⁦pin:aaa111:Apache-2.0:1.0.0:kcp-v0⁩
+ההחלטה החדשה: ⁦block:license:GPL-3.0-only⁩
+ההערכה רצה בעץ עבודה מבודד (worktree) ⁦/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/.tmpEEumjI/state/evaluations/5bd88b36649f3a7a/tree⁩.
+הראיה (evidence) ⁦c7e034c9369c0743388bf6870baba739f924379f0f1172e96c99b633dc519d40⁩.
+ההצעה ⁦proposal-5bd88b36649f3a7a⁩.
+הצילום הקודם נשמר. לא בוצעה החלפה אוטומטית.
+השלב הבא: לבדוק את ההצעה ולאשר או לדחות.
+END
+BRIEF 2026-W49
+תקציר שבועי למודיעין טכנולוגי
+שבוע ⁦2026-W49⁩
+נמצאו ⁦1⁩ שינויים. ⁦1⁩ החלטות השתנו.
+התראה לטלפון נשלחת רק כשהחלטה משתנה.
+1. מקור ⁦up-codex⁩: רישיון (⁦license⁩). החלטה חדשה ⁦block:license:GPL-3.0-only⁩.
+END
+PENDING_ALERTS 1
+
+STDERR
+
+test license_file_byte_change_is_a_decision_even_when_the_spdx_stays ... ok
+test binary_cycle_prints_the_hebrew_report ... ok
+worktree "/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/.tmpIaoMW5/evaluations/b28dd02894d6737f/tree"
+git rev-parse --is-inside-work-tree
+true
+git rev-parse HEAD
+3d33ab0aa26932937b8e5555a7841fd3bf6e819a
+git rev-parse --git-common-dir
+/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/.tmpIaoMW5/evaluations/b28dd02894d6737f/repo/.git
+git status --porcelain --untracked-files=all
+?? AFTER.txt
+?? BEFORE.txt
+?? FINDINGS.txt
+?? PIN.txt
+?? REPLAY.txt
+?? evidence/REPORT.md
+?? evidence/base_commit.txt
+?? evidence/excerpt.txt
+?? evidence/report.json
+EVIDENCE 0d4e2866f401dbccfa2996311f2a2698a22055d43981337d73a7750f6b36ca33
+HEBREW
+מודיעין טכנולוגי
+מקור מוצמד ⁦up-codex⁩ השתנה. המסנן זיהה רישיון (⁦license⁩).
+ההחלטה הקודמת: ⁦pin:aaa111:Apache-2.0:1.0.0:kcp-v0⁩
+ההחלטה החדשה: ⁦block:license:GPL-3.0-only⁩
+ההערכה רצה בעץ עבודה מבודד (worktree) ⁦/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/.tmpIaoMW5/evaluations/b28dd02894d6737f/tree⁩.
+הראיה (evidence) ⁦0d4e2866f401dbccfa2996311f2a2698a22055d43981337d73a7750f6b36ca33⁩.
+ההצעה ⁦proposal-b28dd02894d6737f⁩.
+הצילום הקודם נשמר. לא בוצעה החלפה אוטומטית.
+השלב הבא: לבדוק את ההצעה ולאשר או לדחות.
+
+test pinned_upstream_change_is_detected_evaluated_and_reported_in_hebrew ... ok
+test provider_cli_upgrade_replays_recorded_sessions_before_use ... ok
+test advisories_registry_terms_and_protocol_are_filtered_without_a_model ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+EXIT_INTEL 0
+===== cargo test -p knobler-learn --lib intel -- --nocapture =====
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T90/target/debug/build/knobler-learn/cfcc0bf2c4ae3f61/out/knobler_learn-cfcc0bf2c4ae3f61)
+
+running 11 tests
+test intel::brief::tests::iso_weeks_match_known_dates ... ok
+test intel::brief::tests::untrusted_bidi_cannot_break_the_hebrew_quote ... ok
+test intel::document::tests::arxiv_atom_title_is_data ... ok
+test intel::document::tests::license_expression_matches_the_allowlist_cases ... ok
+test intel::filter::tests::cli_upgrade_without_replay_is_rejected ... ok
+test intel::document::tests::raw_gpl_text_and_feed_headers_are_distinct ... ok
+test intel::document::tests::json_registry_and_advisory_ids_are_extracted ... ok
+test intel::filter::tests::license_denial_beats_a_commit_move_and_a_clean_pin_stays_put ... ok
+test intel::poll::tests::conditional_get_sends_etag_and_does_not_follow_redirects ... ok
+test intel::catalog::tests::builtin_catalog_covers_the_upstream_table_and_round_trips ... ok
+test intel::reader::tests::summary_is_tainted_has_no_capabilities_and_mints_nothing ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s
+
+EXIT_LIB 0

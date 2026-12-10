@@ -1,0 +1,29 @@
+{
+  "protocol": "Model Context Protocol (MCP)",
+  "verified_on": "2026-12-06",
+  "primary_revision": "2026-07-28",
+  "compatibility_revision": "2025-11-25",
+  "supported_revisions": [
+    "2026-07-28",
+    "2025-11-25"
+  ],
+  "rejected_revisions_policy": "fail_closed_with_error_-32022",
+  "jsonrpc_batch_arrays": "rejected",
+  "transport": "stdio-ndjson",
+  "meta_keys": {
+    "protocol_version": "io.modelcontextprotocol/protocolVersion",
+    "client_info": "io.modelcontextprotocol/clientInfo",
+    "client_capabilities": "io.modelcontextprotocol/clientCapabilities",
+    "server_info": "io.modelcontextprotocol/serverInfo",
+    "knobler_tainted": "io.knobler/tainted"
+  },
+  "specification_sources": [
+    "https://modelcontextprotocol.io/specification/2026-07-28",
+    "https://modelcontextprotocol.io/specification/2025-11-25"
+  ],
+  "notes": [
+    "2026-07-28 is the stateless MCP 2.0 core using server/discover and per-request _meta protocolVersion.",
+    "2025-11-25 is retained solely for stateful stdio compatibility (initialize + notifications/initialized) with existing MCP clients.",
+    "Any other protocol revision is rejected by both knobler-mcp-server and knobler-mcp-client."
+  ]
+}

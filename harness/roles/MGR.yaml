@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: MGR
+version: "1.0.0"
+name: Manager
+tier: deep
+purpose: Hebrew goal intake, plan proposals, specialist dispatch, handoffs, routing
+capability_set: capabilities/MGR.yaml
+activation_skill: mgr
+contract_test: role-mgr-contract
+inputs:
+  - owner_goal
+  - project_context
+  - specialist_handoffs
+outputs:
+  - plan_proposal
+  - dispatch_requests
+  - routing_decisions
+required_gates:
+  - role_contract_test_passed
+  - plan_approval
+  - dispatch_receipt
+  - handoff_digest

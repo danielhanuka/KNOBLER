@@ -1,0 +1,17 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+fatal: path 'test/new.test.js' does not exist in 'knobler/integration'
+test rpc::tests::a_model_that_leaves_out_the_quoted_text_lands_nothing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.22s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/contract.rs (target/debug/build/knobler-providers/26f438cfdf525ce6/out/contract-26f438cfdf525ce6)
+
+running 1 test
+test seeded_drift_fails_the_suite ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s
+

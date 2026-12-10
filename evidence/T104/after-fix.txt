@@ -1,0 +1,30 @@
+   Compiling knobler-workspace v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T104/crates/knobler-workspace)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.09s
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T104//knobler-t104-target/debug/build/knobler-workspace/348a62a4eb5b8abb/out/knobler_workspace-348a62a4eb5b8abb)
+
+running 16 tests
+test pty::tests::utf8_tail_is_held_back ... ok
+test lsp::tests::uri_round_trip ... ok
+test lsp::tests::word_and_declaration_matching ... ok
+test tests::skeleton_links ... ok
+test tests::confine_refuses_escapes ... ok
+test tests::lexical_escapes_are_refused_in_hebrew ... ok
+test search::tests::finds_text_and_skips_binary_and_target ... ok
+test lsp::tests::lexical_fallback_resolves_across_files ... ok
+test files::tests::tree_and_watch_report_changes ... ok
+test tests::dangling_symlink_to_outside_is_refused ... ok
+test tests::symlinked_parent_directory_is_refused ... ok
+test tests::links_that_stay_inside_still_resolve ... ok
+test tests::symlink_chain_leaving_the_root_is_refused ... ok
+test pty::tests::interactive_input_resize_and_incremental_reads ... ok
+test pty::tests::runs_a_command_and_keeps_scrollback_after_exit ... ok
+test git::tests::stages_one_hunk_of_two ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+   Doc-tests knobler_workspace
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,28 @@
+# Mac GUI automation broker (T61, AUT-02).
+# No third-party dependencies. The GUI automation candidates (trycua/cua,
+# openclaw/AXorcist, openclaw/Peekaboo) are named in KNOBLER-3-UPSTREAM.md and
+# are not adopted: that document states no component has been cleared for
+# redistribution, and Cua's Spaces/Driver carry FSL-1.1-MIT, outside the
+# allowlist. The acceptance path is an offline fixture desktop driver; the live
+# run and a real lock/unlock are accepted at G5. The system screen-lock probe
+# (lockprobe/lockprobe.c) links only the OS CoreGraphics/CoreFoundation
+# frameworks, compiled by build.rs with the system cc.
+# An empty [workspace] keeps this package out of the root workspace, whose
+# manifest is outside this task's write paths.
+[package]
+name = "knobler-gui"
+description = "Isolated Mac GUI broker with Ask gating and lock suspension (AUT-02)"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.89"
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bin]]
+name = "knobler-gui"
+path = "src/bin/knobler-gui.rs"

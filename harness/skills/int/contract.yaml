@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: INT
+version: "1.0.0"
+name: Integrations
+tier: build
+purpose: Browser broker, GUI broker, MCP client/server, connectors
+capability_set: capabilities/INT.yaml
+activation_skill: int
+contract_test: role-int-contract
+inputs:
+  - connector_contracts
+  - capability_requests
+  - isolation_policy
+outputs:
+  - isolated_connector
+  - explicit_grants
+  - integration_evidence
+required_gates:
+  - role_contract_test_passed
+  - connector_isolation_test
+  - grant_check
+  - integration_tests

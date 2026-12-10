@@ -1,0 +1,59 @@
+.ide {
+  display: grid;
+  grid-template-columns: 16em minmax(0, 1fr) 20em;
+  grid-template-areas:
+    "status status status"
+    "explorer editor diff"
+    "explorer terminal diff"
+    "activity activity kanban";
+  gap: .5em;
+  padding: .5em;
+}
+.ide [data-role="ide-status"] { grid-area: status; margin: 0; }
+.ide [data-pane="explorer"] { grid-area: explorer; }
+.ide [data-pane="editor"] { grid-area: editor; }
+.ide [data-pane="diff"] { grid-area: diff; }
+.ide [data-pane="terminal"] { grid-area: terminal; }
+.ide [data-pane="activity"] { grid-area: activity; }
+.ide [data-pane="kanban"] { grid-area: kanban; }
+.ide section {
+  border: 1px solid GrayText;
+  padding: .5em;
+  min-inline-size: 0;
+}
+.ide h2, .ide h3 { margin-block: 0 .4em; font-size: 1em; }
+.ide button, .ide input { font: inherit; min-block-size: 2em; }
+.ide button:focus-visible, .ide input:focus-visible { outline: 2px solid Highlight; }
+.ide ul, .ide ol { padding-inline-start: 1.2em; }
+.ide [data-terminal="output"],
+.ide [data-pane="diff"] pre {
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-block-size: 16em;
+}
+.ide [data-terminal="output"] {
+  font-family: "Courier New", monospace;
+  min-block-size: 6em;
+  margin: 0;
+}
+.kanban {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+}
+.kanban section { flex: 1 1 8em; }
+@media (max-width: 60em) {
+  .ide {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "status"
+      "explorer"
+      "editor"
+      "diff"
+      "terminal"
+      "activity"
+      "kanban";
+  }
+}

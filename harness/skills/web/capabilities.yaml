@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: WEB
+role_id: WEB
+version: "1.0.0"
+capabilities:
+  - implement
+  - test
+  - ship

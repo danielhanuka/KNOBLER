@@ -1,0 +1,25 @@
+# swift test --package-path /tmp/t53/mac --disable-sandbox  (swiftbuild)
+# error: unable to write manifest.json: Operation not permitted (NSPOSIXErrorDomain Code=1)
+# Rebuilt KnoblerMac.o and TerminalPaneTests.o with swiftc from the worktree sources
+# (diff -q against /tmp/t53/mac was clean), linked the bundle, then:
+# KNOBLERD=/Users/owner/Developer/KNOBLER-wt/T53/target/debug/knoblerd \
+#   swift test --package-path /tmp/t53/mac --disable-sandbox --skip-build --filter TerminalPaneTests
+
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "T53 terminal pane" started.
+◇ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" started.
+✔ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 0.276 seconds.
+◇ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" started.
+✔ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.191 seconds.
+◇ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" started.
+✔ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" passed after 0.084 seconds.
+◇ Test "a line that does not end in a newline is not given one, and a blank line is kept" started.
+✔ Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.005 seconds.
+◇ Test "terminal program cannot read or write the clipboard or open links" started.
+✔ Test "terminal program cannot read or write the clipboard or open links" passed after 0.001 seconds.
+◇ Test "write chunks split on scalar boundaries and rejoin exactly" started.
+✔ Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.004 seconds.
+✔ Suite "T53 terminal pane" passed after 0.564 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.565 seconds.

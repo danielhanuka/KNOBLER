@@ -1,0 +1,108 @@
+# Judged Hebrew/English retrieval set for knobler-memory (T43, MEM-02).
+# D<TAB>doc-id<TAB>text                    (indexed as active memories in one project)
+# Q<TAB>query<TAB>relevant ids|-<TAB>category   ("-" = nothing relevant: a false-positive probe)
+# Relevance is judged by what a Hebrew-speaking owner expects, not by what any method returns.
+D	d01	הוחלט להשתמש ב-SQLite במצב WAL לכל היומן.
+D	d02	שָׁלוֹם לכולם, זו הודעת הפתיחה של הפרויקט.
+D	d03	בְּרֵאשִׁ֖ית היה רק קובץ אחד: src/main.rs
+D	d04	הלקוח ביקש שהממשק יהיה בעברית תחילה.
+D	d05	אין ענן חובה: הליבה עובדת בלי רשת.
+D	d06	Use pnpm 9 for the web client; npm is not allowed.
+D	d07	הבדיקות רצות עם cargo test --workspace לפני כל מיזוג.
+D	d08	הנתיב לקובץ ההגדרות הוא ~/Library/Application Support/KNOBLER/config.toml
+D	d09	הדו"ח השבועי נשלח ביום ראשון.
+D	d10	The owner prefers short Hebrew reports with exact commands.
+D	d11	בחרנו ב-Claude Opus לתכנון ובמודל זול יותר לביצוע.
+D	d12	מפתחות API נשמרים רק ב-Keychain, לעולם לא בקובץ.
+D	d13	גרסה 3.0 של KNOBLER יוצאת אחרי שער G3.
+D	d14	לשונית החיפוש צריכה למצוא מילים עם ניקוד ובלי ניקוד.
+D	d15	הקוד ב־crates/knobler-memory/src/lib.rs מטפל בהסגר של כתיבות לא מהימנות.
+D	d16	Decision: quarantine every memory write derived from a web page.
+D	d17	בבית הספר של האקדמיה יש שיעור על Git.
+D	d18	הספרייה rusqlite מוצמדת לגרסה 0.39.0.
+D	d19	כשהשרת נופל, הדמון מנסה שוב רק פעם אחת.
+D	d20	לפי ההחלטה מיום 12.11.2026 אין טלמטריה בכלל.
+D	d21	המשתמש כתב: "תעשה את זה מהר" — ביקשנו הבהרה.
+D	d22	התקציב לזמן ריצה הוא 0 ₪.
+D	d23	Release notes are written in English for engineers and in Hebrew for the owner.
+D	d24	הַמַּחְשֵׁב שֶׁל הַבְּעָלִים הוּא Mac mini.
+D	d25	ושמרנו את כל ההיסטוריה של התיקונים.
+D	d26	לעולם לא מוחקים עבודה של משתמש, גם אחרי הפסקה.
+D	d27	The CI script lives in scripts/ci.sh and must pass with --fast.
+D	d28	לקוח ה-iPhone מתחבר דרך Tailscale בלבד.
+D	d29	עץ הפרויקטים מוצג בצד ימין.
+D	d30	הסיסמה לא נכתבת ליומן; היא נשארת בכספת.
+D	d31	Hebrew search must fold final letters like ך and ם.
+D	d32	הקובץ README.md מתעדכן אחרי כל שלב.
+D	d33	כל שלב מסתיים רק כשהבודק מאשר.
+D	d34	שלבים ארוכים מחולקים למשימות קטנות.
+D	d35	Owner decision D-01: development spend uses existing plans only.
+D	d36	התור של ה-supervisor נשמר בקובץ state.json.
+D	d37	בשבוע הבא נעבור ל-rusqlite 0.40 אם הרישיון תקין.
+D	d38	שגיאות מוצגות בעברית: מה קרה, מה נשמר, מה עכשיו.
+D	d39	הַחְלָטָה: הַזִּכָּרוֹן נִשְׁמָר כְּ-JSONL וּכְ-Markdown.
+D	d40	The daemon owns all state; clients only send commands.
+Q	שלום	d02	niqqud
+Q	בראשית	d03	niqqud
+Q	החלטה	d39,d20	niqqud+prefix
+Q	מחשב	d24	niqqud+prefix
+Q	בעלים	d24	niqqud+prefix
+Q	זכרון	d39	niqqud+prefix
+Q	זיכרון	d39	spelling
+Q	ענן	d05	final
+Q	עננ	d05	final
+Q	עצ	d29	final
+Q	עץ	d29	final
+Q	בית	d17	prefix
+Q	ספר	d17	prefix
+Q	שרת	d19	prefix
+Q	היסטוריה	d25	prefix
+Q	שמרנו	d25	prefix
+Q	תיקונים	d25	prefix
+Q	משתמש	d26,d21	prefix
+Q	יומן	d01,d30	prefix
+Q	ממשק	d04	prefix
+Q	הסגר	d15	prefix
+Q	עברית	d04,d38	prefix
+Q	בעברית	d04,d38	plain
+Q	טלמטריה	d20	plain
+Q	ניקוד	d14	plain
+Q	לממשק	d04	query-prefix
+Q	ובכספת	d30	query-prefix
+Q	והתקציב	d22	query-prefix
+Q	שלב	d32,d33,d34	morphology
+Q	דו״ח	d09	abbreviation
+Q	Keychain	d12	mixed
+Q	keychain	d12	english
+Q	SQLite WAL	d01	mixed
+Q	rusqlite	d18,d37	mixed
+Q	Mac mini	d24	mixed
+Q	iPhone	d28	mixed
+Q	Tailscale	d28	mixed
+Q	supervisor	d36	mixed
+Q	JSONL	d39	mixed
+Q	Claude Opus	d11	mixed
+Q	KNOBLER 3.0	d13	mixed
+Q	G3	d13	mixed
+Q	src/main.rs	d03	path
+Q	main.rs	d03	path
+Q	src/lib.rs	d15	path
+Q	crates/knobler-memory/src/lib.rs	d15	path
+Q	scripts/ci.sh	d27	path
+Q	config.toml	d08	path
+Q	state.json	d36	path
+Q	cargo test	d07	path
+Q	0.39.0	d18	path
+Q	12.11.2026	d20	path
+Q	D-01	d35	english
+Q	pnpm	d06	english
+Q	quarantine	d16	english
+Q	final letters	d31	english
+Q	release notes	d23	english
+Q	Hebrew	d10,d23,d31	english
+Q	daemon state	d40	english
+Q	kubernetes	-	negative
+Q	חתול	-	negative
+Q	לום	-	negative
+Q	מרנו	-	negative
+Q	src/other.rs	-	negative

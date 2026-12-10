@@ -1,0 +1,10 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: MGR
+role_id: MGR
+version: "1.0.0"
+capabilities:
+  - plan
+  - dispatch
+  - critique
+  - routing

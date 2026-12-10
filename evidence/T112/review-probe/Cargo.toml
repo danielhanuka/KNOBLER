@@ -1,0 +1,9 @@
+[package]
+name = "t112probe"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+knobler-policy = { path = "<worktree>/crates/knobler-policy" }
+knobler-store = { path = "<worktree>/crates/knobler-store" }
+tempfile = "3"

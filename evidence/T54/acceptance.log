@@ -1,0 +1,27 @@
+T54 acceptance
+scratch /tmp/t54-run-73614
+CLAUSE PASS: registry install replaces the planned workspace slot
+installed in place shortcut 5
+CLAUSE PASS: paths stay inside the opened root
+refused ../outside
+CLAUSE PASS: surface bundle
+/tmp/t54-surface/index.html
+CLAUSE PASS: daemon workspace
+/tmp/t54-target/debug/knoblerd socket /tmp/t54-run-73614/daemon/daemon.sock
+CLAUSE PASS: explore a real repo
+root edit,f.txt,lib.txt,marker.txt,notes edit מעורב.txt opened /private/tmp/t54-run-73614/repo
+CLAUSE PASS: palette find-in-project
+marker.txt:1:0 סימן ייחודי T54
+CLAUSE PASS: palette go-to-definition
+lib.txt:0:5 lexical
+CLAUSE PASS: palette stage hunk
+before 2 staged 1 unstaged 1
+CLAUSE PASS: edit a mixed Hebrew and English file
+caret 13 selection abc שלום copy true gap invalid
+CLAUSE PASS: review an agent diff and return the rejection
+groups s1,s2 worker החזירו את הברכה לפונקציה, not a literal daemon policy_denied
+CLAUSE PASS: language diagnostics
+Expected parameter declarator
+CLAUSE PASS: Hebrew chrome has no bidi controls
+34 strings
+RESULT pass

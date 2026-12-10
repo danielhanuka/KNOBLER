@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="KNOBLER architecture" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>KNOBLER architecture</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8794ab"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d1453b"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f9d55"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f1b33" flood-opacity="0.10"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="18" fill="#ffffff" stroke="#d8dee9"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#0f1b33" text-anchor="start">Architecture</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#5b6b88" text-anchor="start">Clients render events and send commands. The daemon owns all state.</text>
+<rect x="40" y="300" width="130" height="80" rx="12" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="105.0" y="337.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Owner</text>
+<text x="105.0" y="355.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">goal in Hebrew</text>
+<rect x="220" y="120" width="210" height="440" rx="16" fill="#fafbfd" stroke="#2f6fde" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="236" y="144" font-size="12" font-weight="700" fill="#2f6fde" text-anchor="start">CLIENTS</text>
+<rect x="240" y="160" width="170" height="96" rx="12" fill="#eaf2ff" stroke="#2f6fde" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="325.0" y="196.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Mac app</text>
+<text x="325.0" y="214.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">SwiftUI, IDE,</text>
+<text x="325.0" y="232.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">terminal</text>
+<rect x="240" y="292" width="170" height="96" rx="12" fill="#eaf2ff" stroke="#2f6fde" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="325.0" y="328.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">iPhone</text>
+<text x="325.0" y="346.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">approve, STOP,</text>
+<text x="325.0" y="364.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">status</text>
+<rect x="240" y="424" width="170" height="96" rx="12" fill="#eaf2ff" stroke="#2f6fde" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="325.0" y="469.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Web client</text>
+<text x="325.0" y="487.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">local browser</text>
+<rect x="500" y="120" width="250" height="490" rx="16" fill="#fafbfd" stroke="#7a5bd6" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="516" y="144" font-size="12" font-weight="700" fill="#7a5bd6" text-anchor="start">KNOBLERD, THE DAEMON</text>
+<rect x="520" y="156" width="210" height="66" rx="12" fill="#f1ecff" stroke="#7a5bd6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="625.0" y="186.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Manager</text>
+<text x="625.0" y="204.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">plan, critique, budget</text>
+<rect x="520" y="244" width="210" height="66" rx="12" fill="#f1ecff" stroke="#7a5bd6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="625.0" y="274.5" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Policy</text>
+<text x="625.0" y="291.5" font-size="12" font-weight="400" fill="#5b6b88" text-anchor="middle">approval bound to plan digest</text>
+<rect x="520" y="332" width="210" height="66" rx="12" fill="#f1ecff" stroke="#7a5bd6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="625.0" y="362.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Engine</text>
+<text x="625.0" y="380.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">dispatch, leases, outbox</text>
+<rect x="520" y="420" width="210" height="66" rx="12" fill="#e6f6ec" stroke="#1f9d55" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="625.0" y="450.5" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Gate runner</text>
+<text x="625.0" y="467.5" font-size="12" font-weight="400" fill="#5b6b88" text-anchor="middle">the only thing that sets DONE</text>
+<rect x="520" y="520" width="210" height="66" rx="12" fill="#f1f4f9" stroke="#7c8aa5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="625.0" y="550.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Journal</text>
+<text x="625.0" y="568.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">hash-chained SQLite</text>
+<rect x="820" y="120" width="340" height="280" rx="16" fill="#fafbfd" stroke="#12908a" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="836" y="144" font-size="12" font-weight="700" fill="#12908a" text-anchor="start">CONFINED EXECUTION</text>
+<rect x="840" y="158" width="300" height="62" rx="12" fill="#e2f6f5" stroke="#12908a" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="990.0" y="186.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">OS sandbox</text>
+<text x="990.0" y="204.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">write roots set, network off</text>
+<rect x="840" y="240" width="300" height="62" rx="12" fill="#e2f6f5" stroke="#12908a" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="990.0" y="268.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Git worktree</text>
+<text x="990.0" y="286.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">one per step</text>
+<rect x="840" y="322" width="300" height="62" rx="12" fill="#e2f6f5" stroke="#12908a" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="990.0" y="350.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Merge queue</text>
+<text x="990.0" y="368.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">recheck, then land</text>
+<rect x="820" y="430" width="340" height="180" rx="16" fill="#fafbfd" stroke="#c98a00" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="836" y="454" font-size="12" font-weight="700" fill="#c98a00" text-anchor="start">PROVIDER ADAPTERS</text>
+<rect x="840" y="466" width="300" height="56" rx="12" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="990.0" y="491.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Ollama</text>
+<text x="990.0" y="509.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">local model, loopback only</text>
+<rect x="840" y="536" width="300" height="56" rx="12" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="990.0" y="561.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Official agent CLIs</text>
+<text x="990.0" y="579.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">under the owner's login</text>
+<line x1="170" y1="340" x2="216" y2="340" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="430" y1="300" x2="496" y2="300" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="426.6" y="274" width="72.8" height="20" rx="10" fill="#ffffff"/>
+<text x="463.0" y="288" font-size="12.5" font-weight="600" fill="#5b6b88" text-anchor="middle">commands</text>
+<line x1="496" y1="380" x2="430" y2="380" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="433.7" y="354" width="58.599999999999994" height="20" rx="10" fill="#ffffff"/>
+<text x="463.0" y="368" font-size="12.5" font-weight="600" fill="#5b6b88" text-anchor="middle">events</text>
+<line x1="625" y1="222" x2="625" y2="244" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="625" y1="310" x2="625" y2="332" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="625" y1="486" x2="625" y2="520" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="730" y1="365" x2="836" y2="200" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="990" y1="220" x2="990" y2="240" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="990" y1="302" x2="990" y2="322" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 840 271 C 790 271, 790 453, 734 453" fill="none" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="746.05" y="406" width="79.9" height="20" rx="10" fill="#ffffff"/>
+<text x="786" y="420" font-size="12.5" font-weight="600" fill="#5b6b88" text-anchor="middle">candidate</text>
+<path d="M 730 380 C 780 400, 780 494, 836 494" fill="none" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

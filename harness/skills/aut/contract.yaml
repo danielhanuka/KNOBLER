@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: AUT
+version: "1.0.0"
+name: Automation
+tier: build
+purpose: Browser and GUI automation brokers, sandbox backends
+capability_set: capabilities/AUT.yaml
+activation_skill: aut
+contract_test: role-aut-contract
+inputs:
+  - automation_request
+  - broker_contract
+  - sandbox_policy
+outputs:
+  - confined_session
+  - automation_receipt
+  - stop_result
+required_gates:
+  - role_contract_test_passed
+  - sandbox_probe
+  - confinement_check
+  - emergency_stop_test

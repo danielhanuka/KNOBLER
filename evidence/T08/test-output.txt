@@ -1,0 +1,37 @@
+     Running unittests src/lib.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T08//target/debug/build/knobler-engine/967d40a5cd158fff/out/knobler_engine-967d40a5cd158fff)
+test tests::clock_regression_is_rejected ... ok
+test tests::encoding_round_trips ... ok
+test tests::rejects_cycles_unknown_deps_and_duplicates ... ok
+test tests::stale_and_forged_tokens_are_fenced ... ok
+test tests::time_budget_and_circuit_breaker ... ok
+test tests::runaway_loop_halts_at_cap ... ok
+test tests::timers_cron_and_barriers ... ok
+test tests::approval_timeouts_never_approve ... ok
+test tests::project_and_global_stop ... ok
+test tests::dag_order_and_bounded_parallelism ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/kill9.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T08//target/debug/build/knobler-engine/ddbf38755e626495/out/kill9-ddbf38755e626495)
+test kill9_child ... ok
+kill9: completions observed at each kill: [10, 1, 11, 9, 3, 7, 4, 8, 6, 8, 10, 6, 6, 2, 6, 11, 6, 2, 2, 4, 4, 4, 4, 9, 9, 9, 10, 12, 8, 9, 4, 4, 9, 9, 10, 9, 12, 3, 9, 1, 4, 5, 11, 2, 11, 3, 8, 5, 2, 2, 3, 6, 2, 8, 8, 10, 2, 2, 10, 10, 6, 3, 7, 4, 6, 8, 8, 6, 7, 11, 11, 8, 8, 9, 1, 2, 4, 4, 5, 8, 1, 6, 2, 2, 1, 1, 7, 9]
+kill9: 50 trials, 88 SIGKILLs, 86 landed mid-DAG; no lost event, no duplicate step, chain intact
+test fifty_seeded_kill9_trials ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.21s
+     Running tests/sim.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T08//target/debug/build/knobler-engine/fa53dccbb9848399/out/sim-fa53dccbb9848399)
+test replay_seed ... ok
+seed 0 fails identically: digest b683b7afc93d81e1, 12 trace lines, 11: 2 attempts outstanding, bound 1
+seed 1 fails identically: digest 72946e2d086e7ec6, 193 trace lines, 192: 2 attempts outstanding, bound 1
+seed 2 fails identically: digest 41dc6e465f40617e, 6 trace lines, 5: 2 attempts outstanding, bound 1
+seed 3 fails identically: digest 3c0e48432039a226, 65 trace lines, 64: 2 attempts outstanding, bound 1
+seed 4 fails identically: digest b665e1a5b183a1e7, 9 trace lines, 8: 2 attempts outstanding, bound 1
+test failing_seed_replays_identically ... ok
+test every_seed_replays_identically ... ok
+sim: 1000 seeds, 0 failing; totals Stats { inputs: 403555, starts: 17042, completions: 9827, crashes: 4989, stops: 12585, approval_timeouts: 240, approval_timeouts_approved: 0, loop_halts: 329, fenced_reports: 17148 }
+test thousand_seeds_hold_every_invariant ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.63s
+     Running tests/stop.rs (/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T08//target/debug/build/knobler-engine/ad18b5920fbd2660/out/stop-ad18b5920fbd2660)
+stop: cancelled 3 attempts; 4 files preserved
+test project_stop_leaves_other_projects_running ... ok
+resume: 10 steps, 10 completions, 13 attempts started, 13 files
+test stop_preserves_files_blocks_leases_and_restarts_correctly ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

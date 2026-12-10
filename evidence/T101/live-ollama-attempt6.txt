@@ -1,0 +1,843 @@
+# Live T23 batch, attempt 6 (after the stale-test and gate-retry fixes). Command per run:
+# KNOBLER_LIVE_MODEL=qwen2.5-coder:1.5b cargo test --offline --locked -p knoblerd --bin knoblerd live_local -- --ignored --nocapture
+
+## run 1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-0d0cd9b5a3d5b300"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..334a20a 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return "Shalom"; } module.exports = { greeting }
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..3683b37
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting-added", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..64dca73 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+✔ greeting-added (0.309875ms)
+✔ greeting (0.3135ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.222542
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.55s
+
+
+## run 2
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-e3f7b0ca9b696378"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..3e582cd 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1,2 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return 'Shalom'; }
++module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..7b5a661
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1,4 @@
++const test = require('node:test');
++const assert = require('node:assert');
++const { greeting } = require('../src/greet');
++test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..6d0f482 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1,4 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require('node:test');
++const assert = require('node:assert');
++const { greeting } = require('../src/greet');
++test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+✔ greeting (0.309708ms)
+✔ greeting (0.312084ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.249916
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.57s
+
+
+## run 3
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-9b2b1316f49210d7"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..af0e4dd 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return 'Shalom'; } module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..92829ff
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..92829ff 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+✔ greeting (0.294167ms)
+✔ greeting (0.285917ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.199459
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.41s
+
+
+## run 4
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-b891884ad16e755c"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..3e582cd 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1,2 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return 'Shalom'; }
++module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..ab3b701
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1,4 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const { greeting } = require("../src/greet");
++test('greeting-added', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..568909c 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1,4 @@
+ const test = require("node:test");
+ const assert = require("node:assert");
+ const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+✔ greeting-added (0.307ms)
+✔ greeting (0.324042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.147625
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.62s
+
+
+## run 5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-6aec511b50e25450"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..52fce46 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return "Shalom"; } module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..64dca73
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..64dca73 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+✔ greeting (0.310833ms)
+✔ greeting (0.31ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.912208
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 8.14s
+
+
+## run 6
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-5c13b0c7ce558e0e"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..52fce46 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return "Shalom"; } module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..d06e3c5
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"))
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..d06e3c5 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"))
+\ No newline at end of file
+✔ greeting (0.316959ms)
+✔ greeting (0.306125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.29975
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 8.35s
+
+
+## run 7
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-b40a8ff8932fa7f2"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..af0e4dd 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return 'Shalom'; } module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..6255b02
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting-added', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..92829ff 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+\ No newline at end of file
+✔ greeting-added (0.335ms)
+✔ greeting (0.335959ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.044584
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.43s
+
+
+## run 8
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-823c6cb3f6e658bb"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..334a20a 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return "Shalom"; } module.exports = { greeting }
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..a928da5
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting-added', () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..505156f 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require('node:test'); const assert = require('node:assert'); const { greeting } = require('../src/greet'); test('greeting', () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+✔ greeting-added (0.30975ms)
+✔ greeting (0.315458ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.52975
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.47s
+
+
+## run 9
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-50bf87b46164bcbe"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..3e582cd 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1,2 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return 'Shalom'; }
++module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..d203e86
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1,5 @@
++const test = require('node:test');
++const assert = require('node:assert');
++const { greeting } = require('../src/greet');
++test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
++test('new greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..d203e86 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1,5 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require('node:test');
++const assert = require('node:assert');
++const { greeting } = require('../src/greet');
++test('greeting', () => assert.strictEqual(greeting(), 'Shalom'));
++test('new greeting', () => assert.strictEqual(greeting(), 'Shalom'));
+✔ greeting (0.322584ms)
+✔ new greeting (0.046917ms)
+✔ greeting (0.327584ms)
+✔ new greeting (0.048083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.997166
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 4.70s
+
+
+## run 10
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"error":{"code":-32000,"data":{"kind":"provider_unavailable"},"message":"המתאם אינו זמין. הנתונים נשמרו. בדקו את מצב המתאם."},"id":"1","jsonrpc":"2.0"}
+persisted receipts: ["done ollama_receipt-25f34952598d69d9"]
+left in the worktree:
+commit 04ccbcdac4b5efbb6c652acd5f91f50d40d0679b
+Author: t <t@t>
+Date:   Thu Dec 10 00:53:09 2026 +0200
+
+    seed
+
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..3e11ec2
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1 @@
++{"name":"demo","scripts":{"test":"node --test"}}
+diff --git a/src/greet.js b/src/greet.js
+new file mode 100644
+index 0000000..2e190cf
+--- /dev/null
++++ b/src/greet.js
+@@ -0,0 +1,2 @@
++function greeting() { return "Hello"; }
++module.exports = { greeting };
+diff --git a/test/greet.test.js b/test/greet.test.js
+new file mode 100644
+index 0000000..24509b2
+--- /dev/null
++++ b/test/greet.test.js
+@@ -0,0 +1,4 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const { greeting } = require("../src/greet");
++test("greeting", () => assert.strictEqual(greeting(), "Hello"));
+
+thread 'rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test' (5734551) panicked at crates/knoblerd/src/rpc.rs:3487:9:
+the step did not pass its gate
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... FAILED
+
+failures:
+
+failures:
+    rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 3.58s
+
+error: test failed, to rerun pass `-p knoblerd --bin knoblerd`
+
+## run 11
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-5a62740aee77a81c"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..ae6086e 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1,2 @@
+-function greeting() { return "Hello"; }
++function greeting() { return "Shalom"; }
+ module.exports = { greeting };
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..679c494
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1,5 @@
++const test = require("node:test");
++const assert = require("node:assert");
++const { greeting } = require("../src/greet");
++
++test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..679c494 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1,5 @@
+ const test = require("node:test");
+ const assert = require("node:assert");
+ const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++
++test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+✔ greeting (0.303709ms)
+✔ greeting (0.307208ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.227583
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.70s
+
+
+## run 12
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+plan:
+תוכנית גרסה 1 (חתימה ce6796ea001452aad47afbaf8a60d8d8dc2dd7e162405bd41e860c93cd066dbd)
+מטרה: Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+מבצע: ollama:qwen2.5-coder:1.5b
+גבול כתיבה: src, test
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text. [COR] תלוי ב: - | פקודה: npm test | ראיה: evidence/S1/REPORT.md | נתיבים: src, test
+ביקורת (sim-critic): תקינה
+
+plan.approve reply: {"id":"1","jsonrpc":"2.0","result":{"dispatch_id":"dispatch-39b819c38ffb20bb","executor":"ollama:qwen2.5-coder:1.5b","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","provider_id":"ollama","rev":2,"seq":4,"state":"approved","steps_done":1,"steps_failed":0}}
+persisted receipts: ["done ollama_receipt-a619f3f22fd7739b"]
+diff:
+diff --git a/src/greet.js b/src/greet.js
+index 2e190cf..52fce46 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,2 +1 @@
+-function greeting() { return "Hello"; }
+-module.exports = { greeting };
++function greeting() { return "Shalom"; } module.exports = { greeting };
+\ No newline at end of file
+diff --git a/test/greet-added.test.js b/test/greet-added.test.js
+new file mode 100644
+index 0000000..3683b37
+--- /dev/null
++++ b/test/greet-added.test.js
+@@ -0,0 +1 @@
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting-added", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+diff --git a/test/greet.test.js b/test/greet.test.js
+index 24509b2..64dca73 100644
+--- a/test/greet.test.js
++++ b/test/greet.test.js
+@@ -1,4 +1 @@
+-const test = require("node:test");
+-const assert = require("node:assert");
+-const { greeting } = require("../src/greet");
+-test("greeting", () => assert.strictEqual(greeting(), "Hello"));
++const test = require("node:test"); const assert = require("node:assert"); const { greeting } = require("../src/greet"); test("greeting", () => assert.strictEqual(greeting(), "Shalom"));
+\ No newline at end of file
+✔ greeting-added (0.301333ms)
+✔ greeting (0.310292ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.868584
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 3.65s
+
+
+## summary
+runs passed: 11 of 12
+connection sample (lsof every 50 ms: ollama, llama-server, knoblerd test binary): 993 peer samples
+non-loopback peer samples: 0
+  11 llama-ser 127.0.0.1:59963->127.0.0.1:61531
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61541
+  11 llama-ser 127.0.0.1:59963->127.0.0.1:61551
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61561
+  16 llama-ser 127.0.0.1:59963->127.0.0.1:61571
+  15 llama-ser 127.0.0.1:59963->127.0.0.1:61578
+   7 llama-ser 127.0.0.1:59963->127.0.0.1:61585
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61592
+  41 llama-ser 127.0.0.1:59963->127.0.0.1:61602
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61609
+  10 llama-ser 127.0.0.1:59963->127.0.0.1:61619
+  11 llama-ser 127.0.0.1:59963->127.0.0.1:61630
+  11 llama-ser 127.0.0.1:59963->127.0.0.1:61640
+  14 llama-ser 127.0.0.1:59963->127.0.0.1:61647
+   6 llama-ser 127.0.0.1:59963->127.0.0.1:61657
+  11 llama-ser 127.0.0.1:59963->127.0.0.1:61664
+   6 llama-ser 127.0.0.1:59963->127.0.0.1:61671
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61681
+   8 llama-ser 127.0.0.1:59963->127.0.0.1:61691
+  12 llama-ser 127.0.0.1:59963->127.0.0.1:61698
+  11 ollama 127.0.0.1:11434->127.0.0.1:61527
+  12 ollama 127.0.0.1:11434->127.0.0.1:61537
+  11 ollama 127.0.0.1:11434->127.0.0.1:61547
+  12 ollama 127.0.0.1:11434->127.0.0.1:61557
+  16 ollama 127.0.0.1:11434->127.0.0.1:61567
+  15 ollama 127.0.0.1:11434->127.0.0.1:61574
+   7 ollama 127.0.0.1:11434->127.0.0.1:61581
+  12 ollama 127.0.0.1:11434->127.0.0.1:61588
+  41 ollama 127.0.0.1:11434->127.0.0.1:61598
+  12 ollama 127.0.0.1:11434->127.0.0.1:61605
+  10 ollama 127.0.0.1:11434->127.0.0.1:61615
+  11 ollama 127.0.0.1:11434->127.0.0.1:61626
+  11 ollama 127.0.0.1:11434->127.0.0.1:61636
+  14 ollama 127.0.0.1:11434->127.0.0.1:61643
+   6 ollama 127.0.0.1:11434->127.0.0.1:61653
+  12 ollama 127.0.0.1:11434->127.0.0.1:61660
+   6 ollama 127.0.0.1:11434->127.0.0.1:61667
+  12 ollama 127.0.0.1:11434->127.0.0.1:61677
+   8 ollama 127.0.0.1:11434->127.0.0.1:61687
+  12 ollama 127.0.0.1:11434->127.0.0.1:61694
+  11 ollama 127.0.0.1:61527->127.0.0.1:11434
+  11 ollama 127.0.0.1:61531->127.0.0.1:59963
+  11 ollama 127.0.0.1:61537->127.0.0.1:11434
+  12 ollama 127.0.0.1:61541->127.0.0.1:59963
+  10 ollama 127.0.0.1:61547->127.0.0.1:11434
+  11 ollama 127.0.0.1:61551->127.0.0.1:59963
+  12 ollama 127.0.0.1:61557->127.0.0.1:11434
+  12 ollama 127.0.0.1:61561->127.0.0.1:59963
+  15 ollama 127.0.0.1:61567->127.0.0.1:11434
+  16 ollama 127.0.0.1:61571->127.0.0.1:59963
+  14 ollama 127.0.0.1:61574->127.0.0.1:11434
+  15 ollama 127.0.0.1:61578->127.0.0.1:59963
+   7 ollama 127.0.0.1:61581->127.0.0.1:11434
+   7 ollama 127.0.0.1:61585->127.0.0.1:59963
+  11 ollama 127.0.0.1:61588->127.0.0.1:11434
+  12 ollama 127.0.0.1:61592->127.0.0.1:59963
+  40 ollama 127.0.0.1:61598->127.0.0.1:11434
+  41 ollama 127.0.0.1:61602->127.0.0.1:59963
+  11 ollama 127.0.0.1:61605->127.0.0.1:11434
+  12 ollama 127.0.0.1:61609->127.0.0.1:59963
+  10 ollama 127.0.0.1:61615->127.0.0.1:11434
+  10 ollama 127.0.0.1:61619->127.0.0.1:59963
+  11 ollama 127.0.0.1:61626->127.0.0.1:11434
+  11 ollama 127.0.0.1:61630->127.0.0.1:59963
+  11 ollama 127.0.0.1:61636->127.0.0.1:11434
+  11 ollama 127.0.0.1:61640->127.0.0.1:59963
+  14 ollama 127.0.0.1:61643->127.0.0.1:11434
+  14 ollama 127.0.0.1:61647->127.0.0.1:59963
+   6 ollama 127.0.0.1:61653->127.0.0.1:11434
+   6 ollama 127.0.0.1:61657->127.0.0.1:59963
+  11 ollama 127.0.0.1:61660->127.0.0.1:11434
+  11 ollama 127.0.0.1:61664->127.0.0.1:59963
+   6 ollama 127.0.0.1:61667->127.0.0.1:11434
+   6 ollama 127.0.0.1:61671->127.0.0.1:59963
+  12 ollama 127.0.0.1:61677->127.0.0.1:11434
+  12 ollama 127.0.0.1:61681->127.0.0.1:59963
+   7 ollama 127.0.0.1:61687->127.0.0.1:11434
+   8 ollama 127.0.0.1:61691->127.0.0.1:59963
+  12 ollama 127.0.0.1:61694->127.0.0.1:11434
+  12 ollama 127.0.0.1:61698->127.0.0.1:59963

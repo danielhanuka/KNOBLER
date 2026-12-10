@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: APL
+version: "1.0.0"
+name: Apple Platforms
+tier: build
+purpose: macOS app, iOS app, KnoblerKit, terminal, preview, accessibility
+capability_set: capabilities/APL.yaml
+activation_skill: apl
+contract_test: role-apl-contract
+inputs:
+  - approved_design
+  - apple_platform_contracts
+  - hebrew_ux_requirements
+outputs:
+  - macos_ios_changes
+  - platform_test_evidence
+  - release_candidate
+required_gates:
+  - role_contract_test_passed
+  - apple_platform_tests
+  - accessibility_audit
+  - hebrew_ux_audit

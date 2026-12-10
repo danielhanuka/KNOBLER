@@ -1,0 +1,4 @@
+adversarial check: protocol methods invoked: project.update
+adversarial check: plan.approve present: False
+adversarial check: run dispatch methods present: False
+adversarial check: final revision read assertions present: True

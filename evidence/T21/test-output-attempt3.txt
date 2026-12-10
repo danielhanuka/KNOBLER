@@ -1,0 +1,38 @@
+   Compiling knobler-e2e v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T21/tests/e2e)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running unittests src/lib.rs (tests/e2e/target/debug/build/knobler-e2e/7cb0983b99ab8c9a/out/knobler_e2e-7cb0983b99ab8c9a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/daemon_clients.rs (tests/e2e/target/debug/build/knobler-e2e/93518d95029bbd7b/out/daemon_clients-93518d95029bbd7b)
+
+running 5 tests
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+native plan.propose: policy_denied
+native plan.approve: policy_denied
+native run.start: policy_denied
+native run.stop: policy_denied
+native run.resume: policy_denied
+native approval.answer: policy_denied
+test one_service_per_data_root_and_private_endpoints ... ok
+web plan.propose: policy_denied
+web plan.approve: policy_denied
+web run.start: policy_denied
+web run.stop: policy_denied
+web run.resume: policy_denied
+web approval.answer: policy_denied
+test restart_reconnect_and_fresh_web_login_keep_one_service_and_data ... ok
+test two_concurrent_projects_isolate_events_per_client ... ok
+test workflow_families_are_refused_without_side_effect ... ok
+test concurrent_revision_bound_updates_have_one_winner_and_matching_revisions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+   Doc-tests knobler_e2e
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

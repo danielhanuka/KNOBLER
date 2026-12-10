@@ -1,0 +1,18 @@
+[package]
+name = "knobler-manager"
+description = "KNOBLER manager: plans, critique, scoped specialists, merge queue, handoff"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-providers = { path = "../knobler-providers" }
+knobler-proto = { path = "../knobler-proto" }
+
+[dev-dependencies]
+knobler-provider-sim = { path = "../knobler-providers/sim" }

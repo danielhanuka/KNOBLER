@@ -1,0 +1,43 @@
+$ sh scripts/ci.sh --fast
+exit 0
+ew through Surface Kit (0.483375ms)
+✔ a second boot reuses the running client socket (32.0175ms)
+✔ a second open hands a new session to a disconnected owner (43.344375ms)
+✔ a reconnecting owner keeps its token when a handed-over one is refused (42.236917ms)
+✔ a live owner switches only to a session the daemon accepts (67.739167ms)
+✔ a stale cursor is discarded and replayed from the start (22.926167ms)
+✔ boot failures reject and the page shows a Hebrew notice (0.633041ms)
+✔ connection state is shown in Hebrew and clears when live (43.142083ms)
+✔ a failing event handler never skips the event (92.090291ms)
+✔ a storage failure is not reported as an invalid request (21.555875ms)
+✔ the page boot path asks the running tab to take focus (23.778625ms)
+✔ skeleton (0.310125ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3159.156208
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (3.473458ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.4005ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.334ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.640917
+ci: ok   web test (4s)
+100 tasks (67 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (2s)
+ci: ok   libintl scan selftest (1s)
+ci: PASS in 148s (--fast)
+
+
+CHECKS: PASS

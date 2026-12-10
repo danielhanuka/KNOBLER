@@ -1,0 +1,11 @@
+{
+  "name": "@knobler/hebrew-tests",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "T20 Hebrew corpus acceptance: both web packages (@knobler/surface, @knobler/app) load fixtures/hebrew and render byte-exact, control-free, per-block direction.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

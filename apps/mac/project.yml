@@ -1,0 +1,21 @@
+# XcodeGen spec (MIT). `xcodegen generate` writes Knobler.xcodeproj, which is git-ignored.
+# Every directory under App/ and Features/ is globbed: a new Swift file never edits this spec.
+name: Knobler
+options:
+  bundleIdPrefix: app.knobler
+  deploymentTarget: { macOS: "14.0" }
+packages:
+  KnoblerKit: { path: ../KnoblerKit }
+  # Pinned: tag 1.99.5 -> commit ec2cb009ad72ff56ef7046c5977278ea674f4f85 (see licenses/SwiftTerm.md).
+  SwiftTerm: { url: "https://github.com/migueldeicaza/SwiftTerm.git", exactVersion: "1.99.5" }
+targets:
+  Knobler:
+    type: application
+    platform: macOS
+    sources: [App, Features]
+    dependencies:
+      - package: KnoblerKit
+      - package: SwiftTerm
+        product: SwiftTerm
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: app.knobler.mac, GENERATE_INFOPLIST_FILE: YES }

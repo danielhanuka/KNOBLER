@@ -1,0 +1,42 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/contract.rs (target/debug/build/knobler-providers/26f438cfdf525ce6/out/contract-26f438cfdf525ce6)
+
+running 23 tests
+test an_unlisted_model_blocks_dispatch ... ok
+test a_refused_license_is_auth_required_and_is_not_on_the_kit ... ok
+test a_cloud_model_on_the_local_runtime_blocks_dispatch ... ok
+test paid_or_unknown_billing_blocks_dispatch ... ok
+test executors_json_is_the_first_manifest_fixture_and_never_dispatches ... ok
+test outbound_hosts_are_official_or_loopback ... ok
+test eligibility_and_selected_model_recorded ... ok
+test recording_roundtrip_is_stable ... ok
+test recordings_are_redacted ... ok
+test quota_is_typed_never_retried_and_pauses_or_falls_back ... ok
+test synthetic_fixture_is_labelled_and_codex_is_unverified_live ... ok
+test both_adapters_pass_from_recordings ... ok
+test no_adapter_code_opens_credential_files ... ok
+test the_sim_provider_is_the_reference_for_the_suite ... ok
+
+running 1 test
+test t93_f5_and_f5b_strict_url_host_parsing_and_case_insensitive_audit_outbound ... ok
+test seeded_drift_fails_the_suite ... ok
+test t93_f4b_deny_declared_credential_is_case_insensitive_and_resolves_symlinks ... ok
+test the_kit_offers_no_adapter_without_a_passing_recording ... ok
+
+running 1 test
+test a_failing_version_probe_is_unhealthy_and_never_dispatches ... ok
+test t93_f4_credential_path_guard_covers_executors_symlinks_and_ssh_without_overblocking ... ok
+test version_probe_strips_declared_env_and_provider_secrets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s
+
+test version_probe_strips_declared_env_and_provider_secrets ... ok
+test provider_secrets_are_stripped_from_child_environment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.01s
+
+test provider_secrets_are_stripped_from_child_environment ... ok
+test new_adapter_needs_no_shared_code_change ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

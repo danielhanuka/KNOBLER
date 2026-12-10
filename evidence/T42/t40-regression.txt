@@ -1,0 +1,35 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (harness/target/debug/build/knobler-harness/8b82e919cbc86663/out/knobler_harness-8b82e919cbc86663)
+
+running 9 tests
+test hooks::tests::scanner_finds_imported_hook_names ... ok
+test hooks::tests::structured_record_decides_without_instruction_text ... ok
+test model::tests::ids_reject_uppercase_and_traversal ... ok
+test model::tests::sha256_of_abc ... ok
+test parse::tests::crlf_front_matter_with_lf_rule_in_body ... ok
+test parse::tests::front_matter_round_trip ... ok
+test parse::tests::scalars_lists_comments_and_duplicates ... ok
+test registry::tests::empty_manifest_digest_is_the_canonical_text ... ok
+test tests::skeleton_links ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (harness/target/debug/build/knobler-harness/924ffd6475aded42/out/acceptance-924ffd6475aded42)
+
+running 7 tests
+test broken_project_override_blocks_global_entry ... ok
+test changed_skill_without_passing_tests_cannot_activate ... ok
+test imported_instructions_cannot_enable_a_hook ... ok
+test project_skill_overrides_global_skill ... ok
+test receipt_shows_effective_manifest_digest ... ok
+test same_dispatch_id_in_two_projects_on_one_store ... ok
+test same_scope_duplicate_ids_fail_closed ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+   Doc-tests knobler_harness
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

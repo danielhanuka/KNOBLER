@@ -1,0 +1,19 @@
+[package]
+name = "knobler-memory"
+description = "KNOBLER scoped memory: provenance, correction history, quarantine, Hebrew-aware retrieval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-store = { path = "../knobler-store" }
+rusqlite = { version = "=0.39.0", features = ["bundled"] }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+tempfile = "=3.23.0"

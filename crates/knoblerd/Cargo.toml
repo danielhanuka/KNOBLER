@@ -1,0 +1,39 @@
+[package]
+name = "knoblerd"
+description = "KNOBLER per-user daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+knobler-store = { path = "../knobler-store" }
+knobler-workspace = { path = "../knobler-workspace" }
+knobler-projects = { path = "../knobler-projects" }
+knobler-manager = { path = "../knobler-manager" }
+knobler-engine = { path = "../knobler-engine" }
+knobler-provider-sim = { path = "../knobler-providers/sim" }
+knobler-providers = { path = "../knobler-providers" }
+knobler-sandbox = { path = "../knobler-sandbox" }
+knobler-policy = { path = "../knobler-policy" }
+knobler-gates = { path = "../knobler-gates" }
+getrandom = "=0.3.4"
+rustix = { version = "=1.1.6", features = ["event", "fs", "process"] }
+httparse = "=1.10.1"
+time = { version = "=0.3.44", features = ["formatting"] }
+tungstenite = { version = "=0.28.0", default-features = false, features = ["handshake"] }
+sha2 = "=0.10.9"
+aes-gcm = { version = "=0.10.3", default-features = false, features = ["aes", "alloc"] }
+p256 = { version = "=0.13.2", default-features = false, features = ["ecdsa", "pkcs8", "pem", "std"] }
+h2 = "=0.4.12"
+http = "=1.3.1"
+bytes = "=1.10.1"
+tokio = { version = "=1.47.1", features = ["rt", "net", "io-util", "time", "macros"] }
+
+[dev-dependencies]
+tempfile = "=3.23.0"

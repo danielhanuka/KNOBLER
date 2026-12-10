@@ -1,0 +1,49 @@
+{
+  "recorded_from": "git diff -U1 over a scratch repository: two files, three hunks, mixed Hebrew and English. Steps and gate outputs are authored to the shape of the plan and gate contract; no daemon recording of an agent diff exists yet.",
+  "project_id": "demo",
+  "expected_rev": 4,
+  "steps": [
+    {
+      "id": "s1",
+      "title": "עדכון הסיכום",
+      "gate": {
+        "id": "g1",
+        "name": "lint",
+        "output_ref": "gate/s1/lint"
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Greeting and notes tail",
+      "gate": {
+        "id": "g2",
+        "name": "test",
+        "output_ref": "gate/s2/test"
+      }
+    }
+  ],
+  "hunks": [
+    {
+      "id": "notes.md#0",
+      "path": "notes.md",
+      "diff": "--- a/notes.md\n+++ b/notes.md\n@@ -3,3 +3,3 @@\n שורה ראשונה\n-שורה שנייה with `git diff`\n+שורה שנייה (עודכן) with `git diff`\n שורה שלישית\n",
+      "step_id": "s1"
+    },
+    {
+      "id": "notes.md#1",
+      "path": "notes.md",
+      "diff": "--- a/notes.md\n+++ b/notes.md\n@@ -9,3 +9,3 @@ line five\n line seven\n-line eight\n+line eight!\n שורה תשיעית\n",
+      "step_id": "s2"
+    },
+    {
+      "id": "src.rs#0",
+      "path": "src.rs",
+      "diff": "--- a/src.rs\n+++ b/src.rs\n@@ -1,3 +1,3 @@\n fn greet() {\n-    println!(\"hello\");\n+    println!(\"שלום, hello\");\n }\n",
+      "step_id": "s2"
+    }
+  ],
+  "gate_outputs": {
+    "gate/s1/lint": "lint: notes.md ok\nבדיקת סגנון עברה\n",
+    "gate/s2/test": "running 2 tests\ntest greet ... ok\ntest notes_tail ... ok\nשתי בדיקות עברו\n"
+  }
+}

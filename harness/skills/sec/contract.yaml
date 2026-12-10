@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: SEC
+version: "1.0.0"
+name: Security
+tier: deep
+purpose: Policy engine, pairing, taint, remote, confinement, emergency stop
+capability_set: capabilities/SEC.yaml
+activation_skill: sec
+contract_test: role-sec-contract
+inputs:
+  - security_boundaries
+  - policy_contracts
+  - threat_model
+outputs:
+  - security_design
+  - enforcement_code
+  - adversarial_evidence
+required_gates:
+  - role_contract_test_passed
+  - external_boundary_probe
+  - policy_tests
+  - emergency_stop_test

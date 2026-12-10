@@ -1,0 +1,12 @@
+# codex local mode, temporary CODEX_HOME (no owner config or login); remote peers by lsof, count then address
+$ codex exec --json --skip-git-repo-check --oss --local-provider ollama -m qwen2.5-coder:1.5b -c analytics.enabled=false -c check_for_update_on_startup=false -c 'web_search="disabled"' --disable plugins --disable apps --disable remote_plugin 'reply with the single word ok'
+  30 [2a06:98c1:3101::6812:202f]:443
+rc=1
+{"type":"thread.started","thread_id":"01a2494b-9fb4-7843-97c0-8124723d4ef4"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Model metadata for `qwen2.5-coder:1.5b` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."}}
+{"type":"turn.started"}
+{"type":"error","message":"{\"error\":{\"message\":\"request (5940 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}\n"}
+{"type":"turn.failed","error":{"message":"{\"error\":{\"message\":\"request (5940 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}\n"}}
+$ dig +short AAAA chatgpt.com
+2606:4700:4408::ac40:9bd1
+2a06:98c1:3101::6812:202f

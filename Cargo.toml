@@ -1,0 +1,15 @@
+# Cargo workspace for KNOBLER. Globs: a new crate is a new directory, never a manifest edit.
+[workspace]
+resolver = "3"
+members = ["crates/*", "crates/knobler-providers/sim"]
+exclude = ["crates/target"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

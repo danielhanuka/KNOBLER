@@ -1,0 +1,14 @@
+[package]
+name = "t45-adversarial"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Standalone crate (its own workspace) so the review can exercise the public
+# knobler-manager routing API without touching product code.
+[workspace]
+
+[dependencies]
+knobler-manager = { path = "../../../crates/knobler-manager" }
+knobler-providers = { path = "../../../crates/knobler-providers" }
+knobler-proto = { path = "../../../crates/knobler-proto" }

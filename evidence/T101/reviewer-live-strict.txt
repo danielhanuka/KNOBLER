@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/main.rs (target/debug/build/knoblerd/0445260362abb512/out/knoblerd-0445260362abb512)
+
+running 1 test
+
+thread 'rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test' (5584873) panicked at crates/knoblerd/src/rpc.rs:3142:13:
+disable the network and run again
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... FAILED
+
+failures:
+
+failures:
+    rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p knoblerd --bin knoblerd`

@@ -1,0 +1,15 @@
+PASS: revision HEAD, errors=[], repetitions=3, source/daemon/fixture hashes match
+PASS: every measured phase has median/p95 and 3 repetitions; B1-B12 all present
+PASS: B8 false-success suite 0 DONE in 3 repetitions
+PASS: offline non-loopback list empty across 9 lsof samples; history/evidence pass
+PASS: 3/3 embedded ci.sh --fast runs passed
+PASS: B9 attribution and synced P28/P30/offline labels corrected
+PASS: owner-only reference/iPhone/T34 rows remain unverified
+PASS: adversarial lsof denial fails closed; P33 phase parses; B1-B12 render
+P33_LOG_PASS_LINES: ['ci: PASS in 101s (--fast)', 'ci: PASS in 102s (--fast)', 'ci: PASS in 101s (--fast)']
+BENCH_SOURCE_SHA256: a0fa85bfa054014726bed5c9a8b56e949c5ad3fac3a1e5b3a819833abc9a9449
+DAEMON_SHA256: 4ac19c12577d6d419b4f54a85d4d1b7b3f8e6d79af4d73c93a7bddef8dbb4101
+RENDER_DIFF=OK
+perf smoke: plan.py validate 0.04s (budget 30s)
+8 files changed, 0 out of scope
+DIFF_CHECK=OK

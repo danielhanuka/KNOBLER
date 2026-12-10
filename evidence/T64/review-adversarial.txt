@@ -1,0 +1,1 @@
+ADVERSARIAL FAIL: symlink swapped after path resolution; connector read outside-root content

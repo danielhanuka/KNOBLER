@@ -1,0 +1,32 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (tests/e2e/target/debug/build/knobler-e2e/a01390cea3d84a43/out/knobler_e2e-a01390cea3d84a43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/daemon_clients.rs (tests/e2e/target/debug/build/knobler-e2e/f0343aaedb879d6f/out/daemon_clients-f0343aaedb879d6f)
+
+running 5 tests
+test one_service_per_data_root_and_private_endpoints ... ok
+test restart_reconnect_and_relogin_keep_one_service_and_data ... ok
+test two_concurrent_projects_isolate_events_per_client ... ok
+test concurrent_approval_yields_one_dispatch_and_matching_revisions ... ok
+test unwired_workflow_families_are_refused_without_side_effect ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/workflow_semantics.rs (tests/e2e/target/debug/build/knobler-e2e/ad1df61819249381/out/workflow_semantics-ad1df61819249381)
+
+running 2 tests
+test concurrent_approval_yields_one_dispatch_and_one_completion ... ok
+test global_stop_blocks_leases_preserves_work_and_resume_completes_once ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+   Doc-tests knobler_e2e
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

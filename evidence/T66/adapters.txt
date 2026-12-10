@@ -1,0 +1,98 @@
+== manifests
+codex binary=codex billing=Included eligible=true live=unverified
+ollama binary=ollama billing=Included eligible=true live=verified
+rc=0
+== eligible
+codex
+ollama
+rc=0
+== verify ollama recorded
+ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama replay[recorded] PASS zero_cost_gate billing included
+ollama replay[recorded] PASS send_before_start_rejected Err(Invalid)
+ollama replay[recorded] PASS start_session Ok("ollama-0001338c")
+ollama replay[recorded] PASS grants_active_after_start 
+ollama replay[recorded] PASS send Ok(())
+ollama replay[recorded] PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama replay[recorded] PASS text_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS turn_done_last kinds=["text", "turn_done"]
+ollama replay[recorded] PASS no_error_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS grants_cleared_after_turn 
+ollama replay[recorded] PASS spawned_once spawns=1
+ollama replay[recorded] PASS cancel Ok(())
+ollama replay[recorded] PASS cancelled_event kinds=["cancelled"]
+ollama replay[recorded] PASS grants_cleared_after_cancel 
+ollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)
+ollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)
+ollama replay[recorded] SUITE PASS
+rc=0
+== live ollama
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live PASS start_session Ok("ollama-0001338d")
+ollama live PASS grants_active_after_start 
+ollama live PASS send Ok(())
+ollama live PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama live PASS text_event kinds=["text", "turn_done"]
+ollama live PASS turn_done_last kinds=["text", "turn_done"]
+ollama live PASS no_error_event kinds=["text", "turn_done"]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=1
+ollama live PASS cancel Ok(())
+ollama live PASS cancelled_event kinds=["cancelled"]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE PASS
+rc=0
+== live cloud tag
+ollama live PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama live PASS zero_cost_gate billing included
+ollama live PASS send_before_start_rejected Err(Invalid)
+ollama live FAIL start_session Err(BudgetBlocked)
+ollama live FAIL grants_active_after_start 
+ollama live FAIL send Err(Invalid)
+ollama live PASS no_protocol_drift kinds=[]
+ollama live FAIL text_event kinds=[]
+ollama live FAIL turn_done_last kinds=[]
+ollama live PASS no_error_event kinds=[]
+ollama live PASS grants_cleared_after_turn 
+ollama live PASS spawned_once spawns=0
+ollama live FAIL cancel Err(BudgetBlocked)
+ollama live FAIL cancelled_event kinds=[]
+ollama live PASS grants_cleared_after_cancel 
+ollama live PASS cancel_twice_rejected Err(Invalid)
+ollama live PASS resume_rejected_when_unsupported Err(Invalid)
+ollama live SUITE FAIL
+rc=1
+== router endpoint
+endpoint openrouter.ai is not an official or loopback host
+rc=2
+== record with OLLAMA_HOST
+recorded 4 items to /tmp/t66-ollama-host.jsonl
+record_rc=0
+== header
+{"adapter":"ollama","cli_version":"ollama version is 0.40.21","knobler_recording":"1","model":"qwen2.5-coder:1.5b","origin":"recorded","prompt":"reply with the single word ok","recorded_at":"2026-12-06T03:39:27Z"}
+== lsof 203.0.113.10
+(none)
+== verify fresh recording
+ollama replay[recorded] PASS capabilities_declared version=ollama version is 0.40.21 evidence_at=2026-12-06T00:00:00Z
+ollama replay[recorded] PASS zero_cost_gate billing included
+ollama replay[recorded] PASS send_before_start_rejected Err(Invalid)
+ollama replay[recorded] PASS start_session Ok("ollama-000133f9")
+ollama replay[recorded] PASS grants_active_after_start 
+ollama replay[recorded] PASS send Ok(())
+ollama replay[recorded] PASS no_protocol_drift kinds=["text", "turn_done"]
+ollama replay[recorded] PASS text_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS turn_done_last kinds=["text", "turn_done"]
+ollama replay[recorded] PASS no_error_event kinds=["text", "turn_done"]
+ollama replay[recorded] PASS grants_cleared_after_turn 
+ollama replay[recorded] PASS spawned_once spawns=1
+ollama replay[recorded] PASS cancel Ok(())
+ollama replay[recorded] PASS cancelled_event kinds=["cancelled"]
+ollama replay[recorded] PASS grants_cleared_after_cancel 
+ollama replay[recorded] PASS cancel_twice_rejected Err(Invalid)
+ollama replay[recorded] PASS resume_rejected_when_unsupported Err(Invalid)
+ollama replay[recorded] SUITE PASS
+verify_rc=0

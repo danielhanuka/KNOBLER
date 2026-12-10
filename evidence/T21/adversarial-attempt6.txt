@@ -1,0 +1,7 @@
+adversarial check: protocol methods invoked: project.update
+adversarial check: plan.approve present: False
+adversarial check: run dispatch methods present: False
+adversarial check: final revision read assertions present: True
+adversarial check: T21 approval/STOP DONE count: 0
+
+exit 0

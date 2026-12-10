@@ -1,0 +1,59 @@
+$ sh scripts/ci.sh --fast
+exit 0
+result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+ci: ok   cargo test (213s)
+Built offline bundle in /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T65/knobler-surface (web/surface/dist is not writable)
+ci: ok   web build (1s)
+headless snapshots: 21 corpus fixtures, markdown CRLF, partial copy, 9 Hebrew errors; copy bytes match; bundle /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T65/knobler-surface
+✔ skeleton (0.278ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42.782625
+ci: ok   web test (0s)
+97 tasks (42 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+ci: PASS in 217s (--fast)
+
+
+CHECKS: PASS

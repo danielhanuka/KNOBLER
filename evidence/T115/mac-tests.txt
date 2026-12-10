@@ -1,0 +1,4 @@
+[90m◇[0m Test "write chunks split on scalar boundaries and rejoin exactly" started.
+[92m✔[0m Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.005 seconds.
+[92m✔[0m Suite "T53 terminal pane" passed after 0.891 seconds.
+[92m✔[0m Test run with 29 tests in 8 suites passed after 0.891 seconds.

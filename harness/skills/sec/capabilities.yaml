@@ -1,0 +1,9 @@
+# Canonical capability set; labels grant role scope, not tool execution.
+schema: knobler-capability-set/v1
+id: SEC
+role_id: SEC
+version: "1.0.0"
+capabilities:
+  - design
+  - verify
+  - enforce

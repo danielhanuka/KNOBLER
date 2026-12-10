@@ -1,0 +1,21 @@
+$ t36-link-spike 127.0.0.1
+bind=loopback connects=30 round_trips=200 request=1024B reply=256B profile=release
+iroh-direct: selected path = ip
+iroh-direct: cold bind+connect               n=30   min=3.981 median=4.218 p95=6.479 max=26.615 ms
+iroh-direct: cold bind+connect+approval      n=30   min=4.239 median=4.492 p95=7.053 max=27.165 ms
+iroh-direct: warm approval round trip        n=200  min=0.069 median=0.101 p95=0.138 max=0.273 ms
+iroh-direct: unpaired key handshake=accepted request_served=false
+iroh-relay-only: selected path = relay
+iroh-relay-only: cold bind+connect           n=30   min=5.376 median=6.652 p95=6.944 max=11.654 ms
+iroh-relay-only: cold bind+connect+approval  n=30   min=6.074 median=7.243 p95=7.747 max=12.303 ms
+iroh-relay-only: warm approval round trip    n=200  min=0.098 median=0.215 p95=0.377 max=0.593 ms
+iroh-relay-only: relay->client bytes=868593 control(sender public key visible)=true plaintext_marker_visible=false
+iroh-relay-only: unpaired key admitted by relay within 3 s=false
+iroh-relay-then-direct: selected path = ip
+iroh-relay-then-direct: cold bind+connect    n=30   min=5.338 median=6.304 p95=6.713 max=6.720 ms
+iroh-relay-then-direct: cold bind+connect+approval n=30   min=5.964 median=6.906 p95=7.375 max=7.501 ms
+iroh-relay-then-direct: warm approval round trip n=200  min=0.063 median=0.103 p95=0.131 max=0.214 ms
+iroh-relay-then-direct: until direct path selected n=30   min=7.911 median=8.982 p95=9.703 max=9.727 ms
+wireguard(boringtun): handshake              n=30   min=0.235 median=0.254 p95=0.298 max=0.338 ms
+wireguard(boringtun): datagram round trip    n=200  min=0.024 median=0.068 p95=0.078 max=0.097 ms
+exit=0

@@ -1,0 +1,297 @@
+{
+ "initial_rev": 0,
+ "initial_seq": 0,
+ "steps": [
+  {
+   "command": {
+    "jsonrpc": "2.0",
+    "id": "act-1",
+    "method": "run.start",
+    "params": {
+     "op_id": "act-1",
+     "project_id": "demo",
+     "expected_rev": 0,
+     "schema": "0.0"
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "act-1",
+    "result": {
+     "rev": 5
+    }
+   },
+   "committed": [
+    {
+     "seq": 1,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 1,
+     "kind": "run.started",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-1",
+     "prev_hash": "",
+     "payload": {
+      "run": "run-1",
+      "task": "task-1",
+      "state": "running"
+     }
+    },
+    {
+     "seq": 2,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 2,
+     "kind": "step.started",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-1",
+     "prev_hash": "a4f2ac3926d3baf569c47879767dadd6174e57106c6492b22efb0dbbcdac3614",
+     "payload": {
+      "run": "run-1",
+      "step": "s1",
+      "title": "Plan",
+      "provider": "claude",
+      "model": "opus"
+     }
+    },
+    {
+     "seq": 3,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 3,
+     "kind": "step.completed",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-1",
+     "prev_hash": "451a34dbf27bf1f3076074857b592a6908bc82b7b366170e19c86604a70902f6",
+     "payload": {
+      "run": "run-1",
+      "step": "s1",
+      "tokens": 1200,
+      "quota_share": 0.04,
+      "duration_ms": 900,
+      "tree_hash": "tree-s1"
+     }
+    },
+    {
+     "seq": 4,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 4,
+     "kind": "step.started",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-1",
+     "prev_hash": "eead30dc5cd3cb51dd27eef6da28025e5799dad3be70bb7f046aef99068cb42d",
+     "payload": {
+      "run": "run-1",
+      "step": "s2",
+      "title": "Implement",
+      "provider": "codex",
+      "model": "gpt",
+      "deps": [
+       "s1"
+      ]
+     }
+    },
+    {
+     "seq": 5,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 5,
+     "kind": "approval.requested",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-1",
+     "prev_hash": "5d0d73fc2cecf0b823d7156cb899e1642394bafc6f9a73de4a49d0a26592024d",
+     "payload": {
+      "run": "run-1",
+      "step": "s2",
+      "approval_id": "ap-1",
+      "summary": "Write to src/lib.rs"
+     }
+    }
+   ]
+  },
+  {
+   "command": {
+    "jsonrpc": "2.0",
+    "id": "act-2",
+    "method": "approval.answer",
+    "params": {
+     "op_id": "act-2",
+     "project_id": "demo",
+     "expected_rev": 5,
+     "schema": "0.0",
+     "step": "s2",
+     "payload": {
+      "approval_id": "ap-1",
+      "decision": "approve"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "act-2",
+    "result": {
+     "rev": 8
+    }
+   },
+   "committed": [
+    {
+     "seq": 6,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 6,
+     "kind": "approval.answered",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-2",
+     "prev_hash": "d4c571b3be6dc0420bc05668a573840e8ba653b6631fb37ca646b6b212c69309",
+     "payload": {
+      "approval_id": "ap-1",
+      "decision": "approve"
+     }
+    },
+    {
+     "seq": 7,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 7,
+     "kind": "step.reworked",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-2",
+     "prev_hash": "e683b67f431b52a875fab46aae46075071cad671a90030dd8f82e6162a79d85e",
+     "payload": {
+      "run": "run-1",
+      "step": "s2",
+      "rework": 1
+     }
+    },
+    {
+     "seq": 8,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 8,
+     "kind": "step.completed",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-2",
+     "prev_hash": "df4b3999d537be51de3ff45e0a477d371a49682d49b2a5cdd26245a8d53aa5bb",
+     "payload": {
+      "run": "run-1",
+      "step": "s2",
+      "tokens": 3400,
+      "quota_share": 0.11,
+      "duration_ms": 2100,
+      "tree_hash": "tree-s2"
+     }
+    }
+   ]
+  },
+  {
+   "command": {
+    "jsonrpc": "2.0",
+    "id": "act-3",
+    "method": "run.rewind",
+    "params": {
+     "op_id": "act-3",
+     "project_id": "demo",
+     "expected_rev": 8,
+     "schema": "0.0",
+     "step": "s1",
+     "payload": {
+      "run": "run-1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "act-3",
+    "result": {
+     "rev": 9
+    }
+   },
+   "committed": [
+    {
+     "seq": 9,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 9,
+     "kind": "run.rewound",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-3",
+     "prev_hash": "d5b4988123acd0e45519276363027c697c317441ca361e83be1ebd06e48609aa",
+     "payload": {
+      "run": "run-1",
+      "step": "s1",
+      "expected_tree_hash": "tree-s1",
+      "tree_hash": "tree-s1"
+     }
+    }
+   ]
+  },
+  {
+   "command": {
+    "jsonrpc": "2.0",
+    "id": "act-4",
+    "method": "run.fork",
+    "params": {
+     "op_id": "act-4",
+     "project_id": "demo",
+     "expected_rev": 9,
+     "schema": "0.0",
+     "step": "s1",
+     "changes": {
+      "provider": "claude",
+      "model": "sonnet"
+     },
+     "payload": {
+      "run": "run-1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "act-4",
+    "result": {
+     "rev": 11
+    }
+   },
+   "committed": [
+    {
+     "seq": 10,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 10,
+     "kind": "run.forked",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-4",
+     "prev_hash": "ea5f3a5b5b20cb791af1b216d04e29fb7e9c2656d4bc8c0a47bb55b1b29bfd4d",
+     "payload": {
+      "run": "run-2",
+      "task": "task-1",
+      "parent_run": "run-1",
+      "from_step": "s1",
+      "state": "running"
+     }
+    },
+    {
+     "seq": 11,
+     "project_id": "demo",
+     "entity": "task-1",
+     "rev": 11,
+     "kind": "step.started",
+     "at": "2026-12-06T00:00:00Z",
+     "causation_op_id": "act-4",
+     "prev_hash": "144974397047ef88bef2843bde0ec8087ca7993e7d0b291f66be01bfe0db05b5",
+     "payload": {
+      "run": "run-2",
+      "step": "s2",
+      "title": "Implement",
+      "provider": "claude",
+      "model": "sonnet",
+      "deps": [
+       "s1"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

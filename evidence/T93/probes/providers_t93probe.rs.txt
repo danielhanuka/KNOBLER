@@ -1,0 +1,26 @@
+use knobler_providers::policy::*;
+use std::path::Path;
+#[test]
+fn probe() {
+    let hosts = ["https://claude.ai:x@evil.com/p","https://evil.com?x=.claude.ai/","evil.com#.claude.ai","https://evil.com/://claude.ai","http://[claude.ai]@evil.com",
+      "https://evil.com\\@claude.ai","https://claude.ai.evil.com","https://claude.ai\t.evil.com","https://evil.com%2f@claude.ai","https://claude.ai.","https://CLAUDE.AI/x","http://localhost@evil.com","http://127.0.0.1.evil.com","https://evil.com:443@claude.ai@evil2.com","https://claude.ai%00.evil.com","https://\u{ff43}laude.ai","http://0x7f.1","http://2130706433","http://[::ffff:127.0.0.1]","http://localhost.evil.com"];
+    for h in hosts { println!("HOST {:?} => {:?}", h, host_allowed(h, &[]).is_ok()); }
+    let home = std::env::var("HOME").unwrap();
+    let td = std::env::temp_dir().join(format!("t93pp-{}", std::process::id()));
+    std::fs::create_dir_all(&td).unwrap();
+    for p in [".claude.json",".codex/auth.json",".gemini/google_accounts.json",".gemini/oauth_creds.json",".cursor/cli-config.json",".ssh/id_ed25519",".ssh/id_rsa",".config/opencode/auth.json",".CODEX/Auth.JSON",".aws/credentials",".config/gh/hosts.yml",".netrc",".npmrc",".docker/config.json",".claude/.credentials.json","Library/Keychains/login.keychain-db"] {
+        let path = format!("{home}/{p}");
+        println!("CRED {} => refused={}", p, deny_credential_path(Path::new(&path)).is_err());
+    }
+    // symlink + relative traversal + trailing dot segments
+    let target = td.join("real"); std::fs::create_dir_all(target.join(".codex")).unwrap();
+    std::fs::write(target.join(".codex/auth.json"), "x").unwrap();
+    std::os::unix::fs::symlink(target.join(".codex/auth.json"), td.join("lnk")).unwrap();
+    std::os::unix::fs::symlink(target.join(".codex"), td.join("dirlnk")).unwrap();
+    println!("CRED symlink file => {}", deny_credential_path(&td.join("lnk")).is_err());
+    println!("CRED symlink dir  => {}", deny_credential_path(&td.join("dirlnk/auth.json")).is_err());
+    println!("CRED dotdot       => {}", deny_credential_path(&td.join("real/x/../.codex/auth.json")).is_err());
+    println!("CRED unrelated config.toml => refused={}", deny_credential_path(&td.join("config.toml")).is_err());
+    std::fs::hard_link(target.join(".codex/auth.json"), td.join("hard")).unwrap();
+    println!("CRED hardlink     => {}", deny_credential_path(&td.join("hard")).is_err());
+}

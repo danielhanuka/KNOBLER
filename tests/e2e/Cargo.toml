@@ -1,0 +1,31 @@
+# T21 e2e suite. An empty [workspace] keeps this package out of the root
+# workspace, whose manifest is outside this task's write paths.
+[package]
+name = "knobler-e2e"
+description = "End-to-end suites for the real KNOBLER daemon and its native/web clients"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.85"
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+# `knoblerd` is a regular dependency so `CARGO_BIN_EXE_knoblerd` is set for the
+# integration tests below (cargo does not set it for dev-dependencies).
+knoblerd = { path = "../../crates/knoblerd" }
+
+[dev-dependencies]
+knobler-proto = { path = "../../crates/knobler-proto" }
+tempfile = "=3.23.0"
+tungstenite = { version = "=0.28.0", default-features = false, features = ["handshake"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# The library target is a marker (src/lib.rs); the daemon and proto crates are
+# exercised only from the integration tests.
+[lints.cargo]
+unused_dependencies = "allow"

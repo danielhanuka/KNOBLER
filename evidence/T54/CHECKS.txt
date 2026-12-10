@@ -1,0 +1,35 @@
+$ sh scripts/ci.sh --fast
+exit 0
+ second open reuses the running client instance (606.2145ms)
+✔ concurrent opens start one client and a missing channel is reported (44.545625ms)
+✔ non-contiguous data-root seq is applied once (2.3095ms)
+✔ subscribe errors, snapshot cursor, malformed frames and one socket (1.519833ms)
+✔ unauthorized subscribe and snapshot_required against kcp-mock (243.743125ms)
+✔ replay keeps the same task id and Surface Kit shows Hebrew errors (47.987375ms)
+✔ every catalog error is rendered in Hebrew through Surface Kit (0.557583ms)
+✔ a second boot reuses the running client socket (33.345917ms)
+✔ a second open hands a new session to a disconnected owner (44.46825ms)
+✔ a reconnecting owner keeps its token when a handed-over one is refused (47.088458ms)
+✔ a live owner switches only to a session the daemon accepts (70.651708ms)
+✔ a stale cursor is discarded and replayed from the start (25.083541ms)
+✔ boot failures reject and the page shows a Hebrew notice (2.277083ms)
+✔ connection state is shown in Hebrew and clears when live (45.56725ms)
+✔ a failing event handler never skips the event (99.180625ms)
+✔ a storage failure is not reported as an invalid request (25.059917ms)
+✔ the page boot path asks the running tab to take focus (24.03625ms)
+✔ skeleton (0.298208ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3167.990042
+ci: ok   web test (4s)
+100 tasks (54 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+ci: PASS in 85s (--fast)
+
+
+CHECKS: PASS

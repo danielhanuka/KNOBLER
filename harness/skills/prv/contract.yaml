@@ -1,0 +1,23 @@
+# Canonical D-06 product role contract. Activation files are generated.
+schema: knobler-role/v1
+id: PRV
+version: "1.0.0"
+name: Providers
+tier: build
+purpose: Adapter host, sim provider, capability reporting, zero-cost rules
+capability_set: capabilities/PRV.yaml
+activation_skill: prv
+contract_test: role-prv-contract
+inputs:
+  - provider_contracts
+  - official_adapter_binary
+  - zero_cost_policy
+outputs:
+  - provider_adapter
+  - capability_report
+  - fallback_evidence
+required_gates:
+  - role_contract_test_passed
+  - sim_provider_tests
+  - zero_cost_guard
+  - capability_report_check

@@ -1,0 +1,22 @@
+# Browser automation broker (T60, AUT-01).
+# No third-party dependencies. Playwright is named in KNOBLER-3-UPSTREAM.md and is
+# not adopted: the acceptance path is an offline fixture driver, and the live
+# browser run is accepted at G5. An empty [workspace] keeps this package out of
+# the root workspace, whose manifest is outside this task's write paths.
+[package]
+name = "knobler-browser"
+description = "Disposable-profile browser broker with scoped grants (AUT-01)"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.85"
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bin]]
+name = "knobler-browser"
+path = "src/bin/knobler-browser.rs"

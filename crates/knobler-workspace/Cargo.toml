@@ -1,0 +1,15 @@
+[package]
+name = "knobler-workspace"
+description = "KNOBLER knobler-workspace (skeleton)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+knobler-proto = { path = "../knobler-proto" }
+rustix = { version = "=1.1.6", features = ["fs", "process", "pty", "termios", "stdio"] }

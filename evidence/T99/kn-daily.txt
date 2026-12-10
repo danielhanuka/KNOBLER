@@ -1,0 +1,4 @@
+project.create -> {"rev":1,"seq":2}
+plan.approve -> {"dispatch_id":"dispatch-f621a35d78139e57","outbox_intents":1,"outcome_unknown":[],"plan_id":"plan-1","rev":2,"seq":4,"state":"approved"}
+test project_on_a_real_repository_hebrew_plan_and_untouched_until_approval ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
