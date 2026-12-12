@@ -13,6 +13,8 @@ Changes on `main` after `phase2-rc8`; not in any built candidate yet.
 ### Added
 - **`kn service uninstall`.** Unloads the LaunchAgent and removes its plist; the data root is kept. There was no supported way to remove the service before. Tested on a fake launchd (`service_lan.rs`).
 
+- **`kn doctor` failed on a Mac without Codex.** An adapter whose binary is not installed at all was reported as a fault, so `kn doctor` exited 1 on a clean machine with only Ollama (found by the public CI on a clean runner; hidden on the owner's Mac, where Codex is installed). Now only an installed adapter that cannot be used, the selected adapter, or having no eligible adapter at all is a fault.
+
 ### Changed
 - **Prevention checks.** `plan.py validate` now fails when the README task badge or the status chart disagrees with the ledger, when a README image (`src=`) is missing, or when build output or a file over 5 MiB is tracked under `evidence/`. `scripts/ci.sh` picks a probe scratch directory under `$HOME` itself. `scripts/publish_public.py` leaves evidence media and lead memory out and publishes an image only if its exact bytes are listed in `docs/assets/REVIEWED_MEDIA.sha256` after a review by eye.
 

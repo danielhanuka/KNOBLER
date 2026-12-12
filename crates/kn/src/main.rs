@@ -1121,6 +1121,7 @@ fn doctor(root: &Path) -> ExitCode {
             });
             lines.extend(lan_lines(response));
             if let Some(Value::Array(adapters)) = field(response, "adapters") {
+                let mut any_eligible = false;
                 for adapter in adapters {
                     let Ok(object) = adapter.as_object() else {
                         continue;
@@ -1147,10 +1148,15 @@ fn doctor(root: &Path) -> ExitCode {
                         .and_then(|value| String::decode(value).ok())
                         .map(|path| format!(" נתיב: {}.", iso(path)))
                         .unwrap_or_default();
+                    any_eligible |= eligible;
+                    // Installed but unusable (server down, broken binary) is a fault. An
+                    // adapter whose binary is not installed at all is optional information:
+                    // only the selected one matters (its line follows), and having none.
+                    let installed = object.get("path").is_some();
                     lines.push(Line {
                         ok: if eligible {
                             Some(true)
-                        } else if state == "unavailable" {
+                        } else if state == "unavailable" && installed {
                             Some(false)
                         } else {
                             None
@@ -1171,6 +1177,17 @@ fn doctor(root: &Path) -> ExitCode {
                                 iso(detail)
                             )
                         },
+                    });
+                }
+                if !any_eligible {
+                    lines.push(Line {
+                        ok: Some(false),
+                        area: "מתאם (adapter)",
+                        text: format!(
+                            "אין מתאם כשיר לבחירה, ולכן לא ניתן להריץ צעדים. הצעד הבא: התקינו את {} עם מודל מקומי ובדקו שוב עם {}.",
+                            iso("ollama"),
+                            iso("kn adapter list")
+                        ),
                     });
                 }
             }

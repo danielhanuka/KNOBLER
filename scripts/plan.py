@@ -400,7 +400,9 @@ def published_fact_errors(tasks):
     its debug info) committed under evidence/."""
     errs = []
     done, total = sum(t["done"] for t in tasks.values()), len(tasks)
-    for rel in ("README.md", "README.he.md"):
+    # A dry-run ledger (KNOBLER ledger override, as in the supervisor selftest) is not what the
+    # public pages describe; compare them only against the real one.
+    for rel in ("README.md", "README.he.md") if STRICT else ():
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             continue
@@ -408,7 +410,7 @@ def published_fact_errors(tasks):
             if (int(d), int(n)) != (done, total):
                 errs.append("%s badge says %s/%s tasks merged; the ledger has %d/%d" % (rel, d, n, done, total))
     chart = os.path.join(ROOT, "docs", "assets", "readme", "status.svg")
-    if os.path.exists(chart):
+    if STRICT and os.path.exists(chart):
         for d, n in re.findall(r"(\d+) of (\d+) tasks", open(chart, encoding="utf-8").read()):
             if (int(d), int(n)) != (done, total):
                 errs.append("docs/assets/readme/status.svg says %s of %s; the ledger has %d of %d "

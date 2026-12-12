@@ -13,6 +13,12 @@ All commands run from the repository root. Product runtime and CI use no paid AP
 
 The SBOM covers the resolved Cargo graph, root npm graph, every SwiftPM pin, and only the runtime npm modules reachable from `web/surface/vendor/entry.js`. The two notice inventories are `docs/THIRD_PARTY_NOTICES.md` and `packaging/THIRD_PARTY_NOTICES.md`; neither alone is complete. Release output preserves both paths and all referenced license files.
 
+Before a candidate is called verified, three more checks pass and are recorded with the candidate's evidence:
+
+- **Clean clone.** A fresh clone of `main` at the tagged commit, `cargo build --release --locked -p knoblerd -p kn`, then `python3 tests/installed/gate.py --bin-dir PREFIX --ollama require` (private HOME, minimal PATH, temporary data root) ends `GATE PASSED`.
+- **Public CI.** `python3 scripts/publish_public.py` scans clean, the snapshot is pushed, and the public `release-gates` run (image `xcode-27`) for that snapshot is green, including the step that installs, stops and uninstalls the service as `README.md` describes. A run that did not start counts as not run.
+- **Screens.** The installed app is captured in light and dark appearance; new public images are viewed and listed in `docs/assets/REVIEWED_MEDIA.sha256`. See [`docs/DEFECT_PREVENTION.md`](../docs/DEFECT_PREVENTION.md) for why each check exists.
+
 ## 2. Tagged clean Apple builds
 
 The driver refuses an untagged or dirty revision, checks XcodeGen 2.46.0, runs full CI, generates projects from the checked-in specs, scans the final signed app, writes `release/sbom.json`, notices, toolchain and `SHA256SUMS`, and records signing expiry in `release/signing.json`.

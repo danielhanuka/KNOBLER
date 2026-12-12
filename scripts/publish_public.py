@@ -34,9 +34,10 @@ EXCLUDE_PREFIXES = (
     "KNOBLER-BREAKTHROUGH-INNOVATION.md",
     "KNOBLER-NEXT-PRODUCT-STRATEGY.md",
     ".knobler-dev/",
-    # Lead operations memory: LAN addresses, executor quirks and dated notes, not product docs.
-    ".agents/memory/",
 )
+# Lead operations memory (LAN addresses, executor quirks, dated notes) stays private; its rules
+# (README.md) and index are published because the skills name them.
+MEMORY_PUBLIC = (".agents/memory/README.md", ".agents/memory/INDEX.md")
 # Screenshots and recordings can show local paths in their pixels, which no text scan sees
 # (an audit found the user's home path in Mac captures under evidence/). Evidence media stays
 # private; public product images live under docs/assets/ and are reviewed by eye.
@@ -94,6 +95,8 @@ def local_identifiers():
 
 
 def excluded(path):
+    if path.startswith(".agents/memory/") and path not in MEMORY_PUBLIC:
+        return True
     if path.startswith("evidence/") and path.lower().endswith(MEDIA_SUFFIXES):
         return True
     # Build caches committed by older revisions (now ignored in .gitignore) hold local paths.
@@ -213,6 +216,15 @@ def main():
             for rel, what in hits[:50]:
                 print("  %s: %s" % (rel, what))
             return 1
+        # The snapshot must pass the repository's own plan checks on its own (a file it
+        # leaves out may still be named by one it keeps).
+        check = subprocess.run([sys.executable, "-B", os.path.join(dest, "scripts", "plan.py"), "validate"],
+                               cwd=dest, capture_output=True, text=True)
+        if check.returncode != 0:
+            print("SNAPSHOT VALIDATE FAILED; nothing published")
+            print("\n".join(line for line in check.stdout.splitlines() if line.startswith("ERROR"))[:4000])
+            return 1
+        print("snapshot validate: %s" % (check.stdout.strip().splitlines() or ["ok"])[-1])
         print("scan clean")
         if a.commit:
             commit(dest, os.path.abspath(a.commit), a.rev)
