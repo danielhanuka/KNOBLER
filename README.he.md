@@ -180,6 +180,8 @@ ollama pull qwen2.5-coder:7b
 
 המאגר הזה הוא תמונת מצב ציבורית מנוקה של `main` במאגר הפיתוח (בלי קבצים בינאריים ובלי מחקר פרטי). אין בו תגי שחרור, ולכן `main` כאן הוא `phase2-rc8` יחד עם השינויים שתחת *Unreleased* ב־[CHANGELOG](CHANGELOG.md).
 
+**עצירה, עדכון והסרה.** `kn service stop` עוצר את הדמון עד ההתחברות הבאה או עד `kn service start`; launchd מפעיל אותו מחדש רק אחרי קריסה. לעדכון מחליפים את `kn` ואת `knoblerd` בתיקיית ההתקנה ומריצים שוב `kn service install`. `kn service uninstall` מסיר את ה־LaunchAgent ואת קובץ ה־plist שלו; תיקיית הנתונים (`~/.knobler`) נשמרת, ומוחקים אותה ידנית רק אם באמת רוצים.
+
 **גיבוי ושחזור** ב־[`docs/RECOVERY.md`](docs/RECOVERY.md). נוהל השחרור והחזרה לאחור ב־[`packaging/RELEASE.md`](packaging/RELEASE.md). מדריך ראשון בעברית ב־[`docs/USER_GUIDE_HE.md`](docs/USER_GUIDE_HE.md) (טיוטה, ממתינה לסקירת הבעלים). לפיתוח ולתרומה ראו [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## מצב ומפת דרכים

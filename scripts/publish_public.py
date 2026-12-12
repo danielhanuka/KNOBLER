@@ -18,6 +18,7 @@ written into the repository. Any hit stops the run.
 """
 import argparse
 import getpass
+import hashlib
 import os
 import re
 import shutil
@@ -81,6 +82,13 @@ def local_identifiers():
             values["committer e-mail"] = email
     except subprocess.CalledProcessError:
         pass
+    for iface in ("en0", "en1"):  # this Mac's current LAN addresses (evidence once held one)
+        try:
+            v = sh(["ipconfig", "getifaddr", iface])
+            if v:
+                values["LAN address " + iface] = v
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pass
     # Short or generic values would match ordinary words; keep only distinctive ones.
     return {k: v for k, v in values.items() if len(v) >= 5}
 
@@ -126,10 +134,30 @@ def export(rev, dest):
     return kept, dropped
 
 
+REVIEWED_MEDIA = "docs/assets/REVIEWED_MEDIA.sha256"
+
+
+def reviewed_media(dest):
+    """sha256 -> path of the images a person looked at before publication (`shasum -a 256` lines)."""
+    path = os.path.join(dest, REVIEWED_MEDIA)
+    if not os.path.exists(path):
+        return {}
+    return {line.split()[0]: line.split()[-1] for line in open(path, encoding="utf-8")
+            if line.strip() and not line.startswith("#")}
+
+
 def scan(dest, files):
     private = local_identifiers()
     hits = []
+    reviewed = reviewed_media(dest)
     for rel in files:
+        if rel.lower().endswith(MEDIA_SUFFIXES):
+            # Pixels can show a home path or a name that no text scan sees: an image is
+            # published only if its exact bytes were reviewed by eye and recorded.
+            digest = hashlib.sha256(open(os.path.join(dest, rel), "rb").read()).hexdigest()
+            if reviewed.get(digest) != rel:
+                hits.append((rel, "image not in %s (view it, then add `shasum -a 256 %s`)" % (REVIEWED_MEDIA, rel)))
+            continue
         try:
             text = open(os.path.join(dest, rel), encoding="utf-8").read()
         except (UnicodeDecodeError, OSError):

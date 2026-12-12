@@ -1,6 +1,6 @@
 # Report T113
 1. Task T113, branch `task-T113`, base eb172fd, Claude Code / claude-sonnet-5-5.
-2. Environment: macOS (Darwin 27.2.0), cargo with `CARGO_TARGET_DIR=/tmp/t113-target` (the worktree root is not writable, so `target/` cannot be created there). en0 = 192.168.1.38.
+2. Environment: macOS (Darwin 27.2.0), cargo with `CARGO_TARGET_DIR=/tmp/t113-target` (the worktree root is not writable, so `target/` cannot be created there). en0 = <LAN_ADDRESS>.
 3. Acceptance
    - **The generated LaunchAgent carries every `--lan` argument.**
      `cargo test -p knoblerd --test daemon` (`the_launch_agent_carries_every_lan_argument`) plus unit test `plist_carries_every_lan_address_and_none_by_default`: 2 `--lan` pairs for 2 addresses, none by default; public, `0.0.0.0`, CGNAT and port-0 addresses exit 77 with no output. `test result: ok. 3 passed`. **pass**
@@ -8,11 +8,11 @@
      `cargo test -p kn --test service_lan`: with a fake launchctl that runs the plist's ProgramArguments as launchd does, install runs `bootout` then `bootstrap` (twice for two installs, recorded in `calls`), replaces a hand-started daemon, and the daemon listens on the address. `7 passed`. Real `/bin/launchctl`: **unverified** (launchctl is denied in this sandbox, and running it would replace the owner's real agent).
    - **`kn doctor` lists the listener address and its approved interface.**
      Verbatim from the test run:
-     `✓ האזנה לטלפון: מאזין ב־⁨192.168.1.38:62218⁩ בממשק ⁨en0⁩ (רשת מקומית מאושרת).`
+     `✓ האזנה לטלפון: מאזין ב־⁨<LAN_ADDRESS>:62218⁩ בממשק ⁨en0⁩ (רשת מקומית מאושרת).`
      `✓ האזנה לטלפון: מאזין ב־⁨127.0.0.1:62238⁩ בממשק ⁨lo0⁩ (רשת מקומית מאושרת).`
      An approved address no interface carries yet shows `!` "מוגדרת אך אינה פעילה" and the daemon stays up. **pass**
    - **Without `--lan` nothing listens beyond loopback (tested).**
-     `without_lan_nothing_listens_beyond_loopback`: plist has no `--lan`; doctor says "כבויה"; `lsof -a -p PID -iTCP -sTCP:LISTEN` shows only 127.0.0.1/[::1]; a connect to 192.168.1.38:<those ports> fails. **pass**
+     `without_lan_nothing_listens_beyond_loopback`: plist has no `--lan`; doctor says "כבויה"; `lsof -a -p PID -iTCP -sTCP:LISTEN` shows only 127.0.0.1/[::1]; a connect to <LAN_ADDRESS>:<those ports> fails. **pass**
    - Full suites: `cargo test -p kn -p knoblerd` all `ok` (incl. existing phone.rs T109 tests); `cargo fmt` applied. Clippy warnings seen are in other crates, none in kn or knoblerd.
 4. Fixtures: none.
 5. Files

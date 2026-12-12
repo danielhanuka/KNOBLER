@@ -6,6 +6,13 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 export PYTHONDONTWRITEBYTECODE=1
+# The live sandbox suite needs a scratch directory under $HOME (it checks home-directory reads).
+# Default one when the caller did not, so a plain `bash scripts/ci.sh` does not fail on the
+# runner's TMPDIR; a sandboxed session that cannot write there keeps the test's own default.
+if [ -z "${KNOBLER_PROBE_SCRATCH:-}" ] && mkdir -p "$HOME/.knobler-sandbox-probe" 2>/dev/null \
+   && [ -w "$HOME/.knobler-sandbox-probe" ]; then
+  export KNOBLER_PROBE_SCRATCH="$HOME/.knobler-sandbox-probe"
+fi
 FAST=0; [ "${1:-}" = "--fast" ] && FAST=1
 # `--installed` (any position, or KNOBLER_CI_INSTALLED=1): also run the installed-build gate (T116).
 # It starts the built daemon under launchd's environment and needs real OS confinement, so it

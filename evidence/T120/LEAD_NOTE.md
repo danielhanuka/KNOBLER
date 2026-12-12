@@ -12,7 +12,7 @@ Commands from `REVIEW.md`, plain shell, this worktree.
 
 ## Installed and driven through the UI only (computer use), 17:28–17:31
 
-Installed: daemon and `kn` from this branch in `~/.local/opt/knobler-t120-candidate/bin`, `kn service install --lan 192.168.1.63:4733`; the Release app in `/Applications/Knobler.app` (the rc4 app kept in `~/.local/opt/knobler-phase2-rc4/`); stale copies unregistered with `lsregister -u`; `ps` showed `/Applications/Knobler.app`. Project `knobler-test-project`, adapter ollama `qwen2.5-coder:7b`. No `kn` command was used to drive the scenario (only `kn events` and `git log` to read results).
+Installed: daemon and `kn` from this branch in `~/.local/opt/knobler-t120-candidate/bin`, `kn service install --lan <LAN_ADDRESS>:4733`; the Release app in `/Applications/Knobler.app` (the rc4 app kept in `~/.local/opt/knobler-phase2-rc4/`); stale copies unregistered with `lsregister -u`; `ps` showed `/Applications/Knobler.app`. Project `knobler-test-project`, adapter ollama `qwen2.5-coder:7b`. No `kn` command was used to drive the scenario (only `kn events` and `git log` to read results).
 
 | Step | Result | Record |
 |---|---|---|

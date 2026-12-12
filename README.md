@@ -174,6 +174,8 @@ ollama pull qwen2.5-coder:7b
 
 This repository is a cleaned public snapshot of the development repository's `main` (no binaries, no private research); it carries no release tags, so `main` here is `phase2-rc8` plus the changes under *Unreleased* in the [CHANGELOG](CHANGELOG.md).
 
+**Stop, update, uninstall.** `kn service stop` stops the daemon until the next login or `kn service start`; launchd restarts it only after a crash. To update, replace `kn` and `knoblerd` in the prefix and run `kn service install` again. `kn service uninstall` unloads the agent and removes its plist; your data root (`~/.knobler`) is kept, so delete it yourself only if you mean to.
+
 **Backup and restore** are in [`docs/RECOVERY.md`](docs/RECOVERY.md); the release and rollback runbook is [`packaging/RELEASE.md`](packaging/RELEASE.md). A first walkthrough in Hebrew is in [`docs/USER_GUIDE_HE.md`](docs/USER_GUIDE_HE.md) (draft, owner review pending).
 
 <details>

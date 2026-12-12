@@ -369,7 +369,8 @@ def check_all():
             full = os.path.join(base, fn)
             rel = os.path.relpath(full, ROOT)
             text = open(full, encoding="utf-8").read()
-            for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", text):
+            for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", text) + \
+                    re.findall(r'(?:src|href)="(?!https?:|#|mailto:)([^"#\s]+)"', text):
                 if not os.path.exists(os.path.normpath(os.path.join(base, target))):
                     errs.append("%s links to missing %s" % (rel, target))
             for target in set(re.findall(r"`((?:docs|scripts|tasks|\.opencode|\.agents|\.claude|\.gemini)/[\w./-]+\.(?:md|py|json))`", text)):
@@ -384,7 +385,45 @@ def check_all():
                 for tid in set(re.findall(r"\bT\d\d\b", text)):
                     if tid not in tasks:
                         errs.append("%s refers to %s, which is not in the ledger" % (rel, tid))
+    errs += published_fact_errors(tasks)
     return errs, warns, tasks, reqs, agents
+
+
+EVIDENCE_BINARY = re.compile(r"\.(zip|tar|gz|tgz|dylib|a|o|so|ipa|swiftmodule|swiftdoc|swiftsourceinfo|mov|mp4)$|\.dSYM/|/\.review-target/|/target/")
+
+
+def published_fact_errors(tasks):
+    """Facts that public pages repeat, and files that must never be tracked.
+
+    Each check stands for a defect that reached a commit once: a README count that went
+    stale, a status chart drawn from an old ledger, and build output (with local paths in
+    its debug info) committed under evidence/."""
+    errs = []
+    done, total = sum(t["done"] for t in tasks.values()), len(tasks)
+    for rel in ("README.md", "README.he.md"):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        for d, n in re.findall(r"ledger-(\d+)%2F(\d+)", open(path, encoding="utf-8").read()):
+            if (int(d), int(n)) != (done, total):
+                errs.append("%s badge says %s/%s tasks merged; the ledger has %d/%d" % (rel, d, n, done, total))
+    chart = os.path.join(ROOT, "docs", "assets", "readme", "status.svg")
+    if os.path.exists(chart):
+        for d, n in re.findall(r"(\d+) of (\d+) tasks", open(chart, encoding="utf-8").read()):
+            if (int(d), int(n)) != (done, total):
+                errs.append("docs/assets/readme/status.svg says %s of %s; the ledger has %d of %d "
+                            "(run python3 docs/assets/readme/build.py)" % (d, n, done, total))
+    try:
+        tracked = subprocess.run(["git", "ls-files", "-z", "evidence"], cwd=ROOT, capture_output=True,
+                                 text=True, check=True).stdout.split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        tracked = []  # the seed folder is not a repository
+    for rel in filter(None, tracked):
+        full = os.path.join(ROOT, rel)
+        if EVIDENCE_BINARY.search(rel) or (os.path.isfile(full) and os.path.getsize(full) > 5 * 1024 * 1024):
+            errs.append("%s is build output or larger than 5 MiB: keep it out of git "
+                        "(list it in evidence/BINARIES.md)" % rel)
+    return errs
 
 
 def validate():

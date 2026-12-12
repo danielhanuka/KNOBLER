@@ -16,7 +16,7 @@ Steps are those of `REVIEW.md` §6, run in the `task-T19` worktree. Derived data
 
 ## On the device, against the installed phase2-rc4 daemon
 
-Daemon: LaunchAgent `knoblerd` from `~/.local/opt/knobler-phase2-rc4/bin`, `kn service install --lan 192.168.1.63:4733` (the Mac's address had moved from .38, so the listener was inactive before the reinstall). Project `knobler-test-project-3fc3c9441fde397`, adapter `ollama` / `qwen2.5-coder:7b`. The phone was driven by the owner for pairing and approve, and by the lead through iPhone Mirroring for STOP and the screenshots.
+Daemon: LaunchAgent `knoblerd` from `~/.local/opt/knobler-phase2-rc4/bin`, `kn service install --lan <LAN_ADDRESS>:4733` (the Mac's address had moved from .38, so the listener was inactive before the reinstall). Project `knobler-test-project-3fc3c9441fde397`, adapter `ollama` / `qwen2.5-coder:7b`. The phone was driven by the owner for pairing and approve, and by the lead through iPhone Mirroring for STOP and the screenshots.
 
 | Step | Result | Record |
 |---|---|---|

@@ -590,10 +590,10 @@ mod tests {
 
     #[test]
     fn finds_the_interface_in_ifconfig_output() {
-        let text = "lo0: flags=8049<UP>\n\tinet 127.0.0.1 netmask 0xff000000\nen0: flags=8863<UP>\n\tinet 192.168.1.38 netmask 0xffffff00\n\tinet6 fe80::1%en0 prefixlen 64 scopeid 0x4\n";
+        let text = "lo0: flags=8049<UP>\n\tinet 127.0.0.1 netmask 0xff000000\nen0: flags=8863<UP>\n\tinet 192.168.50.38 netmask 0xffffff00\n\tinet6 fe80::1%en0 prefixlen 64 scopeid 0x4\n";
         let list = parse_interfaces(text);
         assert_eq!(
-            interface_in(&list, "192.168.1.38".parse().unwrap()).as_deref(),
+            interface_in(&list, "192.168.50.38".parse().unwrap()).as_deref(),
             Some("en0")
         );
         assert_eq!(
@@ -612,10 +612,10 @@ mod tests {
 
     #[test]
     fn a_lan_spec_is_an_address_or_an_interface_with_a_port() {
-        let fixed: LanSpec = "192.168.1.63:4733".parse().unwrap();
+        let fixed: LanSpec = "192.168.50.63:4733".parse().unwrap();
         assert_eq!(
             fixed,
-            LanSpec::Address("192.168.1.63:4733".parse().unwrap())
+            LanSpec::Address("192.168.50.63:4733".parse().unwrap())
         );
         let named: LanSpec = "en0:4733".parse().unwrap();
         assert_eq!(
@@ -626,7 +626,7 @@ mod tests {
             }
         );
         assert_eq!(named.to_string(), "en0:4733");
-        assert_eq!(fixed.to_string(), "192.168.1.63:4733");
+        assert_eq!(fixed.to_string(), "192.168.50.63:4733");
         for bad in [
             "nonsense",
             "en0",
@@ -650,13 +650,13 @@ mod tests {
             ("lo0", "127.0.0.1"),
             ("en0", "fe80::1c2"),
             ("en0", "169.254.7.7"),
-            ("en0", "192.168.1.38"),
+            ("en0", "192.168.50.38"),
             ("en0", "fd00::38"),
             ("en1", "10.0.0.5"),
         ]);
         assert_eq!(
             named.resolve(&list),
-            Some("192.168.1.38:4733".parse().unwrap())
+            Some("192.168.50.38:4733".parse().unwrap())
         );
         // Only a public address, or only a link-local IPv6 one: nothing to listen on.
         assert_eq!(
@@ -665,52 +665,52 @@ mod tests {
         );
         assert_eq!(named.resolve(&lists(&[("en1", "10.0.0.5")])), None);
         // A fixed address resolves only while some interface carries it.
-        let fixed: LanSpec = "192.168.1.63:4733".parse().unwrap();
+        let fixed: LanSpec = "192.168.50.63:4733".parse().unwrap();
         assert_eq!(fixed.resolve(&list), None);
-        assert!(fixed.resolve(&lists(&[("en0", "192.168.1.63")])).is_some());
+        assert!(fixed.resolve(&lists(&[("en0", "192.168.50.63")])).is_some());
     }
 
     #[test]
     fn the_listener_follows_the_interface_when_the_mac_moves() {
         let named: LanSpec = "en0:4733".parse().unwrap();
         let at = |ip: &str| -> SocketAddr { format!("{ip}:4733").parse().unwrap() };
-        let first = lists(&[("lo0", "127.0.0.1"), ("en0", "192.168.1.38")]);
-        let moved = lists(&[("lo0", "127.0.0.1"), ("en0", "192.168.1.63")]);
+        let first = lists(&[("lo0", "127.0.0.1"), ("en0", "192.168.50.38")]);
+        let moved = lists(&[("lo0", "127.0.0.1"), ("en0", "192.168.50.63")]);
         let away = lists(&[("lo0", "127.0.0.1")]);
         // Start: nothing bound yet.
         assert_eq!(
             rebind(&named, None, &first),
-            Rebind::Bind(at("192.168.1.38"))
+            Rebind::Bind(at("192.168.50.38"))
         );
         // The same list again changes nothing, whatever port the bind produced.
         assert_eq!(
-            rebind(&named, Some(at("192.168.1.38")), &first),
+            rebind(&named, Some(at("192.168.50.38")), &first),
             Rebind::Keep
         );
         // DHCP moved the Mac from .38 to .63: bind the new address.
         assert_eq!(
-            rebind(&named, Some(at("192.168.1.38")), &moved),
-            Rebind::Bind(at("192.168.1.63"))
+            rebind(&named, Some(at("192.168.50.38")), &moved),
+            Rebind::Bind(at("192.168.50.63"))
         );
         // Wi-Fi off: close; nothing to do while it stays off; back on: bind again.
         assert_eq!(
-            rebind(&named, Some(at("192.168.1.63")), &away),
+            rebind(&named, Some(at("192.168.50.63")), &away),
             Rebind::Close
         );
         assert_eq!(rebind(&named, None, &away), Rebind::Keep);
         assert_eq!(
             rebind(&named, None, &moved),
-            Rebind::Bind(at("192.168.1.63"))
+            Rebind::Bind(at("192.168.50.63"))
         );
         // A fixed address follows the same rules: it is closed when it leaves.
-        let fixed: LanSpec = "192.168.1.38:4733".parse().unwrap();
+        let fixed: LanSpec = "192.168.50.38:4733".parse().unwrap();
         assert_eq!(
-            rebind(&fixed, Some(at("192.168.1.38")), &moved),
+            rebind(&fixed, Some(at("192.168.50.38")), &moved),
             Rebind::Close
         );
         assert_eq!(
             rebind(&fixed, None, &first),
-            Rebind::Bind(at("192.168.1.38"))
+            Rebind::Bind(at("192.168.50.38"))
         );
     }
 

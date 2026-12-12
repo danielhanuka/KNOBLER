@@ -410,3 +410,29 @@ fn an_approved_address_that_is_not_up_yet_keeps_the_service_running_but_doctor_f
         "{line}"
     );
 }
+
+#[test]
+fn uninstall_unloads_the_agent_removes_the_plist_and_keeps_the_data() {
+    let sandbox = sandbox();
+    let (_, code, out, err) = install_retrying(&sandbox, None);
+    assert_eq!(code, 0, "{out}{err}");
+    assert!(plist_path(&sandbox).exists());
+    let (code, out, err) = kn(&sandbox, &["service", "uninstall"]);
+    assert_eq!(code, 0, "{out}{err}");
+    assert!(!plist_path(&sandbox).exists(), "the plist is removed");
+    assert!(
+        !sandbox.state.join("pid").exists(),
+        "the agent was booted out and its daemon is gone"
+    );
+    let (code, ..) = kn(&sandbox, &["service", "status"]);
+    assert_ne!(code, 0, "nothing answers after uninstall");
+    assert!(
+        sandbox.root.join("journal.db").exists()
+            || sandbox.root.read_dir().unwrap().next().is_some(),
+        "the data root is kept"
+    );
+    // A second uninstall is harmless and says nothing was installed.
+    let (code, out, _) = kn(&sandbox, &["service", "uninstall"]);
+    assert_eq!(code, 0);
+    assert!(out.contains("לא היה LaunchAgent מותקן"), "{out}");
+}

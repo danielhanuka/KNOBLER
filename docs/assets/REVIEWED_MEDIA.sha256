@@ -1,0 +1,8 @@
+# Images reviewed by eye before publication (scripts/publish_public.py refuses any other image).
+# Reviewed 2026-12-12 by the lead: no names, home paths, hosts, devices or notifications on screen.
+fa9c092578036323d519f4f0fafc85c4307fe49a930a42f3ad039c7f68d887d7  docs/assets/brand/mark-512.png
+0d1900e87de8999cbb3c28ce7cdc8f5e658344a7ae18bc48f3f16205d89c854e  docs/assets/brand/social-preview.png
+d97d78af6013a1b4b7a96be64ca7ccc643cda6135007f1bf9725f5150177295f  docs/assets/screens/mac-diff.png
+5d87d4bc9e8c13f56853c400a8890d03efb2aaa48c7e41f9d45dedef9d815ea2  docs/assets/screens/mac-done.png
+4250c77bd97f9951910994a7db2060e565a278cb01fa055e796f3c44eea086e3  docs/assets/screens/mac-plan.png
+8ea1e000bf0fa0070c7dcb1b5cefab5eae5ea583db54631d2201faa6740d31b2  docs/assets/screens/demo-plan-approve.gif

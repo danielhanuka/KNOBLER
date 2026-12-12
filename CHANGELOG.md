@@ -8,6 +8,13 @@ Changes on `main` after `phase2-rc8`; not in any built candidate yet.
 
 ### Fixed
 - **`kn service stop` now stays stopped.** The LaunchAgent restarted the daemon right after a clean shutdown (`KeepAlive` was unconditional), so the command reported a stop while a new daemon was already running. launchd now restarts the daemon only after a crash (`KeepAlive` → `SuccessfulExit: false`); checked on launchd with `kill -9` (restarted) and `kn service stop` (stayed stopped) (`d0d889d`). Existing installs pick this up on the next `kn service install`.
+- **Dark mode frame in the Mac chat and diff.** The Surface Kit page kept a light document with the default body margin around a dark surface, so a white frame showed around the transcript and the diff. The page now follows the surface's colour scheme edge to edge.
+
+### Added
+- **`kn service uninstall`.** Unloads the LaunchAgent and removes its plist; the data root is kept. There was no supported way to remove the service before. Tested on a fake launchd (`service_lan.rs`).
+
+### Changed
+- **Prevention checks.** `plan.py validate` now fails when the README task badge or the status chart disagrees with the ledger, when a README image (`src=`) is missing, or when build output or a file over 5 MiB is tracked under `evidence/`. `scripts/ci.sh` picks a probe scratch directory under `$HOME` itself. `scripts/publish_public.py` leaves evidence media and lead memory out and publishes an image only if its exact bytes are listed in `docs/assets/REVIEWED_MEDIA.sha256` after a review by eye.
 
 ## [phase2-rc8] - 2026-12-12 (release candidate)
 

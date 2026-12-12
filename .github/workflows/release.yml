@@ -19,7 +19,9 @@ jobs:
     # Public repository only: macOS minutes are free there; the private development repository
     # is checked locally by `scripts/ci.sh --installed` (spend nothing new, AGENTS.md rule 10).
     if: github.repository == 'danielhanuka/KNOBLER'
-    runs-on: macos-15
+    # Xcode 27 (the toolchain the release is built and verified with) has its own image label;
+    # macos-15 defaults to Xcode 16.4.
+    runs-on: xcode-27
     timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
@@ -69,3 +71,25 @@ jobs:
           export KNOBLER_PROBE_SCRATCH="$RUNNER_TEMP/knobler-probe"
           mkdir -p "$KNOBLER_PROBE_SCRATCH"
           bash scripts/ci.sh
+
+      # A clean machine following README.md literally: release build, a prefix, the LaunchAgent
+      # through launchd, stop (stays stopped), uninstall (data kept), then the installed-build
+      # gate with a private HOME. The runner has no Ollama, so the local-model stage is skipped
+      # here; it is run on the owner's Mac (tests/installed/gate.py --ollama require).
+      - name: Install, stop and uninstall as README.md describes
+        run: |
+          set -euo pipefail
+          cargo build --release --locked -p knoblerd -p kn
+          PREFIX="$RUNNER_TEMP/knobler/bin"
+          mkdir -p "$PREFIX"
+          cp target/release/kn target/release/knoblerd "$PREFIX/"
+          "$PREFIX/kn" service install --port 47833
+          "$PREFIX/kn" service status
+          "$PREFIX/kn" doctor || echo "kn doctor exit $? (no local model on the runner)"
+          "$PREFIX/kn" service stop
+          sleep 12
+          if "$PREFIX/kn" service status; then echo "stopped service came back"; exit 1; fi
+          "$PREFIX/kn" service uninstall
+          test ! -e "$HOME/Library/LaunchAgents/com.knobler.knoblerd.plist"
+          test -d "$HOME/.knobler"
+          python3 tests/installed/gate.py --bin-dir "$PREFIX" --ollama skip

@@ -25,7 +25,7 @@ kn — לקוח שורת הפקודה של KNOBLER
   kn doctor                      בדיקת השירות, השקע (socket), שלמות המאגר ומצב המתאם
   kn adapter list                הצגת המתאמים הכשירים לבחירה
   kn adapter select --adapter ID [--model MODEL]   שמירת בחירת המתאם והמודל
-  kn service start|stop|status   הפעלה, עצירה ומצב של השירות knoblerd
+  kn service start|stop|status|uninstall   הפעלה, עצירה, מצב והסרה של השירות knoblerd (הנתונים נשמרים)
   kn service plist|install [--port N] [--lan ADDR:PORT|IFACE:PORT]...   הדפסת קובץ LaunchAgent או התקנתו וטעינתו מחדש (--lan: האזנה לטלפון ברשת מקומית מאושרת; בלעדיו רק לולאה מקומית)
   kn web --project P             כתובת מאומתת ללקוח הרשת המקומי
   kn events --project P [--from N] [--follow]   אירועים אחרי הרצף N
@@ -767,6 +767,52 @@ fn service(root: &Path, action: &str, mut rest: Vec<String>) -> ExitCode {
                 return ExitCode::from(69);
             }
             println!("{}", ready.trim());
+            ExitCode::SUCCESS
+        }
+        "uninstall" => {
+            // Unload the agent and remove its plist; the data root is the owner's and stays.
+            let Some(home) = env::var_os("HOME") else {
+                return ExitCode::from(78);
+            };
+            let path = PathBuf::from(home)
+                .join("Library/LaunchAgents")
+                .join(format!("{}.plist", knoblerd::SERVICE_LABEL));
+            let label = format!("gui/{}/{}", knoblerd::user_id(), knoblerd::SERVICE_LABEL);
+            let _ = Process::new(launchctl())
+                .arg("bootout")
+                .arg(&label)
+                .status();
+            if Client::connect(root).is_ok() {
+                let _ = local(root, "local.shutdown", "local");
+            }
+            for _ in 0..50 {
+                if Client::connect(root).is_err() {
+                    break;
+                }
+                std::thread::sleep(Duration::from_millis(100));
+            }
+            if Client::connect(root).is_ok() {
+                eprintln!(
+                    "השירות עדיין פועל. נסו {} ואז הריצו שוב.",
+                    iso(format!("launchctl bootout {label}"))
+                );
+                return ExitCode::from(1);
+            }
+            match fs::remove_file(&path) {
+                Ok(()) => println!(
+                    "השירות הוסר ({} נמחק). הנתונים נשמרו ב־{}.",
+                    iso(path.display()),
+                    iso(root.display())
+                ),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => println!(
+                    "לא היה LaunchAgent מותקן. השירות אינו פועל, והנתונים ב־{} לא שונו.",
+                    iso(root.display())
+                ),
+                Err(error) => {
+                    eprintln!("לא ניתן למחוק את {}: {error}.", iso(path.display()));
+                    return ExitCode::from(73);
+                }
+            }
             ExitCode::SUCCESS
         }
         "plist" | "install" => {

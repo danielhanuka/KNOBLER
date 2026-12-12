@@ -23,9 +23,9 @@ rc=0
 `python3 -B tests/installed/gate.py --bin-dir target/debug --ollama skip`
 ```
 stage install ok (prefix /private/tmp/kg-jwuedw_z/prefix)
-stage plist ok (--root /private/tmp/kg-jwuedw_z/d --port 54732 --lan 192.168.1.38:54733)
+stage plist ok (--root /private/tmp/kg-jwuedw_z/d --port 54732 --lan <LAN_ADDRESS>:54733)
 stage daemon-start ok (pid 64981)
-stage lan ok (listening on 192.168.1.38:54733)
+stage lan ok (listening on <LAN_ADDRESS>:54733)
 stage adapter-lookup ok (resolved: ollama, codex)
 GATE BLOCKED stage=confinement: this session cannot apply OS confinement, so the daemon refuses to run real steps (sandbox-exec: sandbox_apply: Operation not permitted); run the gate in a plain shell outside any sandbox
 rc=2
@@ -40,7 +40,7 @@ fault adapter-lookup  expect stage=adapter-lookup   rc=1 detected
 fault execution       expect stage=sim:approve      rc=2 unverified (gate BLOCKED: no host confinement)
     GATE BLOCKED stage=confinement: ...
 fault lan-flag        expect stage=lan              rc=1 detected
-    GATE FAILED stage=lan: `--lan 192.168.1.38:54758` is not reflected by the daemon (...); the flag was dropped between `kn service plist` and the running daemon
+    GATE FAILED stage=lan: `--lan <LAN_ADDRESS>:54758` is not reflected by the daemon (...); the flag was dropped between `kn service plist` and the running daemon
 rc=0
 ```
 - Adapter lookup: **pass**.
