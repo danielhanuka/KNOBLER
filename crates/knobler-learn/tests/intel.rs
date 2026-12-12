@@ -56,10 +56,15 @@ fn assert_no_bidi(text: &str) {
     );
 }
 
+/// Path → (ETag, body) served by the fixture server.
+type Bodies = Arc<Mutex<BTreeMap<String, (String, Vec<u8>)>>>;
+/// Requests seen: (path, If-None-Match header).
+type Seen = Arc<Mutex<Vec<(String, Option<String>)>>>;
+
 struct Server {
     port: u16,
-    bodies: Arc<Mutex<BTreeMap<String, (String, Vec<u8>)>>>,
-    seen: Arc<Mutex<Vec<(String, Option<String>)>>>,
+    bodies: Bodies,
+    seen: Seen,
     stop: Arc<std::sync::atomic::AtomicBool>,
     join: Option<thread::JoinHandle<()>>,
 }

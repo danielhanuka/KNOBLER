@@ -1,0 +1,3 @@
+# The daemon has a few constructors that take one argument per stored field; 9 keeps them
+# readable without wrapper structs. Every other clippy default applies (scripts/ci.sh, -D warnings).
+too-many-arguments-threshold = 9

@@ -958,7 +958,12 @@ impl<P: SandboxProvider> Runtime<P> {
         const REASON_BYTES: usize = 512;
 
         fn excerpt(text: &str, max: usize) -> &str {
-            &text[..text.floor_char_boundary(max)]
+            // str::floor_char_boundary is stable only since 1.91; the workspace MSRV is 1.85.
+            let mut end = max.min(text.len());
+            while !text.is_char_boundary(end) {
+                end -= 1;
+            }
+            &text[..end]
         }
 
         let name = format!("{key}-rejected-{}.txt", rand_hex());

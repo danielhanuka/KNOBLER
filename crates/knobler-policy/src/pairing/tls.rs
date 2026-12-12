@@ -215,7 +215,7 @@ fn exchange_ready(stream: &mut (impl Read + Write)) -> Result<(), PairError> {
     stream.flush().map_err(|_| PairError::Tls)?;
     let mut got = [0u8; 4];
     stream.read_exact(&mut got).map_err(|_| PairError::Tls)?;
-    if &got != MARK {
+    if got != MARK {
         return Err(PairError::Tls);
     }
     Ok(())

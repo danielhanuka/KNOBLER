@@ -640,6 +640,7 @@ fn evaluate_change(
     })
 }
 
+#[allow(clippy::too_many_arguments)] // one argument per report field, all borrowed
 fn report_json(
     pin: &Pin,
     change_id: &str,

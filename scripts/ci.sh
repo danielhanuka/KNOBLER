@@ -149,6 +149,7 @@ fi
 
 step "cargo build" cargo build --workspace --quiet --manifest-path "$MANIFEST"
 step "cargo test"  cargo test  --workspace --quiet --manifest-path "$MANIFEST"
+step "cargo clippy" cargo clippy --workspace --all-targets --quiet --manifest-path "$MANIFEST" -- -D warnings
 if [ -f web/package.json ] && command -v npm >/dev/null; then
   step "web build" npm --prefix web run --silent build
   step "web test"  npm --prefix web run --silent test
@@ -178,6 +179,7 @@ step "plan validate" python3 scripts/plan.py validate
 
 if [ $FAST -eq 0 ]; then
   step "devloop selftest" python3 scripts/devloop.py selftest
+  step "devloop limits" python3 -B scripts/test_devloop_limits.py
   step "contract drift"   python3 scripts/contract_drift.py
   step "license seeded-GPL selftest" python3 scripts/license_check.py --selftest
   step "advisories"       python3 scripts/advisory_check.py

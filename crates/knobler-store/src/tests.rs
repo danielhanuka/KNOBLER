@@ -933,7 +933,7 @@ fn failed_migration_keeps_prior_version() -> Result<()> {
         store.events_after(0, 10)?,
         [event.clone(), attached.clone()]
     );
-    assert_eq!(store.search("project", "שלום", 10)?, [event.clone()]);
+    assert_eq!(store.search("project", "שלום", 10)?, std::slice::from_ref(&event));
     assert_eq!(store.read_payload(&attached.payload)?, blob);
     assert_eq!(
         &Hash::from(Sha256::digest(&fs::read(

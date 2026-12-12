@@ -83,13 +83,25 @@ struct RealDaemonTests {
 
         // A captured frame sent again is refused (replay).
         let identity = try pairing.identity(now: now())
-        let raw = try await MacChannel.open(address: record.addresses[0], identity: identity, macPublic: record.macPublic)
         await phone.controller.disconnect()
         let command = Command(id: "raw", method: "events.subscribe", params: CommandParams(
             op_id: "raw-1", project_id: projectId, expected_rev: 0, from_seq: 0))
-        let frame = try pairing.sign(JSONEncoder().encode(command), now: now())
+        // A poll in flight when disconnect closed its channel may have used a sequence number whose answer the
+        // phone never read (found on a slow CI runner: refused with next_seq one ahead). The transport resyncs
+        // once in that case; this raw client does the same, so the replay below is tested from a known state.
+        var raw = try await MacChannel.open(address: record.addresses[0], identity: identity, macPublic: record.macPublic)
+        var frame = try pairing.sign(JSONEncoder().encode(command), now: now())
         try await raw.writeFrame(frame.bytes)
-        _ = try MacReply(frame: await raw.readFrame())
+        do {
+            _ = try MacReply(frame: await raw.readFrame())
+        } catch let refusal as MacRefusal where refusal.kind == "replayed" && (refusal.nextSeq ?? 0) > frame.sequence {
+            raw.close()
+            try pairing.resync(next: refusal.nextSeq!)
+            raw = try await MacChannel.open(address: record.addresses[0], identity: identity, macPublic: record.macPublic)
+            frame = try pairing.sign(JSONEncoder().encode(command), now: now())
+            try await raw.writeFrame(frame.bytes)
+            _ = try MacReply(frame: await raw.readFrame())
+        }
         try pairing.acknowledge(frame.sequence)
         try await raw.writeFrame(frame.bytes)
         let replayed = try await raw.readFrame()

@@ -322,7 +322,7 @@ fn license_phrases(text: &str) -> Option<String> {
         }
     }
     for id in KNOWN_IDS {
-        if contains_token(&upper, &id.to_ascii_uppercase()) && !found.contains(&id) {
+        if contains_token(&upper, &id.to_ascii_uppercase()) && !found.contains(id) {
             found.push(id);
         }
     }

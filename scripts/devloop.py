@@ -29,6 +29,7 @@ executor: tasks/executors.json describes each one as data, and tasks/agents.json
 
 State lives in .knobler-dev/ (git-ignored). Everything else is in git, so any crash is recoverable.
 """
+import hashlib
 import sys
 sys.dont_write_bytecode = True
 import contextlib, fcntl, json, os, re, shutil, signal, subprocess, tempfile, time, uuid
@@ -376,6 +377,42 @@ def session_env(tid, tmp, exname=None):
     return env
 
 
+def reset_after(text, now_ts=None):
+    """Seconds until a provider's stated reset time, or None. Understands Claude Code's
+    "resets 5am (Asia/Jerusalem)" / "resets 5:30pm" and Codex's "try again at Dec 10th, 2026 12:26 PM"."""
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+    except ImportError:  # pragma: no cover
+        ZoneInfo = None
+    now_ts = time.time() if now_ts is None else now_ts
+    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)(?:\s*\(([\w/+-]+)\))?", text, re.I)
+    if m:
+        hour = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+        tz = None
+        if m.group(4) and ZoneInfo:
+            try:
+                tz = ZoneInfo(m.group(4))
+            except Exception:
+                tz = None
+        cur = datetime.datetime.fromtimestamp(now_ts, tz) if tz else datetime.datetime.fromtimestamp(now_ts)
+        at = cur.replace(hour=hour, minute=int(m.group(2) or 0), second=0, microsecond=0)
+        if at <= cur:
+            at += datetime.timedelta(days=1)
+        return (at - cur).total_seconds() + 60
+    m = re.search(r"try again at (\w{3}) (\d{1,2})\w{0,2},? (\d{4}) (\d{1,2}):(\d{2}) ?(am|pm)", text, re.I)
+    if m:
+        try:
+            at = datetime.datetime.strptime("%s %s %s %s:%s %s" % m.groups(), "%b %d %Y %I:%M %p")
+        except ValueError:
+            return None
+        return max(60.0, at.timestamp() - now_ts + 60)
+    return None
+
+
+LIMIT_TEXT = re.compile(r"hit your [\w -]*limit|usage limit|limit reached|out of (?:extra )?usage", re.I)
+
+
 def parse_log(path):
     """Return (error_type, retry_after_seconds, tokens) from an OpenCode-style or Claude Code stream-json event log."""
     err, retry, tokens = None, None, 0
@@ -400,6 +437,9 @@ def parse_log(path):
             if e.get("type") == "step_finish" and isinstance(part, dict) and isinstance(part.get("tokens"), dict):
                 tok = part["tokens"]
                 tokens += sum(v for v in tok.values() if isinstance(v, (int, float)))
+            if e.get("type") == "result" and e.get("is_error") and LIMIT_TEXT.search(str(e.get("result") or "")):
+                err = "provider.quota"  # Claude Code: "You've hit your 5-hour limit · resets 5am (Zone)"
+                retry = reset_after(str(e.get("result"))) or retry
             if e.get("type") == "result" and isinstance(e.get("modelUsage"), dict):  # Claude Code stream-json summary
                 tokens += sum(int(mu.get(k) or 0) for mu in e["modelUsage"].values() if isinstance(mu, dict)
                               for k in ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens"))
@@ -639,12 +679,25 @@ def alive(pid):
         return True
 
 
+def counted(attempts):
+    """Attempts that count toward max_attempts: a provider limit or a login failure is not the task's fault."""
+    return [a for a in attempts if a.get("result") not in ("quota", "unusable")]
+
+
 def finish(st, tid, rec, rc):
     rec["ended"] = now()
     rec["rc"] = rc
     err, retry, tokens = parse_log(rec.get("log"))
-    if err is None and rc not in (0, None) and rc > 0 and rec["executor"] not in ("sim", "auto"):
+    # rc None is a session the supervisor found orphaned after a restart: classify it too, or a
+    # limit hit there would count as a crash and get no cooldown.
+    if err is None and rc != 0 and rec["executor"] not in ("sim", "auto"):
         err = tail_error(rec["executor"], rec.get("log"), rec.get("errlog"))
+        if err in QUOTA_TYPES and retry is None:
+            for p in (rec.get("log"), rec.get("errlog")):
+                if p and os.path.exists(p):
+                    with open(p, encoding="utf-8", errors="replace") as f:
+                        f.seek(max(0, os.path.getsize(p) - 4000))
+                        retry = reset_after(f.read()) or retry
     rec["tokens"] = tokens
     rec["cost_usd"] = log_cost(rec.get("log"))
     if rec["cost_usd"]:
@@ -776,14 +829,14 @@ def after_check(st, tid):
         if ok:
             ts["status"] = "passed"
         else:
-            ts["status"] = "open" if len(ts["attempts"]) < limit else "failed"
+            ts["status"] = "open" if len(counted(ts["attempts"])) < limit else "failed"
             ts["why"] = "checks failed after syncing with main: see evidence/%s/CHECKS.txt" % tid
     else:
         commit_worktree(tid, "%s: supervisor checks" % tid)
         ts["checks"] = "pass" if ok else "fail"
         if ok:
             ts["status"] = "to_review"
-        elif len(ts["attempts"]) - ts.get("reset_at", 0) < limit:
+        elif len(counted(ts["attempts"])) - ts.get("reset_at", 0) < limit:
             ts["status"] = "open"  # rework: deterministic failure, no reviewer tokens spent
         else:
             ts["status"] = "failed"
@@ -879,7 +932,7 @@ def merge(st, tid, wait=True):
         return False
     if synced == "checks":
         limit = limits()["max_attempts"]
-        ts["status"] = "open" if len(ts["attempts"]) < limit else "failed"
+        ts["status"] = "open" if len(counted(ts["attempts"])) < limit else "failed"
         ts["why"] = "checks failed after syncing with main: see evidence/%s/CHECKS.txt" % tid
         return False
     r = sh(["git", "-c", "user.name=knobler-supervisor", "-c", "user.email=supervisor@knobler.local",
@@ -952,6 +1005,18 @@ def advance(st, tid):
     save_state(st)
 
 
+def defects_digest(tid):
+    """Digest of the REVIEW.md defects section (heading contains "Defect"), whitespace-normalised."""
+    path = os.path.join(wt_path(tid), "evidence", tid, "REVIEW.md")
+    if not os.path.exists(path):
+        return None
+    m = re.search(r"^#+[^\n]*defect[^\n]*\n(.*?)(?=^#+ |\Z)", open(path, encoding="utf-8", errors="replace").read(),
+                  re.I | re.M | re.S)
+    if not m or not m.group(1).strip():
+        return None
+    return hashlib.sha256(" ".join(m.group(1).lower().split()).encode()).hexdigest()[:16]
+
+
 def apply_verdict(st, tid):
     ts = tstate(st, tid)
     v = verdict(tid)
@@ -967,8 +1032,14 @@ def apply_verdict(st, tid):
         ts["status"] = "needs_lead"
         ts["why"] = ("audit task FAIL: file its findings as tasks, add them to its prerequisites, then "
                      "`devloop.py reset %s`: see evidence/%s/REVIEW.md" % (tid, tid))
-    elif len(ts["attempts"]) - ts.get("reset_at", 0) < limits()["max_attempts"]:
+    elif (digest := defects_digest(tid)) and digest == ts.get("fail_digest"):
+        # The same defects twice: another implementation round on the same brief has not helped
+        # (measured: 14 tasks held 64 of 108 FAILs). The lead decides: re-scope, split, or fix by hand.
+        ts["status"] = "needs_lead"
+        ts["why"] = "second FAIL with identical defects: see evidence/%s/REVIEW.md" % tid
+    elif len(counted(ts["attempts"])) - ts.get("reset_at", 0) < limits()["max_attempts"]:
         ts["status"] = "open"
+        ts["fail_digest"] = defects_digest(tid)
     else:
         ts["status"] = "failed"
     return v

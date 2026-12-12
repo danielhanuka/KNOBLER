@@ -186,7 +186,10 @@ fn parse_v1(format: String, lines: &mut std::str::Lines<'_>) -> Result<ExportMan
     ))
 }
 
-fn finish_v1(lines: &mut std::str::Lines<'_>) -> Result<(Vec<(Hash, u64)>, Vec<String>, bool)> {
+/// Attachments (hash, size), re-pair lines, and whether the manifest was terminated.
+type ManifestTail = (Vec<(Hash, u64)>, Vec<String>, bool);
+
+fn finish_v1(lines: &mut std::str::Lines<'_>) -> Result<ManifestTail> {
     let bad = || Error::Integrity("archive manifest");
     let mut attachments = Vec::new();
     let mut re_pair = Vec::new();

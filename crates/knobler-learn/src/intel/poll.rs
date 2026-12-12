@@ -103,7 +103,7 @@ impl Transport for HttpTransport {
         }
         let target = parse_http_url(url)?;
         if let Some(validator) = etag {
-            if validator.bytes().any(|byte| byte < 0x20 || byte == b' ') {
+            if validator.bytes().any(|byte| byte <= 0x20) {
                 return Err(IntelError::Transport {
                     code: "header",
                     detail: "etag contains a control character".into(),

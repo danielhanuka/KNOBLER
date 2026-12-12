@@ -237,7 +237,7 @@ fn ws(root: &Path, project: &str, method: &str, items: Vec<(&str, Value)>) -> Ob
     params.insert("payload".into(), Value::Object(payload(items)));
     let response = client.call(method, params, |_| {}).unwrap();
     let response = response.as_object().unwrap().clone();
-    assert!(response.get("error").is_none(), "{method}: {response:?}");
+    assert!(!response.contains_key("error"), "{method}: {response:?}");
     response.get("result").unwrap().as_object().unwrap().clone()
 }
 

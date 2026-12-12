@@ -103,6 +103,7 @@
     "--allowedTools",
     "Bash,Read,Edit,Write,Glob,Grep,NotebookEdit,TodoWrite",
     "--exclude-dynamic-system-prompt-sections",
+        "--strict-mcp-config",
     "--session-id",
     "{uuid}"
    ],
@@ -123,6 +124,7 @@
     "--allowedTools",
     "Bash,Read,Edit,Write,Glob,Grep,NotebookEdit,TodoWrite",
     "--exclude-dynamic-system-prompt-sections",
+        "--strict-mcp-config",
     "--resume",
     "{uuid}"
    ],
@@ -169,7 +171,7 @@
     "authentication_error",
     "oauth token has expired",
     "oauth_refresh_store_refused",
-    "failed to refresh oauth token"
+    "failed to refresh oauth token", "keychain", "setup-token"
    ],
    "family": "claude",
    "billing": "subscription",

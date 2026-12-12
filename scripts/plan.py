@@ -233,6 +233,11 @@ def entry_point_errors():
     mem_index = os.path.join(ROOT, ".agents", "memory", "INDEX.md")  # shared memory stays an index, not a dump
     if os.path.exists(mem_index) and os.path.getsize(mem_index) > 4096:
         errs.append(".agents/memory/INDEX.md is over 4 KB: merge or delete entries")
+    lead_log = os.path.join(ROOT, ".agents", "memory", "LEAD_LOG.md")  # README: newest first, keep the last 10
+    if os.path.exists(lead_log):
+        n = sum(1 for line in open(lead_log, encoding="utf-8") if line.startswith("## "))
+        if n > 10:
+            errs.append(".agents/memory/LEAD_LOG.md has %d entries: keep the newest 10 (git keeps the rest)" % n)
     for mirror in SKILL_MIRRORS:  # a mirror with no source would be a second source of truth
         if os.path.isdir(mirror):
             for n in os.listdir(mirror):
@@ -275,6 +280,12 @@ def brief(tid, attempt=1, role="impl", extra=""):
                      "first; keep finished work, fix what they report." % tid)
     if extra:
         lines.append(extra)
+    # Measured (2026-12-12): 27% of sessions lost turns retrying nested-sandbox denials, and 56% of
+    # Claude tool output came from results over 10k chars. One line each prevents both.
+    lines.append("Environment: you run inside a sandbox, so `swift test`, `sandbox-exec`, `launchctl` and GUI or "
+                 "browser runs fail with `Operation not permitted`; do not retry or work around them, list them "
+                 "under Requests for the lead. Keep command output short: `-q` flags, `| tail -n 60`, then grep "
+                 "for `error` if a run fails.")
     lines.append("Protocol: AGENTS.md (read it now if your tool did not load it). Update evidence/%s/CHECKPOINT.md "
                  "after each clause; finish with evidence/%s/%s (format: .agents/skills/task-evidence/SKILL.md); "
                  "never commit, merge or push. If your tool can run subagents or parallel workers, use them for independent "

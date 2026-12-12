@@ -110,11 +110,10 @@ impl PinCatalog {
                         return Err(IntelError::Validation("pin"));
                     }
                 }
-                SourceKind::Registry => {
-                    if pin.package.is_none() || pin.version.is_none() || pin.license.is_none() {
+                SourceKind::Registry
+                    if (pin.package.is_none() || pin.version.is_none() || pin.license.is_none()) => {
                         return Err(IntelError::Validation("pin"));
                     }
-                }
                 _ => {}
             }
         }

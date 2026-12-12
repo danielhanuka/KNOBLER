@@ -121,7 +121,7 @@ mod tests {
             "t90-data",
             2,
             &orders,
-            &[summary.tagged.clone()],
+            std::slice::from_ref(&summary.tagged),
         )
         .unwrap();
         assert_eq!(handoff.instructions(), "read the data channel");

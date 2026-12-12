@@ -30,7 +30,7 @@ The owner chooses in T38 which of these build KNOBLER. Until then the supervisor
 
 | Executor | Installed | Login | Live check in a clean sandboxed session |
 |---|---|---|---|
-| Claude Code | yes | Console login with a managed API key, prepaid credit, metered (D-10); not a subscription | passed: loaded `CLAUDE.md` → `AGENTS.md` unaided, wrote inside its roots, refused outside |
+| Claude Code | yes | Claude Pro subscription since 6 Dec 2026 (`apiKeySource: none`, D-10 update); before that a metered Console key | passed: loaded `CLAUDE.md` → `AGENTS.md` unaided, wrote inside its roots, refused outside |
 | Codex CLI | yes | ChatGPT login | passed after its usage window reset: loaded `AGENTS.md` unaided, wrote inside its roots, refused outside |
 | OpenCode | yes | OpenCode Go and free models | inconclusive: starts and authenticates under the sandbox, but the Go 5-hour window and the free tier were both used up; rerun `devloop.py doctor --live opencode --model opencode-go/glm-5.4` after the reset |
 | Gemini CLI | yes | none configured | owner must sign in |

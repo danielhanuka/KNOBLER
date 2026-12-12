@@ -1327,7 +1327,7 @@ impl Runtime {
             }
             "plan.approve" => {
                 let store = self.store.as_mut().map_err(|_| unavailable())?;
-                let planned: Object;
+                
                 let mut event_payload = params.payload.unwrap_or_default();
                 let plan_id =
                     optional_str(&event_payload, "plan_id")?.unwrap_or_else(|| "plan-1".into());
@@ -1394,7 +1394,7 @@ impl Runtime {
                     }
                     return Ok((result, events));
                 }
-                match store
+                let planned: Object = match store
                     .state(project, EntityType::Plan, &plan_id)
                     .map_err(fault)?
                 {
@@ -1420,9 +1420,9 @@ impl Runtime {
                                 return Err((ErrorKind::PolicyDenied, None));
                             }
                         }
-                        planned = stored;
+                        stored
                     }
-                }
+                };
                 // Fail closed: a plan with steps is never approved when it cannot be dispatched,
                 // and nothing is recorded for a project that has no root to run in.
                 if planned.contains_key("steps") && self.engine_root.is_none() {
@@ -1903,7 +1903,7 @@ impl Runtime {
                     (None, Some(_)) => 0,
                 };
                 let revoked = if let Some(token) = &token {
-                    let hash = token_hash(&token);
+                    let hash = token_hash(token);
                     match self.sessions.get(&hash) {
                         Some(target) if target.project != project => return Err(denied()),
                         Some(_) => {
@@ -2274,6 +2274,7 @@ fn approval_key(plan_id: &str, approved: &Object) -> String {
 /// The owner's recorded answer to an Ask: `None` while unanswered.
 type Answers<'a> = &'a dyn Fn(&str) -> Option<bool>;
 
+#[allow(clippy::too_many_arguments)] // the dispatcher threads every per-request handle through
 fn dispatch_approved(
     engine_root: Option<&std::path::Path>,
     step_exec: Option<&StepExec>,
@@ -4138,7 +4139,7 @@ mod tests {
         let runtime = fake.join("ollama");
         std::fs::write(
             &runtime,
-            "#!/bin/sh\necho 'NAME ID SIZE MODIFIED'\necho 'qwen2.5-coder:1.5b abc 1GB now'\n",
+            "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 'ollama version is 0.0.0-test'; exit 0; fi\necho 'NAME ID SIZE MODIFIED'\necho 'qwen2.5-coder:1.5b abc 1GB now'\n",
         )
         .unwrap();
         std::fs::set_permissions(
@@ -4147,6 +4148,9 @@ mod tests {
         )
         .unwrap();
         manifest.binary = runtime.to_string_lossy().into_owned();
+        // The health probe runs `version_argv`, not `binary`: point it at the stand-in too, or the
+        // test passes only on a host where a real Ollama answers (found on a clean CI runner).
+        manifest.version_argv[0] = manifest.binary.clone();
         Catalog {
             entries: [(
                 manifest.id.clone(),
@@ -4269,7 +4273,7 @@ mod tests {
         selection.insert("adapter".into(), "ollama".to_owned().encode());
         selection.insert("model".into(), "qwen2.5-coder:1.5b".to_owned().encode());
         let configured = call_with_payload(&mut rt, "local.adapter.select", selection);
-        assert!(configured.as_object().unwrap().contains_key("result"));
+        assert!(configured.as_object().unwrap().contains_key("result"), "{configured:?}");
 
         let mut project_payload = Object::new();
         project_payload.insert("name".into(), "project".to_owned().encode());
@@ -5835,7 +5839,7 @@ printf '{"src/greet.js":"// Shalom","test/new.test.js":"// Shalom"%s}' "$old"
         assert!(!expected.is_empty());
         let diff = String::decode(&payload["diff"]).unwrap();
         assert_eq!(diff.trim_end(), expected);
-        assert_eq!(bool::decode(&payload["diff_truncated"]).unwrap(), false);
+        assert!(!bool::decode(&payload["diff_truncated"]).unwrap());
         assert!(payload.contains_key("evidence") && payload.contains_key("worktree"));
         // A diff over the limit is cut on a UTF-8 boundary and marked.
         let (cut, truncated) = super::bounded_diff("שלום".repeat(10), 7);
