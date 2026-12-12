@@ -289,7 +289,7 @@ test("unauthorized subscribe and snapshot_required against kcp-mock", async () =
       ws.send(JSON.stringify(command));
       for (;;) {
         const [event] = await once(ws, "message");
-        const payload = typeof event === "string" ? event : event.data;
+        const payload = Buffer.isBuffer(event) ? event.toString("utf8") : (typeof event === "string" ? event : event.data);
         const text = typeof payload === "string" ? payload : await payload.text();
         const msg = JSON.parse(text);
         if (msg.jsonrpc) return msg;

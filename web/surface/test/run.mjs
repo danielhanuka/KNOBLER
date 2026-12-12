@@ -302,7 +302,7 @@ const remote = [...new Set(built.html.match(/\b(?:https?|wss?):\/\/[^"'\\\s<>]+/
 assert.deepEqual(remote, ["http://www.w3.org/2000/svg"], "offline bundle has no remote URL");
 assert.equal(built.css, parts.css);
 
-const moduleFile = join(tmpdir(), `knobler-surface-module-${process.pid}.js`);
+const moduleFile = join(tmpdir(), `knobler-surface-module-${process.pid}.mjs`);
 await writeFile(moduleFile, built.moduleSource);
 const webModule = await import(pathToFileURL(moduleFile).href);
 assert.equal(typeof webModule.mount, "function");

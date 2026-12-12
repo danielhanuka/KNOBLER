@@ -339,6 +339,16 @@ mod tests {
         panic!("never saw {needle:?}");
     }
 
+    fn wait_for_count(m: &Manager, id: &str, needle: &str, count: usize) {
+        for _ in 0..200 {
+            if m.read(id, 0, 1 << 20).unwrap().text.matches(needle).count() >= count {
+                return;
+            }
+            thread::sleep(Duration::from_millis(25));
+        }
+        panic!("never saw {needle:?} {count} times");
+    }
+
     #[test]
     fn runs_a_command_and_keeps_scrollback_after_exit() {
         if skip_tests() {
@@ -382,7 +392,9 @@ mod tests {
             .unwrap();
         m.resize(&id, 40, 100).unwrap();
         m.write(&id, "שלום\n".as_bytes()).unwrap();
-        wait_for(&m, &id, "שלום");
+        // The terminal echoes the line and `cat` prints it again, possibly in separate reads and possibly
+        // after a later echo. Wait for both copies before taking the offset, so the second read is all new.
+        wait_for_count(&m, &id, "שלום", 2);
         let first = m.read(&id, 0, 1 << 20).unwrap();
         m.write(&id, b"two\n").unwrap();
         wait_for(&m, &id, "two");

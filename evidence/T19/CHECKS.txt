@@ -1,0 +1,43 @@
+$ sh scripts/ci.sh --fast
+exit 0
+5ms)
+✔ a non-repository path gets a Hebrew error (73.640334ms)
+✔ an existing project is refused for a non-repository or different path (1.414958ms)
+✔ a non-repository path gets a Hebrew error and nothing is opened (2.207709ms)
+✔ empty and relative paths are refused locally in Hebrew (0.123208ms)
+✔ a project already opened from the Mac app is read, with the same id and revision (0.256542ms)
+✔ other daemon failures are reported as unavailable, not as a bad path (0.132833ms)
+✔ the plan revision is shown beside the task (0.51725ms)
+✔ only project.* commands may name another project (6.389583ms)
+✔ skeleton (0.340833ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3088.898042
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (2.927125ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.3885ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.562125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.546958
+ci: ok   web test (4s)
+ci: SKIP apps/mac (SwiftPM atomic writes blocked inside nested Seatbelt sandbox)
+114 tasks (95 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (2s)
+ci: ok   libintl scan selftest (1s)
+ci: PASS in 128s (--fast)
+fatal: path 'test/new.test.js' does not exist in 'knobler/integration'
+
+
+CHECKS: PASS

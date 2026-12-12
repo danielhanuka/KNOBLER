@@ -95,6 +95,17 @@ public struct ActivityProjection: Equatable, Sendable {
     public private(set) var lastRev: Revision = 0
     public private(set) var projectID: ProjectId?
 
+    private var plannedSteps: [String: Set<String>] = [:]
+    private var proposalSeqs: [String: SequenceNumber] = [:]
+    private var latestPlanID: String?
+    private var controlTargets: [String: ControlTarget] = [:]
+
+    private struct ControlTarget: Equatable, Sendable {
+        let planID: String
+        let proposalSeq: SequenceNumber
+        let eventSeq: SequenceNumber
+    }
+
     public init() {}
 
     public init(journal: [Event]) {
@@ -102,6 +113,43 @@ public struct ActivityProjection: Equatable, Sendable {
         for event in journal.sorted(by: { $0.seq < $1.seq }) where seen.insert(event.seq).inserted {
             apply(event)
         }
+        foldControlRuns()
+    }
+
+    /// The daemon's attempt entity controls execution while plan steps carry the progress.
+    /// Once both exist, display the plan row. Bind control events to the proposal that was
+    /// current at the time so a late fold cannot stop or complete the next revision.
+    private mutating func foldControlRuns() {
+        let withSteps = Set(steps.map(\.runID))
+        let control = runs.filter { handle in
+            guard !withSteps.contains(handle.id), handle.parentRunID == nil, handle.rewinds.isEmpty else {
+                return false
+            }
+            if let target = controlTargets[handle.id] {
+                return withSteps.contains(target.planID)
+            }
+            // The default attempt can be started before the project's first proposal.
+            return handle.id == "run-1" && withSteps.contains { proposalSeqs[$0] != nil }
+        }.sorted { (controlTargets[$0.id]?.eventSeq ?? 0) < (controlTargets[$1.id]?.eventSeq ?? 0) }
+        for handle in control {
+            guard let target = controlTargets[handle.id],
+                  proposalSeqs[target.planID] == target.proposalSeq,
+                  let index = runs.firstIndex(where: { $0.id == target.planID }) else { continue }
+            switch handle.state {
+            case "done", "failed":
+                if target.eventSeq >= runs[index].startedSeq {
+                    runs[index].state = handle.state
+                }
+            case "stopped" where runs[index].state == "running":
+                runs[index].state = "stopped"
+            case "running" where runs[index].state == "stopped":
+                runs[index].state = "running"
+            default:
+                break
+            }
+        }
+        let folded = Set(control.map(\.id))
+        runs.removeAll { folded.contains($0.id) }
     }
 
     // MARK: Views of the single step list
@@ -169,9 +217,16 @@ public struct ActivityProjection: Equatable, Sendable {
         projectID = projectID ?? event.project_id
         let p = event.payload ?? [:]
         switch event.kind {
-        case "run.started":
-            let runID = p["run"]?.stringValue ?? event.entity
-            upsertRun(runID, event: event, payload: p)
+        case "plan.proposed":
+            latestPlanID = event.entity
+            proposalSeqs[event.entity] = event.seq
+            if let index = runs.firstIndex(where: { $0.id == event.entity }),
+               runs[index].state == "running" || runs[index].state == "stopped" {
+                runs[index].state = "superseded"
+            }
+            plannedSteps[event.entity] = Set(p["steps"]?.arrayValue?.compactMap {
+                $0.objectValue?["id"]?.stringValue
+            } ?? [])
         case "run.forked":
             let runID = p["run"]?.stringValue ?? event.entity
             upsertRun(runID, event: event, payload: p)
@@ -221,10 +276,33 @@ public struct ActivityProjection: Equatable, Sendable {
             if let index = runs.firstIndex(where: { $0.id == runID }) {
                 runs[index].rewinds.append(rewind)
             }
-        case "run.stopped", "run.finished", "run.failed":
+        case "run.started", "run.stopped", "run.resumed", "run.finished", "run.completed", "run.failed":
             let runID = p["run"]?.stringValue ?? event.entity
-            if let index = runs.firstIndex(where: { $0.id == runID }) {
-                runs[index].state = p["state"]?.stringValue ?? (event.kind == "run.failed" ? "failed" : "stopped")
+            let previousTarget = controlTargets[runID]
+            let planID = p["plan_id"]?.stringValue ?? latestPlanID
+            let proposalSeq = planID.flatMap { proposalSeqs[$0] }
+            let fallback: String
+            switch event.kind {
+            case "run.started", "run.resumed": fallback = "running"
+            case "run.failed": fallback = "failed"
+            case "run.finished", "run.completed": fallback = "done"
+            default: fallback = "stopped"
+            }
+            if event.kind == "run.stopped" || event.kind == "run.resumed",
+               previousTarget?.proposalSeq == proposalSeq,
+               let priorState = runs.first(where: { $0.id == runID })?.state,
+               priorState == "done" || priorState == "failed" {
+                break
+            }
+            var status = p
+            status["state"] = p["state"] ?? .string(fallback)
+            upsertRun(runID, event: event, payload: status)
+            if (fallback == "done" || fallback == "failed"), p["plan_id"] == nil,
+               let previousTarget {
+                controlTargets[runID] = ControlTarget(planID: previousTarget.planID,
+                                                      proposalSeq: previousTarget.proposalSeq, eventSeq: event.seq)
+            } else if let planID, let proposalSeq, runID != planID {
+                controlTargets[runID] = ControlTarget(planID: planID, proposalSeq: proposalSeq, eventSeq: event.seq)
             }
         case "step.started":
             upsertStep(event, payload: p, lane: .running)
@@ -294,19 +372,25 @@ public struct ActivityProjection: Equatable, Sendable {
     }
 
     private mutating func upsertStep(_ event: Event, payload p: JSONObject, lane: ActivityLane) {
-        let runID = p["run"]?.stringValue
+        let runID = p["run"]?.stringValue ?? p["plan_id"]?.stringValue
             ?? runs.last?.id ?? event.entity
         let worker = p["worker"]?.stringValue
         let stepID = p["step"]?.stringValue ?? (worker.map { "\(event.entity)/\($0)" } ?? event.entity)
         let key = "\(runID)/\(stepID)"
+        let proposalSeq = proposalSeqs[runID] ?? 0
         if runs.first(where: { $0.id == runID }) == nil {
             runs.append(ActivityRun(id: runID, taskID: p["task"]?.stringValue ?? runID, state: "running",
                                     parentRunID: nil, forkedFromStep: nil, startedSeq: event.seq, rewinds: []))
+        } else if let index = runs.firstIndex(where: { $0.id == runID && $0.startedSeq < proposalSeq }) {
+            guard lane == .running || lane == .queued else { return }
+            runs[index].startedSeq = event.seq
+            runs[index].state = "running"
         }
         let deps = p["deps"]?.arrayValue?.compactMap(\.stringValue)
         let tokens = p["tokens"]?.intValue
         let share = p["quota_share"]?.doubleValue
-        if let index = steps.firstIndex(where: { $0.key == key }) {
+        let existing = steps.firstIndex(where: { $0.key == key })
+        if let index = existing, steps[index].startedSeq >= proposalSeq {
             // A later step event is the new lane, including after rewind or an inherited fork snapshot.
             steps[index].lane = lane
             steps[index].preRewindLane = nil
@@ -329,6 +413,7 @@ public struct ActivityProjection: Equatable, Sendable {
             }
             if lane == .done || lane == .failed { steps[index].finishedAt = event.at }
         } else {
+            if let index = existing { steps.remove(at: index) }
             steps.append(ActivityStep(
                 key: key, runID: runID, stepID: stepID, taskID: p["task"]?.stringValue ?? runID,
                 title: p["title"]?.stringValue ?? worker ?? stepID,
@@ -339,6 +424,19 @@ public struct ActivityProjection: Equatable, Sendable {
                 durationMs: p["duration_ms"]?.intValue, tokens: tokens ?? 0, quotaShare: share ?? 0,
                 rework: p["rework"]?.intValue ?? 0, treeHash: p["tree_hash"]?.stringValue,
                 approvalID: nil, inherited: false))
+        }
+        if let expected = plannedSteps[runID], !expected.isEmpty,
+           let index = runs.firstIndex(where: { $0.id == runID && $0.state != "stopped" }) {
+            let planSteps = steps.filter {
+                $0.runID == runID && $0.startedSeq >= proposalSeq && expected.contains($0.stepID)
+            }
+            if planSteps.contains(where: { $0.lane == .failed }) {
+                runs[index].state = "failed"
+            } else if Set(planSteps.filter { $0.lane == .done }.map(\.stepID)) == expected {
+                runs[index].state = "done"
+            } else {
+                runs[index].state = "running"
+            }
         }
     }
 }

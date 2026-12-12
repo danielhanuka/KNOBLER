@@ -6,18 +6,40 @@ import KnoblerKit
 @MainActor
 public struct PhoneRootView: View {
     @ObservedObject private var runtime: PhoneRuntime
-    @ObservedObject private var controller: ManagerController
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var network = PhoneNetworkMonitor()
 
     public init(runtime: PhoneRuntime) {
         self.runtime = runtime
-        self.controller = runtime.controller
     }
 
     public var body: some View {
+        PhoneTabs(runtime: runtime, controller: runtime.controller)
+            .environment(\.layoutDirection, .rightToLeft)
+            .environment(\.locale, Locale(identifier: "he"))
+            .task {
+                network.start { await runtime.networkPathReturned() }
+                await runtime.connectIfConfigured()
+            }
+            // After a lock or suspension the connection is gone: come back without a tap.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Task { await runtime.sceneBecameActive() } }
+            }
+    }
+}
+
+/// Observes the current controller, which a new pairing replaces.
+@MainActor
+struct PhoneTabs: View {
+    @ObservedObject var runtime: PhoneRuntime
+    @ObservedObject var controller: ManagerController
+
+    var body: some View {
         TabView(selection: $runtime.selectedTab) {
             NavigationStack {
-                PhonePlanView(controller: controller)
+                PhonePlanView(controller: controller, isPaired: runtime.pairedMac != nil)
                     .navigationTitle(PhoneCopy.tabPlan)
+                    .phoneNavigationBar()
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 PhoneStopBar(controller: controller)
@@ -28,6 +50,7 @@ public struct PhoneRootView: View {
             NavigationStack {
                 PhoneDiffView(controller: controller)
                     .navigationTitle(PhoneCopy.tabDiff)
+                    .phoneNavigationBar()
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 PhoneStopBar(controller: controller)
@@ -38,16 +61,23 @@ public struct PhoneRootView: View {
             NavigationStack {
                 PhoneStatusView(runtime: runtime, controller: controller)
                     .navigationTitle(PhoneCopy.tabStatus)
+                    .phoneNavigationBar()
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 PhoneStopBar(controller: controller)
             }
             .tabItem { Label(PhoneCopy.tabStatus, systemImage: "waveform.path.ecg") }
             .tag(PhoneTab.status)
+
+            // The terminal reads daemon PTYs over the paired channel, so it exists only while paired.
+            if runtime.showsTerminal {
+                NavigationStack {
+                    PhoneTerminalTab(runtime: runtime, isConnected: controller.isConnected)
+                }
+                .tabItem { Label(TerminalCopy.title, systemImage: "terminal") }
+                .tag(PhoneTab.terminal)
+            }
         }
-        .environment(\.layoutDirection, .rightToLeft)
-        .environment(\.locale, Locale(identifier: "he"))
-        .task { await runtime.connectIfConfigured() }
     }
 }
 
@@ -79,6 +109,8 @@ struct PhoneStopBar: View {
 @MainActor
 struct PhonePlanView: View {
     @ObservedObject var controller: ManagerController
+    /// A paired phone may approve, reject and stop. Proposing and starting stay on the Mac.
+    let isPaired: Bool
     @State private var confirmingApproval = false
 
     var body: some View {
@@ -107,10 +139,12 @@ struct PhonePlanView: View {
             }
 
             Section {
-                Button(HebrewCatalog.UI.proposePlan) {
-                    Task { try? await controller.perform(.proposePlan) }
+                if !isPaired {
+                    Button(HebrewCatalog.UI.proposePlan) {
+                        Task { try? await controller.perform(.proposePlan) }
+                    }
+                    .disabled(!screen.canPropose)
                 }
-                .disabled(!screen.canPropose)
 
                 Button {
                     confirmingApproval = true
@@ -127,12 +161,14 @@ struct PhonePlanView: View {
                 }
                 .disabled(!screen.canReject)
 
-                Button {
-                    Task { try? await controller.perform(.startRun) }
-                } label: {
-                    Label(HebrewCatalog.UI.startRun, systemImage: "play.fill")
+                if !isPaired {
+                    Button {
+                        Task { try? await controller.perform(.startRun) }
+                    } label: {
+                        Label(HebrewCatalog.UI.startRun, systemImage: "play.fill")
+                    }
+                    .disabled(!screen.canStart)
                 }
-                .disabled(!screen.canStart)
             }
         }
         .confirmationDialog(PhoneCopy.approveConfirmTitle, isPresented: $confirmingApproval, titleVisibility: .visible) {
@@ -208,7 +244,7 @@ struct PhoneStatusView: View {
                         .frame(width: 8, height: 8)
                     Text(screen.isConnected ? HebrewCatalog.UI.connected : HebrewCatalog.UI.disconnected)
                 }
-                if runtime.configuration.endpoint == nil {
+                if runtime.configuration.endpoint == nil && runtime.pairedMac == nil {
                     Text(PhoneCopy.notConfigured).foregroundStyle(.secondary)
                     Text(PhoneCopy.connectHint).font(.footnote).foregroundStyle(.secondary)
                 } else if !screen.isConnected {
@@ -219,6 +255,8 @@ struct PhoneStatusView: View {
                 LabeledContent(HebrewCatalog.UI.revisionLabel) { Text("\(screen.revision)").monospacedDigit() }
                 LabeledContent(HebrewCatalog.UI.sequenceLabel) { Text("\(screen.sequence)").monospacedDigit() }
             }
+
+            PhonePairingSection(runtime: runtime)
 
             Section(HebrewCatalog.UI.project) {
                 Text(screen.projectName ?? HebrewCatalog.UI.noProjectSelected)
@@ -248,5 +286,18 @@ struct PhoneStatusView: View {
                 }
             }
         }
+    }
+}
+
+extension View {
+    /// Inline title with an opaque bar. A large title in the RTL list scrolled under the status bar clock (T19 device run).
+    @ViewBuilder
+    func phoneNavigationBar() -> some View {
+        #if os(iOS)
+        self.navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.visible, for: .navigationBar)
+        #else
+        self
+        #endif
     }
 }

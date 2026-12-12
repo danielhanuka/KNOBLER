@@ -1,0 +1,66 @@
+$ cargo test -p kn --test phone events_caused_by_a_phone -- --nocapture
+running 1 test
+{"at":"2026-12-10T14:01:54.410282Z","causation_op_id":"64043c043f7331ace4b746b0313577ea71d81816547b5ee9b1431f6eb6fd6e04","entity":"phone-p","kind":"project.created","payload":{"name":"phone"},"prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","project_id":"phone-p","rev":1,"seq":1}
+{"at":"2026-12-10T14:01:54.412645Z","causation_op_id":"f2948999052ed80262828186bef160ee54aeda720e49d02f50582625321a87d1","entity":"plan-phone","kind":"plan.proposed","payload":{"plan_id":"plan-phone","state":"proposed"},"prev_hash":"9763f3c9f98c0e82893de485adfe538f8ba3da5d93769e0dc424be3f5c0daed2","project_id":"phone-p","rev":1,"seq":2}
+{"at":"2026-12-10T14:01:54.416211Z","causation_op_id":"19180e4f6da2fc6659c6e0b2d4f87311dd225ed147bed7a833b8637c45ed4b24","entity":"plan-mac","kind":"plan.proposed","payload":{"plan_id":"plan-mac","state":"proposed"},"prev_hash":"a11230fa0b15da0b4bae5112d880bde29b9b41f71cc8a2d3e217500a67ada496","project_id":"phone-p","rev":1,"seq":3}
+{"at":"1796911314","causation_op_id":"device.pair/391e6aced8d30f3b0ab8b1bab3afe986d4ba7c91aeef2357d3afc1e32f0e58a4","entity":"iphone-prov","kind":"device.pair","prev_hash":"8f86ebb6c911d75aed46744c17078a8d9a202b3cc65b7a68386478ff659f7bb3","project_id":"phone-p","rev":1,"seq":4}
+{"at":"1796911314","causation_op_id":"device.msg/6723cff803d9e1d0c92d6525f36a2d676988848b09c2599fe794dd64c9342ca9","entity":"iphone-prov","kind":"device.cursor","prev_hash":"b71fee88340583e843cbb2d4611fbe942aea9645327bc4ef834df390c1479f02","project_id":"phone-p","rev":2,"seq":5}
+{"at":"2026-12-10T14:01:54.606171Z","causation_op_id":"approve-phone","entity":"plan-phone","kind":"plan.approved","payload":{"approved_at":1796911314,"approved_rev":1,"device_id":"iphone-prov","dispatch_id":"dispatch-21b03704ab784843","expires_at":1796914914,"plan_id":"plan-phone","state":"approved"},"prev_hash":"8df3bd94424f1d1f92181d3555d4d5ebf1c4f81504cb2c30f62a52d2cb477d1a","project_id":"phone-p","rev":2,"seq":6}
+{"at":"2026-12-10T14:01:54.609581Z","causation_op_id":"43d846e51bc730b01ef9484e678e60fefc8201a1714762572f23280dd77c37ca","entity":"plan-mac","kind":"plan.approved","payload":{"approved_at":1796911314,"approved_rev":1,"dispatch_id":"dispatch-763d13f210d12bc7","expires_at":1796914914,"plan_id":"plan-mac","state":"approved"},"prev_hash":"e5f6ea9662d5e695daa8d0b944cbe798118bf08ce91f5420d1a440f1aee10ff2","project_id":"phone-p","rev":2,"seq":7}
+{"at":"1796911314","causation_op_id":"device.msg/d129c831136a147dadf7aa621b8e8fbf97b79796aa98122d2eba951ede1c01f1","entity":"iphone-prov","kind":"device.cursor","prev_hash":"e1e7871ffe2e8abbb4bf913a3f296c1bcf24cafee4a5fba5bcaca85c521e6009","project_id":"phone-p","rev":3,"seq":8}
+{"at":"2026-12-10T14:01:54.617329Z","causation_op_id":"stop-phone","entity":"run-phone","kind":"run.stopped","payload":{"device_id":"iphone-prov","may_still_be_running":[],"run_id":"run-phone","scope":"project","state":"stopped","stopped_projects":["phone-p"],"work_preserved":true},"prev_hash":"73fb24cceb3ef487310ea4d7626aeb0e2380993edbfecc493307ea4ab62cd36a","project_id":"phone-p","rev":1,"seq":9}
+{"at":"2026-12-10T14:01:54.620603Z","causation_op_id":"1ce3afc06d1b59e87c81c7fb2db3a12ea1b15c983f48bba94a2da4faf14b58a8","entity":"run-mac","kind":"run.stopped","payload":{"may_still_be_running":[],"run_id":"run-mac","scope":"project","state":"stopped","stopped_projects":["phone-p"],"work_preserved":true},"prev_hash":"65ee14e45fe92e66807c9d4d9b147e71bd8324f1c64fe9f1c025422a24537669","project_id":"phone-p","rev":1,"seq":10}
+test events_caused_by_a_phone_carry_its_device_id_and_local_ones_none ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.68s
+$ cargo test -p kn --test phone an_interface_form_listener_on_lo0 -- --nocapture
+running 1 test
+✓ האזנה לטלפון: מאזין ב־⁨127.0.0.1:59827⁩ בממשק ⁨lo0⁩ (רשת מקומית מאושרת).
+test an_interface_form_listener_on_lo0_accepts_a_pairing ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.26s
+$ cargo test -p knoblerd --lib the_listener_follows_the_interface
+running 1 test
+test tests::the_listener_follows_the_interface_when_the_mac_moves ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+$ cargo test -p knoblerd --lib the_captured_path_drops
+running 1 test
+test tests::the_captured_path_drops_session_only_directories_and_duplicates ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+$ cargo test -p knoblerd --lib login_shell_path_keeps
+running 1 test
+test tests::login_shell_path_keeps_only_existing_absolute_directories ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.24s
+$ cargo test -p kn --test service_lan an_approved_address_that_is_not_up_yet -- --nocapture
+running 1 test
+הכתובת ⁨10.254.253.252:4000⁩ אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.
+✓ תיקיית הנתונים: ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T122/.tmp74w3Xd/root⁩ פרטית (0700).
+✓ שקע (socket): ⁨~/Developer/KNOBLER/.knobler-dev/tmp/T122/.tmp74w3Xd/root/daemon.sock⁩ בהרשאות 0600.
+✓ שירות (knoblerd): פועל, תהליך ⁨2975⁩.
+✓ שלמות המאגר: שרשרת הגיבוב של היומן (journal) תקינה.
+! מתאם (adapter): מצב המתאמים מה־manifests מוצג בהמשך.
+✗ האזנה לטלפון: ההאזנה ⁨10.254.253.252:4000⁩ מוגדרת אך אינה פעילה (הכתובת אינה קיימת כעת באף ממשק), ולכן הטלפון לא יתחבר. הצעד הבא: חברו את ה־Mac לרשת, או התקינו מחדש עם שם ממשק שעוקב אחרי הכתובת: ⁨kn service install --lan en0:PORT⁩.
+! מתאם (adapter): ⁨codex⁩ אינו מוצע לבחירה; מצב ⁨unverified⁩ ⁨codex-cli 0.174.0⁩ ⁨adapter verification or authentication is incomplete⁩. נתיב: ⁨/opt/homebrew/bin/codex⁩.
+✓ מתאם (adapter): ⁨ollama⁩ כשיר לבחירה (⁨ollama version is 0.40.21⁩); ההתחברות תיבדק בעת הפעלת הפעלה. נתיב: ⁨/opt/homebrew/bin/ollama⁩.
+נמצאו תקלות. בצעו את הצעד הבא שליד כל תקלה.
+test an_approved_address_that_is_not_up_yet_keeps_the_service_running_but_doctor_fails ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.22s
+$ cargo test -p kn --test phone
+running 7 tests
+test the_listener_never_binds_a_non_approved_address ... ok
+test pairing_is_refused_without_a_listener_or_an_announced_key ... ok
+test an_unannounced_phone_cannot_complete_tls_pairing ... ok
+test an_interface_form_listener_on_lo0_accepts_a_pairing ... ok
+test two_devices_approving_one_revision_yield_one_dispatch ... ok
+test events_caused_by_a_phone_carry_its_device_id_and_local_ones_none ... ok
+test phone_pairs_reads_approves_stops_and_is_cut_off_by_revoke ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+$ cargo test -p kn --test service_lan
+running 7 tests
+הכתובת ⁨10.254.253.252:4000⁩ אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.
+test install_refuses_addresses_that_may_not_listen_and_changes_nothing ... ok
+test plist_subcommand_prints_the_lan_arguments ... ok
+test an_approved_address_that_is_not_up_yet_keeps_the_service_running_but_doctor_fails ... ok
+test install_replaces_a_hand_started_daemon ... ok
+test without_lan_nothing_listens_beyond_loopback ... ok
+test a_real_private_interface_address_is_reported_with_its_interface ... ok
+test install_with_lan_writes_the_argument_reloads_and_doctor_names_the_listener ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s

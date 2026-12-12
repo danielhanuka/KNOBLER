@@ -35,10 +35,15 @@ const CREDENTIAL_PATH_SEGMENTS: &[&[&str]] = &[
     &[".cursor"],
     &[".config", "cursor"],
     &[".config", "opencode"],
+    &[".config", "git", "credentials"],
     &[".local", "share", "opencode", "auth.json"],
     &["library", "keychains"],
     &["library", "application support", "antigravity"],
     &[".ssh"],
+    &[".aws"],
+    &[".docker", "config.json"],
+    &[".gnupg"],
+    &[".kube"],
 ];
 
 /// Standalone credential and SSH private-key filenames refused anywhere on disk.
@@ -50,6 +55,9 @@ const CREDENTIAL_FILENAMES: &[&str] = &[
     "google_accounts.json",
     ".netrc",
     "_netrc",
+    ".npmrc",
+    ".pypirc",
+    ".git-credentials",
     "id_rsa",
     "id_ed25519",
     "id_ecdsa",
@@ -236,10 +244,7 @@ fn parse_host(raw: &str) -> Result<String, String> {
 }
 
 fn is_loopback_host(host: &str) -> bool {
-    host == "localhost"
-        || host
-            .parse::<IpAddr>()
-            .is_ok_and(|ip| ip.is_loopback())
+    host == "localhost" || host.parse::<IpAddr>().is_ok_and(|ip| ip.is_loopback())
 }
 
 pub fn is_loopback(host: &str) -> bool {
@@ -370,7 +375,10 @@ fn resolve_symlinks(path: &Path) -> Result<PathBuf, String> {
                 {
                     hops += 1;
                     if hops > MAX_SYMLINK_HOPS {
-                        return Err(format!("refusing path with symlink loop: {}", path.display()));
+                        return Err(format!(
+                            "refusing path with symlink loop: {}",
+                            path.display()
+                        ));
                     }
                     let target = std::fs::read_link(&cur).map_err(|e| {
                         format!("refusing unreadable symlink {}: {e}", path.display())
@@ -430,14 +438,127 @@ fn matches_credential_components(comps: &[String]) -> bool {
         })
 }
 
-pub fn deny_credential_path(path: &Path) -> Result<(), String> {
+#[cfg(unix)]
+fn file_identity(path: &Path) -> Option<(u64, u64, u64)> {
+    use std::os::unix::fs::MetadataExt;
+    let meta = std::fs::metadata(path).ok()?;
+    if !meta.is_file() {
+        return None;
+    }
+    Some((meta.dev(), meta.ino(), meta.nlink()))
+}
+
+#[cfg(unix)]
+fn hardlink_matches_home_credential(
+    target_dev: u64,
+    target_ino: u64,
+    home: &Path,
+    extra_roots: &[PathBuf],
+) -> bool {
+    let mut roots: Vec<PathBuf> = CREDENTIAL_PATH_SEGMENTS
+        .iter()
+        .map(|segs| {
+            let mut p = home.to_path_buf();
+            for s in *segs {
+                p.push(s);
+            }
+            p
+        })
+        .collect();
+    for name in CREDENTIAL_FILENAMES {
+        roots.push(home.join(name));
+    }
+    roots.extend(extra_roots.iter().cloned());
+
+    // Roots are followed through one symlink (a credential store kept elsewhere
+    // and linked into $HOME); entries below them are not. The walk is bounded,
+    // and running out of budget fails closed: an unproven file is refused.
+    const BUDGET: usize = 2048;
+    let mut stack: Vec<(PathBuf, bool)> = roots.into_iter().map(|p| (p, true)).collect();
+    let mut visited = 0usize;
+    while let Some((entry, is_root)) = stack.pop() {
+        if visited >= BUDGET {
+            return true;
+        }
+        let meta = if is_root {
+            std::fs::metadata(&entry)
+        } else {
+            std::fs::symlink_metadata(&entry)
+        };
+        let Ok(meta) = meta else {
+            continue;
+        };
+        visited += 1;
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_file() {
+            use std::os::unix::fs::MetadataExt;
+            if meta.dev() == target_dev && meta.ino() == target_ino {
+                return true;
+            }
+        } else if meta.is_dir()
+            && let Ok(rd) = std::fs::read_dir(&entry)
+        {
+            for item in rd.flatten() {
+                if visited + stack.len() > BUDGET {
+                    return true;
+                }
+                stack.push((item.path(), false));
+            }
+        }
+    }
+    false
+}
+
+fn check_hardlink_against_credentials(path: &Path, extra_roots: &[PathBuf]) -> Result<(), String> {
+    #[cfg(unix)]
+    {
+        if let Some((dev, ino, nlink)) = file_identity(path)
+            && nlink > 1
+            && let Some(home) = std::env::var_os("HOME").map(PathBuf::from)
+            && hardlink_matches_home_credential(dev, ino, &home, extra_roots)
+        {
+            return Err(format!(
+                "refusing hardlink to credential path: {}",
+                path.display()
+            ));
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = (path, extra_roots);
+    Ok(())
+}
+
+/// Checks `path` against known credential paths and hardlinks to credentials under `home`.
+pub fn deny_credential_path_in_home(path: &Path, home: Option<&Path>) -> Result<(), String> {
     for candidate in candidate_paths(path)? {
         let comps = lowercase_components(&candidate);
         if matches_credential_components(&comps) {
             return Err(format!("refusing credential path: {}", path.display()));
         }
     }
+    #[cfg(unix)]
+    {
+        if let Some((dev, ino, nlink)) = file_identity(path)
+            && nlink > 1
+            && let Some(home) = home
+            && hardlink_matches_home_credential(dev, ino, home, &[])
+        {
+            return Err(format!(
+                "refusing hardlink to credential path: {}",
+                path.display()
+            ));
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = home;
     Ok(())
+}
+
+pub fn deny_credential_path(path: &Path) -> Result<(), String> {
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    deny_credential_path_in_home(path, home.as_deref())
 }
 
 pub fn deny_declared_credential(path: &Path, manifests: &[Manifest]) -> Result<(), String> {
@@ -467,6 +588,20 @@ pub fn deny_declared_credential(path: &Path, manifests: &[Manifest]) -> Result<(
                 ));
             }
         }
+    }
+    if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+        let extra: Vec<PathBuf> = manifests
+            .iter()
+            .flat_map(|m| m.credential_paths.iter())
+            .map(|c| {
+                if let Some(rest) = c.strip_prefix("~/") {
+                    home.join(rest)
+                } else {
+                    PathBuf::from(c)
+                }
+            })
+            .collect();
+        check_hardlink_against_credentials(path, &extra)?;
     }
     Ok(())
 }

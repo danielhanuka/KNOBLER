@@ -1,0 +1,6 @@
+A same-actions JSON equal: true
+  mac   {"completedExercises":["git-readme"],"depth":"advanced","explainedEventIDs":["e1","e2","e3"],"learningEnabled":true,"states":{"build":{"boxIndex":1,"nextReview":2172830,"score":1},"git":{"boxIndex":1,"nextReview":2172830,"score":2},"security":{"boxIndex":0,"nextReview":2086420,"score":0},"shell":{"boxIndex":0,"nextReview":2086430,"score":0}},"version":1}
+  files byte-equal: true
+B mac reads phone file equal: true status: nil
+  reviewDue mac==phone: true []
+C after lost-response retry git score: 2 (single apply would be 1 )

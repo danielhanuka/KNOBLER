@@ -14,48 +14,9 @@ private final class Recorder: TerminalScreen {
     func feed(_ text: String) { self.text += text }
 }
 
-private final class Daemon {
-    let process = Process()
-    let socket: String
-    let root: URL
-
-    init() throws {
-        root = URL(fileURLWithPath: "/tmp").appendingPathComponent("t53-\(UUID().uuidString.prefix(8))") // unix socket paths are limited to 104 bytes
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        let bin = Daemon.binaryPath()
-        process.executableURL = URL(fileURLWithPath: bin)
-        process.arguments = ["--root", root.appendingPathComponent("home").path, "--port", "0"]
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        try process.run()
-        var line = Data()
-        while let byte = try pipe.fileHandleForReading.read(upToCount: 1), !byte.isEmpty, byte[0] != 10 { line.append(byte) }
-        let object = try JSONSerialization.jsonObject(with: line) as? [String: Any]
-        socket = object?["socket"] as? String ?? ""
-        try FileManager.default.createDirectory(at: root.appendingPathComponent("project"), withIntermediateDirectories: true)
-    }
-
-    static func binaryPath(file: String = #filePath) -> String {
-        if let env = ProcessInfo.processInfo.environment["KNOBLERD"], !env.isEmpty { return env }
-        var repo = URL(fileURLWithPath: file)
-        for _ in 0..<5 { repo.deleteLastPathComponent() }
-        for rel in ["target/debug/knoblerd", "crates/target/debug/knoblerd"] {
-            let path = repo.appendingPathComponent(rel).path
-            if FileManager.default.isExecutableFile(atPath: path) { return path }
-        }
-        return repo.appendingPathComponent("target/debug/knoblerd").path
-    }
-
-    var project: String { root.appendingPathComponent("project").path }
-
+private extension MacTestDaemon {
     @MainActor func model() -> TerminalSessionModel {
         TerminalSessionModel(endpoint: .unixSocket(path: socket), projectId: "p1")
-    }
-
-    deinit {
-        process.terminate()
-        process.waitUntilExit()
-        try? FileManager.default.removeItem(at: root)
     }
 }
 
@@ -78,7 +39,7 @@ private func waitFor(_ recorder: Recorder, _ needle: String, seconds: Double = 1
 struct TerminalPaneTests {
     @Test("a test run executes in a daemon PTY; close and reopen keeps session and scrollback")
     func runInPtyThenCloseAndReopen() async throws {
-        let daemon = try Daemon()
+        let daemon = try MacTestDaemon()
         let first = daemon.model()
         await first.open(root: daemon.project)
         #expect(first.errorText == nil)
@@ -111,7 +72,7 @@ struct TerminalPaneTests {
 
     @Test("Hebrew PTY output survives the daemon and a reopen byte for byte")
     func hebrewThroughDaemon() async throws {
-        let daemon = try Daemon()
+        let daemon = try MacTestDaemon()
         let model = daemon.model()
         await model.open(root: daemon.project)
         await model.newTerminal(argv: ["/bin/sh", "-c", "printf 'כתוב: \\033[32mשלום.txt\\033[0m\\nexit 0\\n'; sleep 30"])

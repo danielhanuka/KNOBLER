@@ -16,11 +16,13 @@ concurrency:
 
 jobs:
   macos:
+    # Public repository only: macOS minutes are free there; the private development repository
+    # is checked locally by `scripts/ci.sh --installed` (spend nothing new, AGENTS.md rule 10).
+    if: github.repository == 'danielhanuka/KNOBLER'
     runs-on: macos-15
     timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      KNOBLER_PROBE_SCRATCH: ${{ runner.temp }}/knobler-probe
     steps:
       # v6.0.1 -> commit, resolved from the upstream tag on 2026-12-09.
       - name: Check out the complete tagged history
@@ -63,5 +65,7 @@ jobs:
       - name: Run all build, test and release gates
         run: |
           set -euo pipefail
+          # The runner context is not available in job-level env; derive the scratch dir here.
+          export KNOBLER_PROBE_SCRATCH="$RUNNER_TEMP/knobler-probe"
           mkdir -p "$KNOBLER_PROBE_SCRATCH"
           bash scripts/ci.sh

@@ -1,0 +1,14 @@
+# Test-only harness: the real T28 verifier (`knobler-policy`) driven over stdin/stdout by the Swift tests.
+# Its own workspace so it never touches the repository workspace or Cargo.lock.
+[package]
+name = "t78-verifier"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+knobler-policy = { path = "../../../crates/knobler-policy" }
+knobler-store = { path = "../../../crates/knobler-store" }
+tempfile = "=3.23.0"

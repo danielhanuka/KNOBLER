@@ -106,6 +106,8 @@ def copy_notices(dist):
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, destination)
     shutil.copytree(ROOT / "packaging/licenses", dist / "packaging/licenses", dirs_exist_ok=True)
+    # docs/THIRD_PARTY_NOTICES.md links to docs/licenses/*: ship those texts beside it.
+    shutil.copytree(ROOT / "docs/licenses", dist / "docs/licenses", dirs_exist_ok=True)
     # Preserve the pre-existing supplemental notice sources as well.
     legacy = dist / "licenses"
     legacy.mkdir(exist_ok=True)

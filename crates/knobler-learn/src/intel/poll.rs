@@ -56,12 +56,17 @@ impl Transport for ScriptedTransport {
     }
 }
 
-/// HTTP/1.1 client for `http://` URLs. HTTPS is left to the caller-supplied
-/// transport so this crate does not add a TLS stack. Redirects are not followed.
+/// HTTP/1.1 + HTTPS client for technology-intelligence polls (T93 F7).
+///
+/// Supports `http://` over std `TcpStream` and `https://` via the system `curl` binary
+/// (without adding a TLS crate dependency). Redirects are never followed, and when
+/// `offline` is set (or `KNOBLER_INTEL_OFFLINE=1`), every network fetch is refused
+/// before opening a socket or spawning a subprocess.
 #[derive(Clone, Debug)]
 pub struct HttpTransport {
     pub timeout: Duration,
     pub max_body: usize,
+    pub offline: bool,
 }
 
 impl Default for HttpTransport {
@@ -69,12 +74,33 @@ impl Default for HttpTransport {
         Self {
             timeout: Duration::from_secs(2),
             max_body: MAX_BODY,
+            offline: false,
         }
+    }
+}
+
+impl HttpTransport {
+    /// Returns a transport that refuses all outbound network requests.
+    pub fn offline() -> Self {
+        Self {
+            offline: true,
+            ..Self::default()
+        }
+    }
+
+    fn is_offline(&self) -> bool {
+        self.offline || std::env::var("KNOBLER_INTEL_OFFLINE").is_ok_and(|v| v == "1")
     }
 }
 
 impl Transport for HttpTransport {
     fn conditional_get(&self, url: &str, etag: Option<&str>) -> Result<PollResponse, IntelError> {
+        if self.is_offline() {
+            return Err(IntelError::Transport {
+                code: "offline",
+                detail: "intel poller is in offline mode".into(),
+            });
+        }
         let target = parse_http_url(url)?;
         if let Some(validator) = etag {
             if validator.bytes().any(|byte| byte < 0x20 || byte == b' ') {
@@ -83,6 +109,9 @@ impl Transport for HttpTransport {
                     detail: "etag contains a control character".into(),
                 });
             }
+        }
+        if target.https {
+            return self.fetch_https_via_curl(url, etag);
         }
         let mut stream =
             TcpStream::connect((target.host.as_str(), target.port)).map_err(|error| {
@@ -109,7 +138,108 @@ impl Transport for HttpTransport {
     }
 }
 
+impl HttpTransport {
+    fn fetch_https_via_curl(
+        &self,
+        url: &str,
+        etag: Option<&str>,
+    ) -> Result<PollResponse, IntelError> {
+        let secs = self.timeout.as_secs().max(1).to_string();
+        let max_bytes = self.max_body.to_string();
+        // `-q` (first) skips ~/.curlrc and the empty environment drops proxy
+        // variables, so no user config can turn off TLS checks or reroute the
+        // fetch. curl decodes chunked bodies itself: the status and validator
+        // come from --write-out on stderr, never from parsing raw headers, so a
+        // proxy CONNECT preamble or a 100 block cannot be mistaken for the
+        // origin response.
+        let mut cmd = std::process::Command::new("/usr/bin/curl");
+        cmd.env_clear();
+        cmd.args([
+            "-q",
+            "--silent",
+            "--show-error",
+            "--globoff",
+            "--noproxy",
+            "*",
+            "--http1.1",
+            "--write-out",
+            "%{stderr}%{http_code}\\n%header{etag}\\n",
+            "--max-redirs",
+            "0",
+            "--proto",
+            "=https",
+            "--connect-timeout",
+            &secs,
+            "--max-time",
+            &secs,
+            "--max-filesize",
+            &max_bytes,
+            "--user-agent",
+            "knobler-intel/0",
+            "-H",
+            "Accept: text/plain, application/json;q=0.9, */*;q=0.1",
+        ]);
+        if let Some(validator) = etag {
+            cmd.arg("-H").arg(format!("If-None-Match: {validator}"));
+        }
+        cmd.arg("--").arg(url);
+        let output = cmd.output().map_err(|error| IntelError::Transport {
+            code: "tls-client",
+            detail: error.to_string(),
+        })?;
+        if !output.status.success() {
+            let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
+            return Err(IntelError::Transport {
+                code: "connect",
+                detail: if stderr.is_empty() {
+                    format!("curl exited with {}", output.status)
+                } else {
+                    stderr
+                },
+            });
+        }
+        curl_response(&output.stderr, output.stdout, self.max_body)
+    }
+}
+
+/// Builds the poll response from curl's `--write-out` trailer (status, then
+/// ETag, on stderr) and the decoded body on stdout. Mirrors `read_response`:
+/// a 3xx (304 included) carries no body or validator, and an oversized body
+/// is refused.
+fn curl_response(meta: &[u8], body: Vec<u8>, max_body: usize) -> Result<PollResponse, IntelError> {
+    let meta = String::from_utf8_lossy(meta);
+    let mut lines = meta.lines();
+    let status: u16 = lines
+        .next()
+        .and_then(|value| value.trim().parse().ok())
+        .filter(|code| (100..600).contains(code))
+        .ok_or_else(|| IntelError::Transport {
+            code: "status",
+            detail: "missing status".into(),
+        })?;
+    if (300..400).contains(&status) {
+        return Ok(PollResponse {
+            status,
+            etag: None,
+            body: Vec::new(),
+        });
+    }
+    let etag = lines
+        .next()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_string);
+    if body.len() > max_body {
+        return Err(IntelError::Transport {
+            code: "too-large",
+            detail: "body exceeds the cap".into(),
+        });
+    }
+    Ok(PollResponse { status, etag, body })
+}
+
 struct HttpUrl {
+    https: bool,
     host: String,
     host_header: String,
     port: u16,
@@ -117,16 +247,14 @@ struct HttpUrl {
 }
 
 fn parse_http_url(url: &str) -> Result<HttpUrl, IntelError> {
-    if url.starts_with("https://") {
-        return Err(IntelError::Transport {
-            code: "https-unsupported",
-            detail: "https is fetched by the supplied transport".into(),
-        });
-    }
-    let Some(rest) = url.strip_prefix("http://") else {
+    let (https, default_port, rest) = if let Some(rest) = url.strip_prefix("https://") {
+        (true, 443u16, rest)
+    } else if let Some(rest) = url.strip_prefix("http://") {
+        (false, 80u16, rest)
+    } else {
         return Err(IntelError::Transport {
             code: "bad-url",
-            detail: "only http URLs are fetched here".into(),
+            detail: "only http and https URLs are fetched here".into(),
         });
     };
     if rest.contains('@')
@@ -157,7 +285,7 @@ fn parse_http_url(url: &str) -> Result<HttpUrl, IntelError> {
         let port = if let Some(port) = rest.strip_prefix(':') {
             parse_port(port)?
         } else if rest.is_empty() {
-            80
+            default_port
         } else {
             return Err(IntelError::Transport {
                 code: "bad-url",
@@ -174,7 +302,7 @@ fn parse_http_url(url: &str) -> Result<HttpUrl, IntelError> {
         }
         (host.to_string(), parse_port(port)?)
     } else {
-        (authority.to_string(), 80)
+        (authority.to_string(), default_port)
     };
     if host.is_empty() {
         return Err(IntelError::Transport {
@@ -182,12 +310,13 @@ fn parse_http_url(url: &str) -> Result<HttpUrl, IntelError> {
             detail: "empty host".into(),
         });
     }
-    let host_header = if port == 80 {
+    let host_header = if port == default_port {
         host.clone()
     } else {
         format!("{host}:{port}")
     };
     Ok(HttpUrl {
+        https,
         host,
         host_header,
         port,
@@ -202,7 +331,7 @@ fn parse_port(value: &str) -> Result<u16, IntelError> {
     })
 }
 
-fn read_response(stream: &mut TcpStream, max_body: usize) -> Result<PollResponse, IntelError> {
+fn read_response<R: Read>(stream: &mut R, max_body: usize) -> Result<PollResponse, IntelError> {
     let mut reader = std::io::BufReader::new(stream);
     let mut status_line = String::new();
     std::io::BufRead::read_line(&mut reader, &mut status_line)?;
@@ -339,5 +468,62 @@ mod tests {
                 "/redirect".to_string()
             ]
         );
+    }
+
+    #[test]
+    fn t93_f7_offline_gate_refuses_http_and_https_and_https_url_parses() {
+        let offline = HttpTransport::offline();
+        for url in [
+            "http://127.0.0.1:9/pin",
+            "https://api.github.com/repos/example/project/releases/latest",
+        ] {
+            let err = offline.conditional_get(url, None).unwrap_err();
+            match err {
+                IntelError::Transport { code, .. } => assert_eq!(code, "offline"),
+                other => panic!("expected offline transport error, got {other:?}"),
+            }
+        }
+        let parsed = parse_http_url("https://api.github.com/repos/a/b").unwrap();
+        assert!(parsed.https);
+        assert_eq!(parsed.host, "api.github.com");
+        assert_eq!(parsed.port, 443);
+        assert_eq!(parsed.path, "/repos/a/b");
+        assert!(parse_http_url("https://user@api.github.com/a").is_err());
+
+        // Verify read_response handles generic Read (used by curl https path).
+        let raw = b"HTTP/1.1 200 OK\r\nETag: \"tls1\"\r\nContent-Length: 4\r\n\r\ndata";
+        let mut cursor = std::io::Cursor::new(&raw[..]);
+        let resp = read_response(&mut cursor, 1024).unwrap();
+        assert_eq!(resp.status, 200);
+        assert_eq!(resp.etag.as_deref(), Some("\"tls1\""));
+        assert_eq!(resp.body, b"data");
+    }
+
+    #[test]
+    fn t93_f7_curl_trailer_gives_final_status_and_validator() {
+        let ok = curl_response(b"200\n\"v1\"\n", b"body".to_vec(), 16).unwrap();
+        assert_eq!(
+            (ok.status, ok.etag.as_deref(), &ok.body[..]),
+            (200, Some("\"v1\""), &b"body"[..])
+        );
+        let none = curl_response(b"200\n\n", Vec::new(), 16).unwrap();
+        assert_eq!(none.etag, None);
+        for redirect in [b"302\n\"x\"\n".as_slice(), b"304\n\"x\"\n".as_slice()] {
+            let r = curl_response(redirect, b"ignored".to_vec(), 16).unwrap();
+            assert!(r.etag.is_none() && r.body.is_empty());
+        }
+        assert!(matches!(
+            curl_response(b"200\n\n", vec![0; 17], 16),
+            Err(IntelError::Transport {
+                code: "too-large",
+                ..
+            })
+        ));
+        for bad in [b"".as_slice(), b"000\n".as_slice(), b"abc\n".as_slice()] {
+            assert!(matches!(
+                curl_response(bad, Vec::new(), 16),
+                Err(IntelError::Transport { code: "status", .. })
+            ));
+        }
     }
 }

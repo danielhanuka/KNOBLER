@@ -1,0 +1,384 @@
++ set -euo pipefail
++ kit_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ term_dir=/Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug
+++ mktemp -d /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.XXXXXX
++ build_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
+++ xcode-select -p
++ developer=/Applications/Xcode-27.2.0.app/Contents/Developer
++ testing=/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing
++ frameworks=/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
++ find apps/mac/Features -name '*.swift'
++ sort
++ swiftc -swift-version 5 -module-cache-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/cache -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -I /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -lKnoblerKit -emit-library -emit-module -enable-testing -module-name KnoblerMac -emit-module-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMac.swiftmodule @/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/features.rsp /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug/SwiftTerm.o -o /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/libKnoblerMac.dylib
+apps/mac/Features/Terminal/TerminalScreenView.swift:80:20: warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 78 | /// SwiftTerm's native view wired to a daemon-owned PTY.
+ 79 | @MainActor
+ 80 | public final class DaemonTerminalView: NSView, TerminalScreen, @preconcurrency TerminalViewDelegate {
+    |                    `- warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 81 |     public static let scrollbackLines = 20_000
+ 82 | 
+apps/mac/Features/Terminal/TerminalScreenView.swift:80:20: warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 78 | /// SwiftTerm's native view wired to a daemon-owned PTY.
+ 79 | @MainActor
+ 80 | public final class DaemonTerminalView: NSView, TerminalScreen, @preconcurrency TerminalViewDelegate {
+    |                    `- warning: '@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect
+ 81 |     public static let scrollbackLines = 20_000
+ 82 | 
+apps/mac/Features/Voice/DictationEngine.swift:147:15: warning: 'installTap(onBus:bufferSize:format:block:)' was deprecated in macOS 27.0 [#DeprecatedDeclaration]
+145 |         input.removeTap(onBus: 0)
+146 |         let audioRequest = request
+147 |         input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+    |               `- warning: 'installTap(onBus:bufferSize:format:block:)' was deprecated in macOS 27.0 [#DeprecatedDeclaration]
+148 |             audioRequest.append(buffer)
+149 |         }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
++ mkdir -p /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS
++ find apps/mac/Tests/KnoblerMacTests -name '*.swift'
++ sort
++ swiftc -swift-version 5 -module-cache-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/cache -plugin-path /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -F /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -I /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -lKnoblerKit -lKnoblerMac -module-name KnoblerMacTests -emit-library @/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/tests.rsp -o /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS/KnoblerMacTests
+error: link command failed with exit code 1 (use -v to see invocation)
+ld: warning: Could not find or use auto-linked library 'XCTestSwiftSupport': library 'XCTestSwiftSupport' not found
+ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found
+ld: warning: Could not parse or use implicit file '/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore.tbd': cannot link directly with 'SwiftUICore' because product being built is not an allowed client of it
+Undefined symbols for architecture arm64:
+  "XCTest.XCTAssertTrue(_: @autoclosure () throws -> Swift.Bool, _: @autoclosure () -> Swift.String, file: Swift.StaticString, line: Swift.UInt) -> ()", referenced from:
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      ...
+  "__swift_FORCE_LOAD_$_XCTestSwiftSupport", referenced from:
+      __swift_FORCE_LOAD_$_XCTestSwiftSupport_$_KnoblerMacTests in ActivitySenderTests-1.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
++ set -euo pipefail
++ kit_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ term_dir=/Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug
++ build_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
+++ xcode-select -p
++ developer=/Applications/Xcode-27.2.0.app/Contents/Developer
++ testing=/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing
++ frameworks=/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
++ find apps/mac/Features -name '*.swift'
++ sort
++ '[' '!' -f /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/libKnoblerMac.dylib ']'
++ mkdir -p /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS
++ find apps/mac/Tests/KnoblerMacTests -name '*.swift'
++ sort
++ swiftc -swift-version 5 -module-cache-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/cache -plugin-path /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -I /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -I /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -lKnoblerKit -lKnoblerMac -module-name KnoblerMacTests -emit-library @/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/tests.rsp -o /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS/KnoblerMacTests
+error: link command failed with exit code 1 (use -v to see invocation)
+ld: warning: Could not find or use auto-linked library 'XCTestSwiftSupport': library 'XCTestSwiftSupport' not found
+ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found
+ld: warning: Could not parse or use implicit file '/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore.tbd': cannot link directly with 'SwiftUICore' because product being built is not an allowed client of it
+Undefined symbols for architecture arm64:
+  "XCTest.XCTAssertTrue(_: @autoclosure () throws -> Swift.Bool, _: @autoclosure () -> Swift.String, file: Swift.StaticString, line: Swift.UInt) -> ()", referenced from:
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testNoRunningRowAfterCompletion() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      KnoblerMacTests.T124ChatActivityFollowUpTests.testStopAndResume() -> () in T124ChatActivityFollowUpTests-1.o
+      ...
+  "__swift_FORCE_LOAD_$_XCTestSwiftSupport", referenced from:
+      __swift_FORCE_LOAD_$_XCTestSwiftSupport_$_KnoblerMacTests in ActivitySenderTests-1.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
++ set -euo pipefail
++ kit_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ term_dir=/Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug
++ build_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
+++ xcode-select -p
++ developer=/Applications/Xcode-27.2.0.app/Contents/Developer
++ testing=/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing
++ frameworks=/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
++ find apps/mac/Features -name '*.swift'
++ sort
++ '[' '!' -f /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/libKnoblerMac.dylib ']'
++ mkdir -p /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS
++ find apps/mac/Tests/KnoblerMacTests -name '*.swift'
++ sort
++ swiftc -swift-version 5 -module-cache-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/cache -plugin-path /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -I /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -I /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -lKnoblerKit -lKnoblerMac -module-name KnoblerMacTests -emit-library @/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/tests.rsp -o /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS/KnoblerMacTests
++ export DYLD_LIBRARY_PATH=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk:/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi KNOBLER_TEST_TMP=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/ KNOBLERD_BIN=/Users/owner/Developer/KNOBLER-wt/T124/target/debug/knoblerd
++ DYLD_LIBRARY_PATH=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk:/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ KNOBLER_TEST_TMP=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/
++ KNOBLERD_BIN=/Users/owner/Developer/KNOBLER-wt/T124/target/debug/knoblerd
++ cd /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
++ ln -sf /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi/libKnoblerKit.dylib .
++ xcrun xctest /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest
+Test Suite 'All tests' started at 2026-12-10 18:00:12.185.
+Test Suite 'KnoblerMacTests.xctest' started at 2026-12-10 18:00:12.186.
+Test Suite 'T124ChatActivityFollowUpTests' started at 2026-12-10 18:00:12.186.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityExpiredApproval]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityExpiredApproval]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityPolicyDeniedBeforeExpiry]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityPolicyDeniedBeforeExpiry]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testAskCardKeepsItsHeight]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testAskCardKeepsItsHeight]' passed (0.352 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testControlRunAloneAndCompletion]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testControlRunAloneAndCompletion]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testFailedRun]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testFailedRun]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testManyAsksScroll]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testManyAsksScroll]' passed (0.067 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNativeTextCarriesOneLTRRunPerIdentifier]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNativeTextCarriesOneLTRRunPerIdentifier]' passed (0.007 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNoRunningRowAfterCompletion]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNoRunningRowAfterCompletion]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testReplayStable]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testReplayStable]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testStopAndResume]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testStopAndResume]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testTranscriptScrollsToNewest]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testTranscriptScrollsToNewest]' passed (0.000 seconds).
+Test Suite 'T124ChatActivityFollowUpTests' passed at 2026-12-10 18:00:12.620.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.431 (0.433) seconds
+Test Suite 'KnoblerMacTests.xctest' passed at 2026-12-10 18:00:12.620.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.431 (0.433) seconds
+Test Suite 'All tests' passed at 2026-12-10 18:00:12.620.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.431 (0.434) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Activity commands through ManagerController (T95)" started.
+◇ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" started.
+/Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/python3: can't open file '/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/tools/kcp-mock/server.py': [Errno 2] No such file or directory
+✘ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" recorded an issue at ActivitySenderTests.swift:52:6: Caught error: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 "Unexpected end of file" UserInfo={NSDebugDescription=Unexpected end of file}
+✘ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" failed after 0.029 seconds with 1 issue.
+◇ Test "without a connection the command fails closed with Hebrew catalog copy" started.
+✔ Test "without a connection the command fails closed with Hebrew catalog copy" passed after 0.001 seconds.
+✘ Suite "Activity commands through ManagerController (T95)" failed after 0.030 seconds with 1 issue.
+◇ Suite "Mac Feature-Module Registry" started.
+◇ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" started.
+✔ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" passed after 0.001 seconds.
+◇ Test "Dynamic registration replaces planned slots in place and supports new modules" started.
+✔ Test "Dynamic registration replaces planned slots in place and supports new modules" passed after 0.003 seconds.
+✔ Suite "Mac Feature-Module Registry" passed after 0.004 seconds.
+◇ Suite "MAC-07 saved layouts and restoration" started.
+◇ Test "preset switch changes the offered panes and the front pane" started.
+✔ Test "preset switch changes the offered panes and the front pane" passed after 0.002 seconds.
+◇ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" started.
+✔ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" passed after 0.005 seconds.
+◇ Test "a corrupt state file is moved aside and the app opens in the beginner layout" started.
+✔ Test "a corrupt state file is moved aside and the app opens in the beginner layout" passed after 0.001 seconds.
+◇ Test "saving a layout under an existing name replaces it; delete removes it" started.
+✔ Test "saving a layout under an existing name replaces it; delete removes it" passed after 0.002 seconds.
+◇ Test "closing a file drops its scroll position" started.
+✔ Test "closing a file drops its scroll position" passed after 0.001 seconds.
+◇ Test "layout copy is Hebrew chrome without bidi controls" started.
+✔ Test "layout copy is Hebrew chrome without bidi controls" passed after 0.001 seconds.
+✔ Suite "MAC-07 saved layouts and restoration" passed after 0.012 seconds.
+◇ Suite "MAC-08 command palette" started.
+◇ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" started.
+✔ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" passed after 0.001 seconds.
+◇ Test "executing runs the highlighted command" started.
+✔ Test "executing runs the highlighted command" passed after 0.001 seconds.
+◇ Test "runtime palette offers presets, navigation and every IDE action" started.
+✔ Test "runtime palette offers presets, navigation and every IDE action" passed after 0.001 seconds.
+◇ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" started.
+✔ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" passed after 0.001 seconds.
+✔ Suite "MAC-08 command palette" passed after 0.003 seconds.
+◇ Suite "HEB-01 Mac RTL and String Audit" started.
+◇ Test "Mixed plan step keeps README in visual position and preserves logical bytes" started.
+✔ Test "Mixed plan step keeps README in visual position and preserves logical bytes" passed after 0.005 seconds.
+◇ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" started.
+✘ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" recorded an issue at MacHebrewRTLAuditTests.swift:101:9: Expectation failed: swiftFileCount >= 7
+↳ swiftFileCount >= 7 → false
+↳   swiftFileCount → 0
+✘ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" recorded an issue at MacHebrewRTLAuditTests.swift:64:6: Caught error: Error Domain=NSCocoaErrorDomain Code=260 "לא ניתן היה לפתוח את הקובץ ״MainShellView.swift״ משום שלא קיים קובץ כזה." UserInfo={NSFilePath=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/apps/mac/Features/Shell/MainShellView.swift, NSURL=apps/mac/Features/Shell/MainShellView.swift -- file:///Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/, NSUnderlyingError=0x7537630450 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+✘ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" failed after 0.001 seconds with 2 issues.
+✘ Suite "HEB-01 Mac RTL and String Audit" failed after 0.007 seconds with 2 issues.
+◇ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" started.
+◇ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" started.
+✔ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" passed after 0.001 seconds.
+◇ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" started.
+✘ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" recorded an issue at MacOwnerScenarioTests.swift:101:6: Caught error: .connectionFailed("kcp-mock failed to start: /Applications/Xcode-27.2.0.app/Contents/Developer/usr/bin/python3: can\'t open file \'/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/tools/kcp-mock/server.py\': [Errno 2] No such file or directory\n")
+✘ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" failed after 0.019 seconds with 1 issue.
+◇ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" started.
+✔ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" passed after 0.001 seconds.
+✘ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" failed after 0.020 seconds with 1 issue.
+◇ Suite MacRealDaemonWorkflowTests started.
+◇ Test "Activity replays STOP and Resume from the real daemon" started.
+✔ Test "Activity replays STOP and Resume from the real daemon" passed after 0.685 seconds.
+➜ Test "Local model requests an Ask, resumes after STOP, then renders a landed result" skipped: "requires KNOBLER_LIVE_MODEL and host confinement"
+✔ Suite MacRealDaemonWorkflowTests passed after 0.685 seconds.
+◇ Suite "T53 terminal pane" started.
+◇ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" started.
+✔ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 0.367 seconds.
+◇ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" started.
+✔ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.245 seconds.
+◇ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" started.
+✘ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" recorded an issue at TerminalPaneTests.swift:94:6: Caught error: Error Domain=NSCocoaErrorDomain Code=260 "לא ניתן היה לפתוח את הקובץ ״corpus.json״ משום שלא קיים קובץ כזה." UserInfo={NSFilePath=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/fixtures/hebrew/corpus.json, NSURL=./fixtures/hebrew/corpus.json -- file:///Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/t124-review-mac.0tv0Qk/, NSUnderlyingError=0x753762c240 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+✘ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" failed after 0.002 seconds with 1 issue.
+◇ Test "a line that does not end in a newline is not given one, and a blank line is kept" started.
+✔ Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.032 seconds.
+◇ Test "terminal program cannot read or write the clipboard or open links" started.
+✔ Test "terminal program cannot read or write the clipboard or open links" passed after 0.001 seconds.
+◇ Test "write chunks split on scalar boundaries and rejoin exactly" started.
+✔ Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.007 seconds.
+✘ Suite "T53 terminal pane" failed after 0.658 seconds with 1 issue.
+◇ Suite WorkspaceProjectRootTests started.
+◇ Test "Workspace lists the selected project's root on first open through the daemon" started.
+✔ Test "Workspace lists the selected project's root on first open through the daemon" passed after 0.127 seconds.
+✔ Suite WorkspaceProjectRootTests passed after 0.127 seconds.
+◇ Suite "Workspace confinement (T95: symlink escape from T54 review)" started.
+◇ Test "a symlinked directory and a symlinked file cannot be read" started.
+✔ Test "a symlinked directory and a symlinked file cannot be read" passed after 0.002 seconds.
+◇ Test "writes through a symlink are refused and nothing lands outside" started.
+✔ Test "writes through a symlink are refused and nothing lands outside" passed after 0.003 seconds.
+◇ Test "ordinary files and new files inside the project still work" started.
+✔ Test "ordinary files and new files inside the project still work" passed after 0.003 seconds.
+◇ Test "a link target that climbs out through another link is refused" started.
+✔ Test "a link target that climbs out through another link is refused" passed after 0.002 seconds.
+◇ Test "a dangling directory link that points outside, and a link loop, are refused" started.
+✔ Test "a dangling directory link that points outside, and a link loop, are refused" passed after 0.003 seconds.
+✔ Suite "Workspace confinement (T95: symlink escape from T54 review)" passed after 0.015 seconds.
+✘ Test run with 33 tests in 10 suites failed after 1.567 seconds with 5 issues.
++ set -euo pipefail
++ kit_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ term_dir=/Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug
++ build_dir=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
+++ xcode-select -p
++ developer=/Applications/Xcode-27.2.0.app/Contents/Developer
++ testing=/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing
++ frameworks=/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks
++ find apps/mac/Features -name '*.swift'
++ sort
++ '[' '!' -f /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/libKnoblerMac.dylib ']'
++ mkdir -p /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS
++ find /Users/owner/Developer/KNOBLER-wt/T124/apps/mac/Tests/KnoblerMacTests -name '*.swift'
++ sort
++ swiftc -swift-version 5 -module-cache-path /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/cache -plugin-path /Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -I /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -L /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -I /Users/owner/Developer/KNOBLER/apps/mac/.build/xcode/Build/Products/Debug -I /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi -L /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk -lKnoblerKit -lKnoblerMac -module-name KnoblerMacTests -emit-library @/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/tests.rsp -o /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest/Contents/MacOS/KnoblerMacTests
++ export DYLD_LIBRARY_PATH=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk:/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi KNOBLER_TEST_TMP=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/ KNOBLERD_BIN=/Users/owner/Developer/KNOBLER-wt/T124/target/debug/knoblerd
++ DYLD_LIBRARY_PATH=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk:/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi
++ KNOBLER_TEST_TMP=/Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124/
++ KNOBLERD_BIN=/Users/owner/Developer/KNOBLER-wt/T124/target/debug/knoblerd
++ cd /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk
++ ln -sf /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//review-kit.dJsSUi/libKnoblerKit.dylib .
++ xcrun xctest /Users/owner/Developer/KNOBLER/.knobler-dev/tmp/T124//t124-review-mac.0tv0Qk/KnoblerMacTests.xctest
+Test Suite 'All tests' started at 2026-12-10 18:00:54.792.
+Test Suite 'KnoblerMacTests.xctest' started at 2026-12-10 18:00:54.793.
+Test Suite 'T124ChatActivityFollowUpTests' started at 2026-12-10 18:00:54.793.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityExpiredApproval]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityExpiredApproval]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityPolicyDeniedBeforeExpiry]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testActivityPolicyDeniedBeforeExpiry]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testAskCardKeepsItsHeight]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testAskCardKeepsItsHeight]' passed (0.355 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testControlRunAloneAndCompletion]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testControlRunAloneAndCompletion]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testFailedRun]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testFailedRun]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testManyAsksScroll]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testManyAsksScroll]' passed (0.077 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNativeTextCarriesOneLTRRunPerIdentifier]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNativeTextCarriesOneLTRRunPerIdentifier]' passed (0.010 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNoRunningRowAfterCompletion]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testNoRunningRowAfterCompletion]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testReplayStable]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testReplayStable]' passed (0.001 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testStopAndResume]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testStopAndResume]' passed (0.000 seconds).
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testTranscriptScrollsToNewest]' started.
+Test Case '-[KnoblerMacTests.T124ChatActivityFollowUpTests testTranscriptScrollsToNewest]' passed (0.000 seconds).
+Test Suite 'T124ChatActivityFollowUpTests' passed at 2026-12-10 18:00:55.242.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.446 (0.449) seconds
+Test Suite 'KnoblerMacTests.xctest' passed at 2026-12-10 18:00:55.242.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.446 (0.449) seconds
+Test Suite 'All tests' passed at 2026-12-10 18:00:55.242.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.446 (0.450) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Activity commands through ManagerController (T95)" started.
+◇ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" started.
+✔ Test "the registry's activity module attaches a sender and an approval command reaches kcp-mock" passed after 0.299 seconds.
+◇ Test "without a connection the command fails closed with Hebrew catalog copy" started.
+✔ Test "without a connection the command fails closed with Hebrew catalog copy" passed after 0.001 seconds.
+✔ Suite "Activity commands through ManagerController (T95)" passed after 0.300 seconds.
+◇ Suite "Mac Feature-Module Registry" started.
+◇ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" started.
+✔ Test "Default registry exposes active T17 modules and planned slots with complete Hebrew titles" passed after 0.001 seconds.
+◇ Test "Dynamic registration replaces planned slots in place and supports new modules" started.
+✔ Test "Dynamic registration replaces planned slots in place and supports new modules" passed after 0.004 seconds.
+✔ Suite "Mac Feature-Module Registry" passed after 0.006 seconds.
+◇ Suite "MAC-07 saved layouts and restoration" started.
+◇ Test "preset switch changes the offered panes and the front pane" started.
+✔ Test "preset switch changes the offered panes and the front pane" passed after 0.002 seconds.
+◇ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" started.
+✔ Test "quit and reopen restores layout, panes, files, terminal and scroll positions" passed after 0.007 seconds.
+◇ Test "a corrupt state file is moved aside and the app opens in the beginner layout" started.
+✔ Test "a corrupt state file is moved aside and the app opens in the beginner layout" passed after 0.001 seconds.
+◇ Test "saving a layout under an existing name replaces it; delete removes it" started.
+✔ Test "saving a layout under an existing name replaces it; delete removes it" passed after 0.003 seconds.
+◇ Test "closing a file drops its scroll position" started.
+✔ Test "closing a file drops its scroll position" passed after 0.001 seconds.
+◇ Test "layout copy is Hebrew chrome without bidi controls" started.
+✔ Test "layout copy is Hebrew chrome without bidi controls" passed after 0.001 seconds.
+✔ Suite "MAC-07 saved layouts and restoration" passed after 0.015 seconds.
+◇ Suite "MAC-08 command palette" started.
+◇ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" started.
+✔ Test "Hebrew prefix, English keyword and subsequence all match; unrelated does not" passed after 0.001 seconds.
+◇ Test "executing runs the highlighted command" started.
+✔ Test "executing runs the highlighted command" passed after 0.001 seconds.
+◇ Test "runtime palette offers presets, navigation and every IDE action" started.
+✔ Test "runtime palette offers presets, navigation and every IDE action" passed after 0.001 seconds.
+◇ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" started.
+✔ Test "palette: Hebrew niqqud query matches, repeated saves keep separate layouts, NaN scroll is ignored" passed after 0.002 seconds.
+✔ Suite "MAC-08 command palette" passed after 0.004 seconds.
+◇ Suite "HEB-01 Mac RTL and String Audit" started.
+◇ Test "Mixed plan step keeps README in visual position and preserves logical bytes" started.
+✔ Test "Mixed plan step keeps README in visual position and preserves logical bytes" passed after 0.004 seconds.
+◇ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" started.
+✔ Test "Mac app sources contain zero hard-coded physical left/right layout calls and zero bidi control characters" passed after 0.042 seconds.
+✔ Suite "HEB-01 Mac RTL and String Audit" passed after 0.046 seconds.
+◇ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" started.
+◇ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" started.
+✔ Test "CLI arguments configure Unix socket, state file, and Surface Kit directory" passed after 0.001 seconds.
+◇ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" started.
+✔ Test "Keyboard-only owner scenario runs end-to-end against kcp-mock and persists across relaunch" passed after 0.216 seconds.
+◇ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" started.
+✔ Test "SurfaceBundleLocator resolves offline index.html from explicit bundle directory" passed after 0.001 seconds.
+✔ Suite "Mac App Owner Scenario against kcp-mock (MAC-01)" passed after 0.217 seconds.
+◇ Suite MacRealDaemonWorkflowTests started.
+◇ Test "Activity replays STOP and Resume from the real daemon" started.
+✔ Test "Activity replays STOP and Resume from the real daemon" passed after 0.706 seconds.
+➜ Test "Local model requests an Ask, resumes after STOP, then renders a landed result" skipped: "requires KNOBLER_LIVE_MODEL and host confinement"
+✔ Suite MacRealDaemonWorkflowTests passed after 0.706 seconds.
+◇ Suite "T53 terminal pane" started.
+◇ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" started.
+✔ Test "a test run executes in a daemon PTY; close and reopen keeps session and scrollback" passed after 0.303 seconds.
+◇ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" started.
+✔ Test "Hebrew PTY output survives the daemon and a reopen byte for byte" passed after 0.227 seconds.
+◇ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" started.
+✔ Test "Hebrew fixture renders left-aligned in an LTR pane and copies as the exact logical bytes" passed after 0.022 seconds.
+◇ Test "a line that does not end in a newline is not given one, and a blank line is kept" started.
+✔ Test "a line that does not end in a newline is not given one, and a blank line is kept" passed after 0.011 seconds.
+◇ Test "terminal program cannot read or write the clipboard or open links" started.
+✔ Test "terminal program cannot read or write the clipboard or open links" passed after 0.001 seconds.
+◇ Test "write chunks split on scalar boundaries and rejoin exactly" started.
+✔ Test "write chunks split on scalar boundaries and rejoin exactly" passed after 0.006 seconds.
+✔ Suite "T53 terminal pane" passed after 0.574 seconds.
+◇ Suite WorkspaceProjectRootTests started.
+◇ Test "Workspace lists the selected project's root on first open through the daemon" started.
+✔ Test "Workspace lists the selected project's root on first open through the daemon" passed after 0.123 seconds.
+✔ Suite WorkspaceProjectRootTests passed after 0.123 seconds.
+◇ Suite "Workspace confinement (T95: symlink escape from T54 review)" started.
+◇ Test "a symlinked directory and a symlinked file cannot be read" started.
+✔ Test "a symlinked directory and a symlinked file cannot be read" passed after 0.002 seconds.
+◇ Test "writes through a symlink are refused and nothing lands outside" started.
+✔ Test "writes through a symlink are refused and nothing lands outside" passed after 0.003 seconds.
+◇ Test "ordinary files and new files inside the project still work" started.
+✔ Test "ordinary files and new files inside the project still work" passed after 0.002 seconds.
+◇ Test "a link target that climbs out through another link is refused" started.
+✔ Test "a link target that climbs out through another link is refused" passed after 0.002 seconds.
+◇ Test "a dangling directory link that points outside, and a link loop, are refused" started.
+✔ Test "a dangling directory link that points outside, and a link loop, are refused" passed after 0.003 seconds.
+✔ Suite "Workspace confinement (T95: symlink escape from T54 review)" passed after 0.015 seconds.
+✔ Test run with 33 tests in 10 suites passed after 2.012 seconds.

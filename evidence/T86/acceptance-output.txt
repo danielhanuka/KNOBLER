@@ -1,0 +1,17 @@
+T86 academy acceptance (ACA-01, progress matches the Mac)
+CLAUSE PASS: every command, error, decision and diff offers three depths citing the actual event
+evt-cmd: 3 distinct Hebrew depths citing id and text; concepts=["git"]
+evt-err: 3 distinct Hebrew depths citing id and text; concepts=["build"]
+evt-dec: 3 distinct Hebrew depths citing id and text; concepts=["security"]
+evt-diff: 3 distinct Hebrew depths citing id and text; concepts=["git", "review"]
+CLAUSE PASS: a progress file written by the Mac decodes on the phone and keeps its values
+decoded git score=3 box=2, depth=practical, 1 exercise, 2 explained events; round trip equal
+CLAUSE PASS: phone work done offline reaches the Mac and both show identical progress
+after sync phone == mac; git score=2, completed=["git-readme"], explained=["evt-cmd", "evt-dec"], pending=0
+CLAUSE PASS: an unreachable Mac loses nothing; a later sync converges; a repeat sync changes nothing
+unreachable kept 1 explained event and its ops; second sync equal to Mac; third sync idempotent
+CLAUSE PASS: progress and unsent work survive a restart of the app
+second store instance has equal progress and 2 pending ops
+CLAUSE PASS: learning mode off hides every lesson and offer, keeps data, and the setting syncs
+off: no lesson, no offer, no review; data kept; Mac now off too
+RESULT pass

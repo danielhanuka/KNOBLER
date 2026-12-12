@@ -1,0 +1,12 @@
+iPhone SDK type-check: ok
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "T19 reviewer adversarial" started.
+◇ Test "impostor key with a stolen record is refused; a tampered signed frame is refused; the genuine one then works" started.
+R19 impostor key with stolen record: refused closed
+R19 tampered frame: refused MacRefusal(kind: "bad_signature", nextSeq: nil)
+R19 genuine device after attacks: accepted
+✔ Test "impostor key with a stolen record is refused; a tampered signed frame is refused; the genuine one then works" passed after 6.849 seconds.
+✔ Suite "T19 reviewer adversarial" passed after 6.850 seconds.
+✔ Test run with 1 test in 1 suite passed after 6.850 seconds.

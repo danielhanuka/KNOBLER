@@ -213,6 +213,63 @@ public final class KnoblerMacRuntime: ObservableObject {
             layout.select(module: targetID)
         }
     }
+
+    public var projectCommandUnavailableReason: String? {
+        if !controller.isConnected { return HebrewCatalog.UI.disconnected }
+        if controller.isBusy { return HebrewCatalog.UI.waitForCommand }
+        if controller.state.activeProject == nil { return HebrewCatalog.UI.noProjectSelected }
+        return nil
+    }
+
+    public var newConversationUnavailableReason: String? {
+        if let reason = projectCommandUnavailableReason { return reason }
+        if controller.state.stoppedRun != nil { return HebrewCatalog.UI.runMustResume }
+        if controller.state.activeConversation?.projectId == controller.state.activeProject?.id {
+            return HebrewCatalog.UI.conversationAlreadyOpen
+        }
+        return nil
+    }
+
+    public var approvePlanUnavailableReason: String? {
+        if let reason = projectCommandUnavailableReason { return reason }
+        if controller.state.stoppedRun != nil { return HebrewCatalog.UI.runMustResume }
+        if controller.state.latestProposal?.state != .proposed { return HebrewCatalog.UI.noPlanPendingApproval }
+        return nil
+    }
+
+    public var runCommandTitle: String {
+        controller.state.stoppedRun == nil ? HebrewCatalog.UI.startRun : HebrewCatalog.UI.resume
+    }
+
+    public var runCommandUnavailableReason: String? {
+        if let reason = projectCommandUnavailableReason { return reason }
+        if controller.state.stoppedRun != nil { return nil }
+        guard controller.state.latestProposal?.state == .approved else {
+            return HebrewCatalog.UI.runNeedsApproval
+        }
+        if let run = controller.state.planRun, !run.isImplicit {
+            if run.state == .running { return HebrewCatalog.UI.runAlreadyRunning }
+            if run.state == .done { return HebrewCatalog.UI.runAlreadyDone }
+        }
+        return nil
+    }
+
+    public func performNewConversationCommand() async throws {
+        guard newConversationUnavailableReason == nil else { return }
+        controller.selectedModuleID = "chat"
+        try await controller.perform(.createConversation)
+        try await controller.perform(.focusComposer)
+    }
+
+    public func performRunCommand() async throws {
+        guard runCommandUnavailableReason == nil else { return }
+        controller.selectedModuleID = "chat"
+        if controller.state.stoppedRun != nil {
+            try await controller.resume()
+        } else {
+            try await controller.perform(.startRun)
+        }
+    }
 }
 
 /// Native RTL SwiftUI shell (`NavigationSplitView` mirrors automatically in `.rightToLeft`).
@@ -251,23 +308,31 @@ public struct MainShellView: View {
                 }
                 detailPane
             }
+            // The chat pane's wrapping, fixed-height native cards (plan, Asks, banner) are measured at
+            // degenerate widths when SwiftUI asks for the minimum size, which made the whole split view
+            // ~1900 pt tall inside a screen-clamped window. The pane declares no minimum of its own, so
+            // the window (KnoblerApp's minHeight) decides, and the toolbar safe area still applies.
+            .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button(HebrewCatalog.UI.proposePlan) {
                     Task { try? await controller.perform(.proposePlan) }
                 }
-                .disabled(!controller.isConnected || controller.isBusy)
+                .disabled(runtime.projectCommandUnavailableReason != nil)
+                .help(runtime.projectCommandUnavailableReason ?? HebrewCatalog.UI.proposePlan)
 
                 Button(HebrewCatalog.UI.approve) {
                     Task { try? await controller.perform(.approvePlan) }
                 }
-                .disabled(!controller.isConnected || controller.state.latestProposal?.state != .proposed)
+                .disabled(runtime.approvePlanUnavailableReason != nil)
+                .help(runtime.approvePlanUnavailableReason ?? HebrewCatalog.UI.approve)
 
-                Button(HebrewCatalog.UI.startRun) {
-                    Task { try? await controller.perform(.startRun) }
+                Button(runtime.runCommandTitle) {
+                    Task { try? await runtime.performRunCommand() }
                 }
-                .disabled(!controller.isConnected || controller.state.latestProposal?.state != .approved)
+                .disabled(runtime.runCommandUnavailableReason != nil)
+                .help(runtime.runCommandUnavailableReason ?? runtime.runCommandTitle)
 
                 Button(role: .destructive) {
                     Task { try? await controller.perform(.emergencyStop) }
@@ -339,11 +404,12 @@ public struct MainShellView: View {
                 }
 
                 Button {
-                    Task { try? await controller.perform(.createConversation) }
+                    Task { try? await runtime.performNewConversationCommand() }
                 } label: {
                     Label(HebrewCatalog.UI.newConversation, systemImage: "plus.bubble")
                 }
-                .disabled(!controller.isConnected)
+                .disabled(runtime.newConversationUnavailableReason != nil)
+                .help(runtime.newConversationUnavailableReason ?? HebrewCatalog.UI.newConversation)
             }
 
             Section(HebrewCatalog.UI.modulesSection) {

@@ -123,9 +123,9 @@ struct MacOwnerScenarioTests {
         try await runtime.controller.perform(.openProject("demo"))
         #expect(runtime.controller.state.activeProject?.name == "Demo")
 
-        // 2. Hebrew chat conversation (⌘N, ⌘L, type Hebrew + path, ⌘↩)
-        try await runtime.controller.perform(.createConversation)
-        try await runtime.controller.perform(.focusComposer)
+        // 2. Hebrew chat conversation (⌘⇧N, type Hebrew + path, ⌘↩)
+        try await runtime.performNewConversationCommand()
+        #expect(runtime.controller.composerFocusNonce == 1)
         let prompt = "אנא בדוק את הקובץ tests/demo.txt והצע תוכנית."
         runtime.controller.draftMessage = prompt
         try await runtime.controller.perform(.sendDraftMessage)
@@ -149,7 +149,7 @@ struct MacOwnerScenarioTests {
         try await runtime.controller.perform(.approvePlan)
         #expect(runtime.controller.state.latestProposal?.state == .approved)
 
-        try await runtime.controller.perform(.startRun)
+        try await runtime.performRunCommand()
         #expect(runtime.controller.state.currentRev == 9)
 
         // 4. Switch to Diff module via keyboard shortcut (⌘2)
@@ -208,5 +208,179 @@ struct MacOwnerScenarioTests {
 
         let located = SurfaceBundleLocator.locateIndexHTML(explicitDirectory: dir)
         #expect(located?.standardizedFileURL == indexURL.standardizedFileURL)
+    }
+}
+
+private func workflowHostCanConfine() -> Bool {
+    let sandbox = Process()
+    sandbox.executableURL = URL(fileURLWithPath: "/usr/bin/sandbox-exec")
+    sandbox.arguments = ["-p", "(version 1)(allow default)", "/usr/bin/true"]
+    sandbox.standardError = FileHandle.nullDevice
+    do {
+        try sandbox.run()
+        sandbox.waitUntilExit()
+        return sandbox.terminationStatus == 0
+    } catch {
+        return false
+    }
+}
+
+@MainActor
+struct MacRealDaemonWorkflowTests {
+    @Test("Relaunched Mac commands resume a stopped run and create a conversation on the real daemon")
+    func stopAndResumeActivity() async throws {
+        let daemon = try MacTestDaemon()
+        let configuration = KnoblerMacAppConfiguration(
+            endpoint: .unixSocket(path: daemon.socket),
+            stateFileURL: daemon.root.appendingPathComponent("state.json")
+        )
+        let initial = KnoblerMacRuntime(configuration: configuration)
+        let controller = initial.controller
+        #expect(initial.newConversationUnavailableReason == HebrewCatalog.UI.disconnected)
+        await initial.connectIfConfigured()
+        #expect(initial.newConversationUnavailableReason == HebrewCatalog.UI.noProjectSelected)
+        let root = URL(fileURLWithPath: daemon.project, isDirectory: true)
+        try initializeRepository(at: root, commands: [["init", "-q", "-b", "main"],
+                                                       ["-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                                        "commit", "-q", "--allow-empty", "-m", "seed"]])
+        try await controller.createOrOpenProject(at: root)
+        try await controller.startRun()
+        try await controller.emergencyStop()
+        #expect(controller.state.stoppedRun?.id == "run-1")
+        #expect(ActivityProjection(journal: controller.state.history).runs.first?.state == "stopped")
+        await controller.disconnect()
+
+        let relaunched = KnoblerMacRuntime(configuration: configuration)
+        let restored = relaunched.controller
+        await relaunched.connectIfConfigured()
+        #expect(relaunched.runCommandTitle == HebrewCatalog.UI.resume)
+        #expect(relaunched.runCommandUnavailableReason == nil)
+        #expect(relaunched.approvePlanUnavailableReason == HebrewCatalog.UI.runMustResume)
+        #expect(relaunched.newConversationUnavailableReason == HebrewCatalog.UI.runMustResume)
+        try await relaunched.performRunCommand()
+        #expect(restored.state.stoppedRun == nil)
+        #expect(ActivityProjection(journal: restored.state.history).runs.first?.state == "running")
+        #expect(restored.state.history.contains { $0.kind == "run.resumed" })
+        #expect(relaunched.runCommandTitle == HebrewCatalog.UI.startRun)
+        #expect(relaunched.runCommandUnavailableReason == HebrewCatalog.UI.runNeedsApproval)
+
+        restored.selectedModuleID = "history"
+        #expect(relaunched.newConversationUnavailableReason == nil)
+        try await relaunched.performNewConversationCommand()
+        for _ in 0..<40 where restored.state.activeConversation == nil {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(restored.state.activeConversation?.id == "conversation:plan-1")
+        #expect(restored.state.history.contains { $0.kind == "conversation.created" })
+        #expect(restored.selectedModuleID == "chat")
+        #expect(restored.composerFocusNonce == 1)
+        #expect(relaunched.newConversationUnavailableReason == HebrewCatalog.UI.conversationAlreadyOpen)
+        await restored.disconnect()
+    }
+
+    @Test("Local model requests an Ask, resumes after STOP, then renders a landed result",
+          .enabled(if: ProcessInfo.processInfo.environment["KNOBLER_LIVE_MODEL"] != nil && workflowHostCanConfine(),
+                   "requires KNOBLER_LIVE_MODEL and host confinement"))
+    func localModelAskStopResumeAndResult() async throws {
+        let model = try #require(ProcessInfo.processInfo.environment["KNOBLER_LIVE_MODEL"])
+        let daemon = try MacTestDaemon()
+        let repo = URL(fileURLWithPath: daemon.project, isDirectory: true)
+        try FileManager.default.createDirectory(at: repo.appendingPathComponent("src"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: repo.appendingPathComponent("test"), withIntermediateDirectories: true)
+        try """
+        function greeting() { return "Hello"; }
+        module.exports = { greeting };
+
+        """.write(to: repo.appendingPathComponent("src/greet.js"), atomically: false, encoding: .utf8)
+        try """
+        const test = require("node:test");
+        const assert = require("node:assert");
+        const { greeting } = require("../src/greet");
+        test("greeting", () => assert.strictEqual(greeting(), "Hello"));
+
+        """.write(to: repo.appendingPathComponent("test/greet.test.js"), atomically: false, encoding: .utf8)
+        try #"{"name":"demo","scripts":{"test":"node --test"}}"#
+            .write(to: repo.appendingPathComponent("package.json"), atomically: false, encoding: .utf8)
+        try "# ברכה\n".write(to: repo.appendingPathComponent("README.md"), atomically: false, encoding: .utf8)
+        try initializeRepository(at: repo, commands: [
+            ["init", "-q", "-b", "main"], ["add", "-A"],
+            ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "seed"],
+        ])
+
+        let runtime = KnoblerMacRuntime(configuration: KnoblerMacAppConfiguration(
+            endpoint: .unixSocket(path: daemon.socket), stateFileURL: daemon.root.appendingPathComponent("mac-session.json")
+        ), surfaceBridge: RecordingSurfaceHostBridge())
+        await runtime.connectIfConfigured()
+        let controller = runtime.controller
+        try await controller.createOrOpenProject(at: repo)
+        let selected = "ollama:\(model)"
+        #expect(controller.availableSessionModels.contains(selected))
+        try await controller.chooseSessionModel(selected)
+        controller.draftMessage = """
+        Change the greeting returned by src/greet.js from "Hello" to "Shalom" and add a test in test/ that asserts the new text.
+        הוסף גם שורה ב־README שמסבירה את הברכה
+        """
+        try await controller.sendDraftMessage()
+        try await controller.emergencyStop()
+        #expect(controller.state.stoppedRun != nil)
+        #expect(ActivityProjection(journal: controller.state.history).runs.first { $0.id == "run-1" }?.state == "stopped")
+        try await controller.resume()
+        #expect(controller.state.stoppedRun == nil)
+        try await controller.approvePlan()
+        try await waitForEvents(controller) { !$0.pendingAsks.isEmpty }
+        let ask = try #require(controller.state.pendingAsks.first)
+        #expect(!ask.summary.isEmpty)
+        #expect(ActivityProjection(journal: controller.state.history).pendingApprovals.first?.id == ask.id)
+
+        try await controller.emergencyStop()
+        #expect(controller.state.stoppedRun != nil)
+        #expect(controller.state.pendingAsks.contains { $0.id == ask.id })
+        try await controller.resume()
+        #expect(controller.state.stoppedRun == nil)
+        for _ in 0..<8 {
+            guard let pending = controller.state.pendingAsks.first else { break }
+            try await controller.answerAsk(id: pending.id, approve: true)
+            try await waitForEvents(controller) {
+                !$0.pendingAsks.contains { $0.id == pending.id }
+                    && (!$0.pendingAsks.isEmpty || $0.planRun?.state == .done)
+            }
+        }
+
+        #expect(controller.state.pendingAsks.isEmpty)
+        #expect(controller.state.planRun?.state == .done)
+        let plan = try #require(controller.state.latestProposal)
+        let activityRun = ActivityProjection(journal: controller.state.history).runs.first { $0.id == plan.id }
+        #expect(activityRun?.state == "done")
+        let diff = try #require(controller.state.latestDiff)
+        #expect(diff.branch == "knobler/integration")
+        #expect(!diff.unifiedDiff.isEmpty)
+        #expect(controller.currentDiffSurfaceBlocks.first?.logical == diff.unifiedDiff)
+        let commit = try #require(controller.state.planRun?.progress.last?.commit)
+        #expect(controller.currentChatSurfaceBlocks.contains {
+            $0.logical.contains(commit) && $0.logical.contains("knobler/integration")
+        })
+        await controller.disconnect()
+    }
+
+    private func initializeRepository(at repo: URL, commands: [[String]]) throws {
+        for args in commands {
+            let git = Process()
+            git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+            git.arguments = args
+            git.currentDirectoryURL = repo
+            try git.run()
+            git.waitUntilExit()
+            #expect(git.terminationStatus == 0)
+        }
+    }
+
+    private func waitForEvents(
+        _ controller: ManagerController, until condition: (KnoblerSessionState) -> Bool
+    ) async throws {
+        for _ in 0..<200 {
+            if condition(controller.state) { return }
+            try await Task.sleep(nanoseconds: 25_000_000)
+        }
+        Issue.record("timed out waiting for workflow events")
     }
 }

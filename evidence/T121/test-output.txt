@@ -1,0 +1,61 @@
+iPhone SDK type-check: ok
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Phone Status title (IOS-01, HEB-01)" started.
+◇ Suite "Phone reconnect (IOS-01)" started.
+◇ Suite "Phone pairing (SEC-06)" started.
+◇ Test "tab titles are inline with an opaque bar, set on every tab" started.
+◇ Test "a revocation found in the middle of a backoff round stops the round" started.
+◇ Suite "Phone pairing form (IOS-01, HEB-01)" started.
+➜ Suite "Phone against the real daemon over TLS (IOS-01, IOS-02, SEC-06)" skipped.
+◇ Test "retries are bounded by the backoff policy and the next signal starts a fresh round" started.
+◇ Suite "iPhone shell (IOS-01, HEB-01)" started.
+◇ Test "the certificate carries the channel key and forms a TLS identity" started.
+◇ Test "a confirmation not signed by the offered Mac stores nothing" started.
+➜ Test "pair; same plan, diff and status; one dispatch from two approvals; STOP; revoke refuses" skipped.
+◇ Test "a revoked device does not retry, now or on later signals" started.
+◇ Test "an unpaired phone with no endpoint never tries" started.
+◇ Test "a dropped paired connection comes back on the scene-active signal with no user action" started.
+◇ Test "screens of an empty state show Hebrew empty copy and disable every action" started.
+◇ Test "trust expiry stops signing; the sequence number never moves back" started.
+◇ Test "Info.plist spec declares Hebrew development region" started.
+◇ Test "owner scenario against kcp-mock shows the same plan, diff and status as the Mac at the same revision" started.
+◇ Test "plan rows use the same catalog labels, order and values as the Mac proposal card" started.
+◇ Test "diff lines are classified and stay free of bidi controls" started.
+◇ Test "launch arguments configure endpoint, tab and scenario" started.
+◇ Test "WebSocket endpoint also reaches the mock" started.
+✔ Test "tab titles are inline with an opaque bar, set on every tab" passed after 0.010 seconds.
+◇ Test "an invitation is read from the kn output; public addresses are refused" started.
+◇ Test "sources have no physical left/right layout, no bidi controls, and pin RTL + Hebrew" started.
+✔ Test "Info.plist spec declares Hebrew development region" passed after 0.005 seconds.
+◇ Test "a complete form allows pairing, except while pairing" started.
+◇ Test "the command holds the typed project id and never a placeholder" started.
+✔ Test "screens of an empty state show Hebrew empty copy and disable every action" passed after 0.014 seconds.
+◇ Test "iPhone chrome strings are complete Hebrew" started.
+✔ Test "the certificate carries the channel key and forms a TLS identity" passed after 0.023 seconds.
+◇ Test "an empty project field names the missing field in Hebrew and shows no command" started.
+✔ Suite "Phone Status title (IOS-01, HEB-01)" passed after 0.024 seconds.
+✔ Test "plan rows use the same catalog labels, order and values as the Mac proposal card" passed after 0.009 seconds.
+✔ Test "an invitation is read from the kn output; public addresses are refused" passed after 0.013 seconds.
+✔ Test "sources have no physical left/right layout, no bidi controls, and pin RTL + Hebrew" passed after 0.013 seconds.
+✔ Test "an unpaired phone with no endpoint never tries" passed after 0.019 seconds.
+✔ Test "diff lines are classified and stay free of bidi controls" passed after 0.014 seconds.
+✔ Test "launch arguments configure endpoint, tab and scenario" passed after 0.014 seconds.
+✔ Test "a complete form allows pairing, except while pairing" passed after 0.009 seconds.
+✔ Test "trust expiry stops signing; the sequence number never moves back" passed after 0.023 seconds.
+✔ Test "an empty project field names the missing field in Hebrew and shows no command" passed after 0.004 seconds.
+✔ Test "a confirmation not signed by the offered Mac stores nothing" passed after 0.028 seconds.
+✔ Test "iPhone chrome strings are complete Hebrew" passed after 0.018 seconds.
+✔ Suite "Phone pairing (SEC-06)" passed after 0.034 seconds.
+✔ Test "the command holds the typed project id and never a placeholder" passed after 0.023 seconds.
+✔ Suite "Phone pairing form (IOS-01, HEB-01)" passed after 0.033 seconds.
+✔ Test "a revoked device does not retry, now or on later signals" passed after 0.374 seconds.
+✔ Test "a revocation found in the middle of a backoff round stops the round" passed after 0.376 seconds.
+✔ Test "retries are bounded by the backoff policy and the next signal starts a fresh round" passed after 0.376 seconds.
+✔ Test "a dropped paired connection comes back on the scene-active signal with no user action" passed after 0.404 seconds.
+✔ Suite "Phone reconnect (IOS-01)" passed after 0.412 seconds.
+✔ Test "WebSocket endpoint also reaches the mock" passed after 0.492 seconds.
+✔ Test "owner scenario against kcp-mock shows the same plan, diff and status as the Mac at the same revision" passed after 0.554 seconds.
+✔ Suite "iPhone shell (IOS-01, HEB-01)" passed after 0.564 seconds.
+✔ Test run with 23 tests in 6 suites passed after 0.570 seconds.

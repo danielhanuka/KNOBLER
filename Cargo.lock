@@ -580,6 +580,7 @@ version = "0.0.0"
 dependencies = [
  "knobler-policy",
  "knobler-proto",
+ "knobler-store",
  "knoblerd",
  "rusqlite",
  "sha2",

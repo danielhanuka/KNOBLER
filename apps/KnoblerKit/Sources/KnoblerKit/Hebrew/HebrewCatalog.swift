@@ -108,6 +108,7 @@ public enum HebrewCatalog {
         public static let conversation = "שיחה"
         public static let sessionModel = "מודל השיחה"
         public static let newConversation = "שיחה חדשה"
+        public static let conversationAlreadyOpen = "כבר פתוחה שיחה בפרויקט"
         public static let chatPlaceholder = "כתיבת הודעה למנהל..."
         public static let send = "שליחה"
         public static let manager = "מנהל"
@@ -123,6 +124,12 @@ public enum HebrewCatalog {
         public static let stop = "עצירה"
         public static let stopFirstUse = "עצירה (STOP)"
         public static let resume = "המשך הרצה"
+        public static let waitForCommand = "פעולה מתבצעת"
+        public static let runNeedsApproval = "נדרש אישור לתוכנית"
+        public static let runAlreadyRunning = "ההרצה כבר פעילה"
+        public static let runAlreadyDone = "ההרצה כבר הסתיימה"
+        public static let runMustResume = "יש לחדש את ההרצה"
+        public static let noPlanPendingApproval = "אין הצעה שממתינה לאישור"
         public static let history = "היסטוריה"
         public static let searchHistory = "חיפוש בהיסטוריה..."
         public static let diff = "השוואת שינויים"
@@ -146,7 +153,14 @@ public enum HebrewCatalog {
         public static let budgetLabel = "תקציב"
         public static let checkCommandLabel = "פקודת בדיקה"
         public static let exitCodeLabel = "קוד יציאה"
+        public static let resumeBeforeApproval = "הפרויקט נעצר. כדי לאשר או להתחיל, יש לחדש את ההרצה."
         public static let workPreservedNotice = "ההרצה נעצרה והעבודה נשמרה."
+        public static let approvalExpired = HebrewErrorCopy(
+            happened: "תוקף האישור של התוכנית פג, ולכן השלב לא הורץ.",
+            preserved: "העבודה שכבר נשמרה נשארה כפי שהיא ושום דבר חדש לא הוחל.",
+            next: "יש להציע את התוכנית מחדש ולאשר אותה שוב."
+        )
+        public static let proposeAgain = "הצעה מחדש"
         public static let noDiffYet = "טרם התקבלה השוואת שינויים."
         public static let noHistoryYet = "אין עדיין אירועים בהיסטוריה."
         public static let noProposalYet = "טרם הוצעה תוכנית עבור השיחה הנוכחית."

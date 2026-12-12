@@ -1,0 +1,30 @@
+trusted true
+  AXWindow SwiftUI.WindowGroup<SwiftUI.ModifiedContent<Knobler.MainShellView, SwiftUI._FlexFrameLayout>>-1-AppWindow-1 קנובלר 0 33 920 879
+   AXGroup   0 33 920 879
+    AXSplitGroup SwiftUI.WindowGroup<SwiftUI.ModifiedContent<Knobler.MainShellView, SwiftUI._FlexFrameLayout>>-1-AppWindow-1, SidebarNavigationSplitView  0 -460 920 1917
+     AXGroup   690 -460 230 1917
+      AXScrollArea   690 -408 230 1865
+       AXOutline  סרגל צד 690 -408 230 1865
+          AXButton  בחירת פרויקט 772 -346 132 27
+          AXButton  שיחה חדשה 781 -310 122 28
+        AXColumn ListColumn  700 -408 210 1865
+     AXSplitter   690 630 0 827
+     AXGroup   0 -460 920 1917
+      AXButton resume-run המשך ריצה 26 -376 88 24
+      AXGroup   16 -288 658 1287
+       AXGroup   0 -305 658 1287
+        AXScrollArea   16 85 658 914
+         AXWebArea   16 -23 658 1022
+          AXGroup   24 -15 642 1006
+         AXScrollBar   16 350 17 907
+      AXButton ask-ask-609c4ed9a638268caa3132bf5d4ea8ea אשר 614 1078 49 24
+      AXButton ask-ask-609c4ed9a638268caa3132bf5d4ea8ea דחה 558 1078 48 24
+      AXGroup chat-plan-card  15 1123 659 269
+       AXButton  הצעת תוכנית 28 1136 98 24
+       AXButton  אישור 582 1356 79 24
+       AXButton  דחייה 497 1356 77 24
+       AXButton  התחלת הרצה 368 1356 121 24
+       AXButton emergency-stop עצירה (STOP) 28 1356 128 24
+      AXTextField message-composer כתיבת הודעה למנהל... 109 1417 565 24
+      AXButton  שליחה 16 1417 85 24
+    AXButton  הסתרת סרגל הצד 646 33 40 52

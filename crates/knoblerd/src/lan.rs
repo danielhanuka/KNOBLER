@@ -3,10 +3,22 @@
 //! public, CGNAT or unspecified address never gets a socket. Admission is by
 //! pinned device key, rechecked against the journal for every connection.
 
-use std::{net::TcpListener, sync::Arc, thread, time::Duration};
+use std::{
+    net::{SocketAddr, TcpListener},
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
+    time::Duration,
+};
 
 use knobler_policy::pairing::{LanConn, accept_mutual};
-use knoblerd::phone::{decode_pair_request, describe, encode_pair_confirm, refusal};
+use knoblerd::{
+    LanSpec, Rebind,
+    phone::{decode_pair_request, describe, encode_pair_confirm, refusal},
+    rebind,
+};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
 
 use crate::rpc::{
@@ -19,12 +31,76 @@ const WAIT: Timespec = Timespec {
     tv_nsec: 200_000_000,
 };
 
-pub fn serve(
-    listener: TcpListener,
+/// How often the interface addresses are read again.
+const RESOLVE_EVERY: Duration = Duration::from_secs(5);
+
+/// Keeps the phone listener `index` on whatever address `spec` names now: reads the interfaces
+/// every few seconds and, when the address moved, vanished or came back, closes the old socket
+/// and binds the new one (still only through `bind_approved_lan`). `first` is the socket bound
+/// at start, if the address was already there.
+pub fn maintain(
+    index: usize,
+    spec: LanSpec,
+    first: Option<TcpListener>,
     runtime: Shared,
     tls: Arc<knobler_policy::pairing::TlsIdentity>,
 ) {
+    let mut current: Option<(SocketAddr, Arc<AtomicBool>)> = None;
+    if let Some(listener) = first {
+        current = start(index, listener, &runtime, &tls);
+    }
     loop {
+        thread::sleep(RESOLVE_EVERY);
+        // An unreadable interface list changes nothing: the state is not guessed.
+        let Some(list) = knoblerd::interfaces() else {
+            continue;
+        };
+        let bound = current.as_ref().map(|(address, _)| *address);
+        let want = match rebind(&spec, bound, &list) {
+            Rebind::Keep => continue,
+            Rebind::Close => None,
+            Rebind::Bind(address) => Some(address),
+        };
+        if let Some((_, stop)) = current.take() {
+            stop.store(true, Ordering::SeqCst);
+            match runtime.lock() {
+                Ok(mut runtime) => runtime.phone_listening(index, None),
+                Err(_) => return,
+            }
+        }
+        if let Some(address) = want {
+            match knobler_policy::pairing::bind_approved_lan(address) {
+                Ok(listener) => current = start(index, listener, &runtime, &tls),
+                Err(_) => eprintln!(
+                    "לא ניתן להאזין בכתובת {}. הניסיון יחזור בעוד כמה שניות.",
+                    knoblerd::iso(address)
+                ),
+            }
+        }
+    }
+}
+
+fn start(
+    index: usize,
+    listener: TcpListener,
+    runtime: &Shared,
+    tls: &Arc<knobler_policy::pairing::TlsIdentity>,
+) -> Option<(SocketAddr, Arc<AtomicBool>)> {
+    let address = listener.local_addr().ok()?;
+    let stop = Arc::new(AtomicBool::new(false));
+    runtime.lock().ok()?.phone_listening(index, Some(address));
+    let (runtime, tls, flag) = (runtime.clone(), tls.clone(), stop.clone());
+    thread::spawn(move || serve(listener, runtime, tls, &flag));
+    Some((address, stop))
+}
+
+fn serve(
+    listener: TcpListener,
+    runtime: Shared,
+    tls: Arc<knobler_policy::pairing::TlsIdentity>,
+    stop: &AtomicBool,
+) {
+    while !stop.load(Ordering::SeqCst) {
         // Wait for a connection first, then read the live pin list, so a device
         // paired or revoked a moment ago is judged by the current journal.
         let mut fds = [PollFd::new(&listener, PollFlags::IN)];

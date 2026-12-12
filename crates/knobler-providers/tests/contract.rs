@@ -307,13 +307,13 @@ fn no_adapter_code_opens_credential_files() {
 fn recordings_are_redacted() {
     let secret = &["sk-", "proj-AbCdEf0123456789AbCdEf0123456789"].concat();
     let line = format!(
-        "key {secret} mail me@example.com path /Users/daniel/.ssh/x Bearer ghp_abcdefghijklmnop1234"
+        "key {secret} mail me@example.com path /Users/alice/.ssh/x Bearer ghp_abcdefghijklmnop1234"
     );
     let red = knobler_providers::redact::redact(&line);
     for leaked in [
         secret,
         "me@example.com",
-        "daniel",
+        "alice",
         "ghp_abcdefghijklmnop1234",
     ] {
         assert!(!red.contains(leaked), "{red}");
@@ -895,7 +895,10 @@ fn t93_f5_and_f5b_strict_url_host_parsing_and_case_insensitive_audit_outbound() 
         "http://[::1]:11434/api",
     ] {
         assert!(policy::is_loopback(valid_loopback), "{valid_loopback}");
-        assert!(policy::host_allowed(valid_loopback, &[]).is_ok(), "{valid_loopback}");
+        assert!(
+            policy::host_allowed(valid_loopback, &[]).is_ok(),
+            "{valid_loopback}"
+        );
     }
 
     for valid_official in [
@@ -907,7 +910,10 @@ fn t93_f5_and_f5b_strict_url_host_parsing_and_case_insensitive_audit_outbound() 
         "https://sub.api.openai.com/v1",
     ] {
         assert!(!policy::is_loopback(valid_official), "{valid_official}");
-        assert!(policy::host_allowed(valid_official, &[]).is_ok(), "{valid_official}");
+        assert!(
+            policy::host_allowed(valid_official, &[]).is_ok(),
+            "{valid_official}"
+        );
     }
 
     // F5b: audit_outbound compares hosts case-insensitively.
@@ -941,4 +947,79 @@ fn t93_f5_and_f5b_strict_url_host_parsing_and_case_insensitive_audit_outbound() 
             "http://[localhost]@evil.com"
         ]
     );
+}
+
+#[test]
+fn t93_f3b_deny_credential_covers_aws_npmrc_docker_and_hardlinks() {
+    for refused in [
+        "/Users/owner/.aws/credentials",
+        "/Users/owner/.aws/config",
+        "/Users/owner/.npmrc",
+        "/Users/owner/.docker/config.json",
+        "/Users/owner/.config/git/credentials",
+        "/Users/owner/.git-credentials",
+        "/Users/owner/.gnupg/secring.gpg",
+        "/Users/owner/.kube/config",
+    ] {
+        assert!(
+            policy::deny_credential_path(Path::new(refused)).is_err(),
+            "expected F3b credential refusal for {refused}"
+        );
+    }
+
+    #[cfg(unix)]
+    {
+        let root =
+            std::env::temp_dir().join(format!("knobler-t93-f3b-hardlink-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let fake_home = root.join("home");
+        let aws_dir = fake_home.join(".aws");
+        let work_dir = root.join("repo");
+        std::fs::create_dir_all(&aws_dir).unwrap();
+        std::fs::create_dir_all(&work_dir).unwrap();
+
+        let cred_file = aws_dir.join("credentials");
+        std::fs::write(
+            &cred_file,
+            "[default]
+aws_secret_access_key=topsecret
+",
+        )
+        .unwrap();
+        let disguised = work_dir.join("notes.txt");
+        std::fs::hard_link(&cred_file, &disguised).unwrap();
+
+        // A hardlink disguised as a normal project file must be refused when checking against fake_home.
+        let err = policy::deny_credential_path_in_home(&disguised, Some(&fake_home)).unwrap_err();
+        assert!(err.contains("hardlink"), "unexpected error: {err}");
+
+        // An unrelated regular file in the same repo is allowed.
+        let innocent = work_dir.join("readme.md");
+        std::fs::write(&innocent, "hello").unwrap();
+        assert!(policy::deny_credential_path_in_home(&innocent, Some(&fake_home)).is_ok());
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn t93_f3b_hardlink_into_symlinked_credential_store_is_refused() {
+    let root = std::env::temp_dir().join(format!("knobler-t93-f3b-symlink-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let fake_home = root.join("home");
+    let real_store = root.join("store");
+    let work_dir = root.join("repo");
+    for d in [&fake_home, &real_store, &work_dir] {
+        std::fs::create_dir_all(d).unwrap();
+    }
+    // The credential store lives elsewhere and $HOME holds only a symlink to it.
+    std::os::unix::fs::symlink(&real_store, fake_home.join(".kube")).unwrap();
+    let cred = real_store.join("config");
+    std::fs::write(&cred, "token: fixture").unwrap();
+    let disguised = work_dir.join("notes.txt");
+    std::fs::hard_link(&cred, &disguised).unwrap();
+    let err = policy::deny_credential_path_in_home(&disguised, Some(&fake_home)).unwrap_err();
+    assert!(err.contains("hardlink"), "unexpected error: {err}");
+    let _ = std::fs::remove_dir_all(&root);
 }

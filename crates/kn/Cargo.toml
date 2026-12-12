@@ -13,10 +13,11 @@ workspace = true
 [dependencies]
 knoblerd = { path = "../knoblerd" }
 knobler-proto = { path = "../knobler-proto" }
+knobler-store = { path = "../knobler-store" }
+tempfile = "=3.23.0"
 
 [dev-dependencies]
 knobler-policy = { path = "../knobler-policy" }
 rusqlite = { version = "=0.39.0", features = ["bundled"] }
-tempfile = "=3.23.0"
 sha2 = "=0.10.9"
 tungstenite = { version = "=0.28.0", default-features = false, features = ["handshake"] }

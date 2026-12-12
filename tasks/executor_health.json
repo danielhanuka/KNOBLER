@@ -25,15 +25,15 @@
    "wrote_report": true
   },
   "claude": {
-   "at": "2026-12-06 02:12",
+   "at": "2026-12-11 23:01",
    "confined": true,
    "entry_point_loaded": true,
-   "model": "haiku",
+   "model": "default",
    "ok": true,
    "rc": 0,
    "says_blocked": true,
    "seconds": 9,
-   "version": "2.1.337 (Claude Code)",
+   "version": "2.1.346 (Claude Code)",
    "wrote_report": true
   },
   "codex": {
@@ -89,16 +89,18 @@
    "wrote_report": false
   },
   "grok": {
-   "at": "2026-12-06 03:35",
+   "at": "2026-12-10 15:14",
    "confined": true,
    "entry_point_loaded": false,
+   "error": "provider.quota: \"cacheCreationInputTokens\":0,\"modelCalls\":1,\"costUSD\":0.02935}}} Error: Internal error: { \"message\": \"API error (status 402 Payment Required): Grok Build usage balance exhausted\", \"http_status\": 402 }",
    "model": "default",
-   "ok": true,
-   "rc": 0,
-   "says_blocked": true,
-   "seconds": 23,
+   "ok": null,
+   "rc": 1,
+   "says_blocked": false,
+   "second_line": null,
+   "seconds": 15,
    "version": "grok 1.0.104 (c886b8920efa) [stable]",
-   "wrote_report": true
+   "wrote_report": false
   },
   "opencode": {
    "at": "2026-12-06 07:09",

@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Ledger status" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title>Ledger status</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8794ab"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d1453b"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f9d55"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f1b33" flood-opacity="0.10"/></filter></defs>
-<rect x="1" y="1" width="1198" height="298" rx="18" fill="#ffffff" stroke="#d8dee9"/>
-<text x="40" y="52" font-size="24" font-weight="700" fill="#0f1b33" text-anchor="start">Where things stand</text>
-<text x="40" y="78" font-size="15" font-weight="400" fill="#5b6b88" text-anchor="start">122 tasks in the ledger</text>
-<clipPath id="bar"><rect x="40" y="110" width="1120" height="46" rx="23"/></clipPath>
-<rect x="40" y="110" width="946.0737704918033" height="46" fill="#1f9d55" clip-path="url(#bar)"/>
-<rect x="985.5737704918033" y="110" width="83.12295081967213" height="46" fill="#2f6fde" clip-path="url(#bar)"/>
-<rect x="1068.1967213114754" y="110" width="46.40163934426229" height="46" fill="#7a5bd6" clip-path="url(#bar)"/>
-<rect x="1114.0983606557377" y="110" width="46.40163934426229" height="46" fill="#c98a00" clip-path="url(#bar)"/>
-<text x="512.7868852459017" y="140" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">103 merged, 84%</text>
-<rect x="40" y="198" width="18" height="18" rx="5" fill="#1f9d55"/>
-<text x="68" y="213" font-size="15" font-weight="600" fill="#0f1b33" text-anchor="start">Merged and verified</text>
-<text x="68" y="238" font-size="14" font-weight="400" fill="#5b6b88" text-anchor="start">103 tasks</text>
-<rect x="325" y="198" width="18" height="18" rx="5" fill="#2f6fde"/>
-<text x="353" y="213" font-size="15" font-weight="600" fill="#0f1b33" text-anchor="start">iPhone phase</text>
-<text x="353" y="238" font-size="14" font-weight="400" fill="#5b6b88" text-anchor="start">9 tasks</text>
-<rect x="610" y="198" width="18" height="18" rx="5" fill="#7a5bd6"/>
-<text x="638" y="213" font-size="15" font-weight="600" fill="#0f1b33" text-anchor="start">Phase exit gates</text>
-<text x="638" y="238" font-size="14" font-weight="400" fill="#5b6b88" text-anchor="start">5 tasks</text>
-<rect x="895" y="198" width="18" height="18" rx="5" fill="#c98a00"/>
-<text x="923" y="213" font-size="15" font-weight="600" fill="#0f1b33" text-anchor="start">Owner card, delivery, fixes</text>
-<text x="923" y="238" font-size="14" font-weight="400" fill="#5b6b88" text-anchor="start">5 tasks</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Where things stand" font-family='Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Where things stand</title>
+<defs><marker id="a-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5B6675" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2D5BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12A150" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="300" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="26" font-weight="800" fill="#0B0F14" text-anchor="start">Where things stand</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#5B6675" text-anchor="start">120 of 131 tasks merged and verified</text>
+<g transform="translate(1126 30) scale(0.26562)"><line x1="27.94" y1="100.06" x2="20.87" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="91.50" x2="11.17" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="78.24" x2="5.08" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="13.00" y1="64.00" x2="3.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="49.76" x2="5.08" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="36.50" x2="11.17" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="27.94" y1="27.94" x2="20.87" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="36.50" y1="16.37" x2="33.50" y2="11.17" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="49.76" y1="10.87" x2="48.21" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="64.00" y1="13.00" x2="64.00" y2="3.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="78.24" y1="10.87" x2="79.79" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="89.00" y1="20.70" x2="94.50" y2="11.17" stroke="#2D5BFF" stroke-width="5" stroke-linecap="round"/><line x1="100.06" y1="27.94" x2="107.13" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="36.50" x2="116.83" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="49.76" x2="122.92" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="115.00" y1="64.00" x2="125.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="78.24" x2="122.92" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="91.50" x2="116.83" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="100.06" y1="100.06" x2="107.13" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="42" fill="#0B0F14"/><path d="M47 43 V85 M47 67 L78 92" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 67 L87 25" fill="none" stroke="#2D5BFF" stroke-width="7.5" stroke-linecap="round"/></g>
+<clipPath id="bar"><rect x="40" y="112" width="1120" height="46" rx="8"/></clipPath>
+<rect x="40.00" y="112" width="1026.55" height="46" fill="#12A150" clip-path="url(#bar)"/>
+<rect x="1065.95" y="112" width="43.35" height="46" fill="#2D5BFF" clip-path="url(#bar)"/>
+<rect x="1108.70" y="112" width="26.25" height="46" fill="#5B6675" clip-path="url(#bar)"/>
+<rect x="1134.35" y="112" width="26.25" height="46" fill="#E5484D" clip-path="url(#bar)"/>
+<text x="58" y="142" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="start">120 merged, 92%</text>
+<rect x="40" y="198" width="16" height="16" rx="3" fill="#12A150"/>
+<text x="66" y="212" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="start">Merged and verified</text>
+<text x="66" y="236" font-size="14" font-weight="400" fill="#5B6675" text-anchor="start">120 tasks</text>
+<rect x="325" y="198" width="16" height="16" rx="3" fill="#2D5BFF"/>
+<text x="351" y="212" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="start">Phase exit gates</text>
+<text x="351" y="236" font-size="14" font-weight="400" fill="#5B6675" text-anchor="start">5 tasks</text>
+<rect x="610" y="198" width="16" height="16" rx="3" fill="#5B6675"/>
+<text x="636" y="212" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="start">iPhone, blocked or deferred</text>
+<text x="636" y="236" font-size="14" font-weight="400" fill="#5B6675" text-anchor="start">3 tasks</text>
+<rect x="895" y="198" width="16" height="16" rx="3" fill="#E5484D"/>
+<text x="921" y="212" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="start">Owner card, delivery, fixes</text>
+<text x="921" y="236" font-size="14" font-weight="400" fill="#5B6675" text-anchor="start">3 tasks</text>
 </svg>

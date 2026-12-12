@@ -1,0 +1,61 @@
+diff --git a/tests/installed/gate.py b/tests/installed/gate.py
+--- a/tests/installed/gate.py
++++ b/tests/installed/gate.py
+@@ -41,6 +41,7 @@
+     'Change the greeting returned by src/greet.js from "Hello" to "Shalom". '
+     "Keep the exported function name."
+ )
++OLLAMA_CARD_GOAL = 'שנה את הברכה של הפרויקט מ-"Hello" ל-"Shalom" והוסף בדיקה לטקסט החדש'
+ BIDI = re.compile("[⁦-⁩]")
+
+ 
+@@ -483,7 +484,49 @@
+                 self.fail(f"the model's change is not on the integration branch: {body!r}")
+
+         self.scenario("ollama", "ollama-app", repo, OLLAMA_GOAL, "ollama", shalom)
++        self.ollama_card()
+         self.notes.append(f"ollama: ran model {model}")
++
++    def ollama_card(self):
++        project = "ollama-card"
++        repo = self.make_project(
++            project,
++            {
++                "README.md": "# Greeting\n\nRun tests with python3 -m unittest discover.\n",
++                "greeting.py": 'def greeting(name):\n    return f"Hello, {name}!"\n',
++                "test_greeting.py": (
++                    "import unittest\n\n"
++                    "from greeting import greeting\n\n\n"
++                    "class GreetingTest(unittest.TestCase):\n"
++                    "    def test_greeting(self):\n"
++                    '        self.assertEqual(greeting("Dana"), "Hello, Dana!")\n'
++                ),
++            },
++        )
++
++        def check_card(repo_dir, tip):
++            tests = self.git(repo_dir, "diff", "--name-only", "--diff-filter=AM", "main",
++                             tip, "--", ":(glob)**/test*.py")
++            if not tests:
++                self.fail("the integration commit does not add or update a Python test")
++            with tempfile.TemporaryDirectory(dir=self.base) as checkout:
++                self.git(checkout, "clone", "--quiet", "--single-branch",
++                         "--branch", "knobler/integration", repo_dir, ".")
++                greeting = self.run(
++                    [
++                        "python3", "-B", "-c",
++                        'from greeting import greeting; '
++                        'assert greeting("Dana") == "Shalom, Dana!"',
++                    ],
++                    cwd=checkout,
++                )
++                if greeting.returncode:
++                    self.fail(f"unexpected greeting in the integration commit: {greeting.stderr.strip()}")
++                suite = self.run(["python3", "-B", "-m", "unittest", "discover"], cwd=checkout)
++                if suite.returncode or not re.search(r"Ran [1-9][0-9]* tests? in", suite.stderr):
++                    self.fail(f"integration tests did not pass: {suite.stdout}{suite.stderr}")
++
++        self.scenario("ollama-card", project, repo, OLLAMA_CARD_GOAL, "ollama", check_card)
+
+     def network(self):
+         """CORE-07 sample: the daemon holds no outbound connection and listens only where

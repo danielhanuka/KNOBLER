@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Recovery" font-family='Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Recovery</title>
+<defs><marker id="a-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5B6675" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2D5BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12A150" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="26" font-weight="800" fill="#0B0F14" text-anchor="start">Recovery</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#5B6675" text-anchor="start">Stopping loses nothing. A backup is only trusted after a verified restore.</text>
+<g transform="translate(1126 30) scale(0.26562)"><line x1="27.94" y1="100.06" x2="20.87" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="91.50" x2="11.17" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="78.24" x2="5.08" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="13.00" y1="64.00" x2="3.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="49.76" x2="5.08" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="36.50" x2="11.17" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="27.94" y1="27.94" x2="20.87" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="36.50" y1="16.37" x2="33.50" y2="11.17" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="49.76" y1="10.87" x2="48.21" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="64.00" y1="13.00" x2="64.00" y2="3.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="78.24" y1="10.87" x2="79.79" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="89.00" y1="20.70" x2="94.50" y2="11.17" stroke="#2D5BFF" stroke-width="5" stroke-linecap="round"/><line x1="100.06" y1="27.94" x2="107.13" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="36.50" x2="116.83" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="49.76" x2="122.92" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="115.00" y1="64.00" x2="125.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="78.24" x2="122.92" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="91.50" x2="116.83" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="100.06" y1="100.06" x2="107.13" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="42" fill="#0B0F14"/><path d="M47 43 V85 M47 67 L78 92" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 67 L87 25" fill="none" stroke="#2D5BFF" stroke-width="7.5" stroke-linecap="round"/></g>
+<rect x="40" y="112" width="1120" height="150" rx="14" fill="none" stroke="#D5DCE4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="58" y="138" font-size="13" font-weight="600" fill="#5B6675" text-anchor="start">Interrupted run</text>
+<rect x="60" y="150" width="184" height="88" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="152.0" y="192.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Running</text>
+<text x="152.0" y="209.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">a step is in flight</text>
+<rect x="284" y="150" width="184" height="88" rx="10" fill="#FCEAEB" stroke="#E5484D" stroke-width="1.5"/>
+<text x="376.0" y="192.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">STOP</text>
+<text x="376.0" y="209.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">owner or crash</text>
+<path d="M 244 194 L 282 194" fill="none" stroke="#E5484D" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-r)"/>
+<rect x="508" y="150" width="184" height="88" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="600.0" y="183.5" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Partial work kept</text>
+<text x="600.0" y="201.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">worktree, journal and</text>
+<text x="600.0" y="218.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">evidence are preserved</text>
+<path d="M 468 194 L 506 194" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="732" y="150" width="184" height="88" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="824.0" y="192.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Resume</text>
+<text x="824.0" y="209.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">from the last confirmed state</text>
+<path d="M 692 194 L 730 194" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="956" y="150" width="184" height="88" rx="10" fill="#E5F5EC" stroke="#12A150" stroke-width="1.5"/>
+<text x="1048.0" y="183.5" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Done once</text>
+<text x="1048.0" y="201.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">each step completes</text>
+<text x="1048.0" y="218.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">exactly once</text>
+<path d="M 916 194 L 954 194" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="40" y="292" width="1120" height="270" rx="14" fill="none" stroke="#D5DCE4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="58" y="318" font-size="13" font-weight="600" fill="#5B6675" text-anchor="start">Backup and verified restore</text>
+<rect x="60" y="338" width="150" height="130" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="135.0" y="391.75" font-size="13.5" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>kn export create</text>
+<text x="135.0" y="408.75" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">the daemon writes</text>
+<text x="135.0" y="425.75" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">a versioned export</text>
+<rect x="246" y="338" width="150" height="130" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="321.0" y="384.5" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Export</text>
+<text x="321.0" y="401.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">manifest and checksum,</text>
+<text x="321.0" y="418.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">lists what to re-pair,</text>
+<text x="321.0" y="435.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">no credentials</text>
+<path d="M 210 403 L 244 403" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="432" y="338" width="150" height="130" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="507.0" y="383.25" font-size="13.5" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>kn export restore</text>
+<text x="507.0" y="400.25" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">into an empty private</text>
+<text x="507.0" y="417.25" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">root; a non-empty root or</text>
+<text x="507.0" y="434.25" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">a corrupt export is refused</text>
+<path d="M 396 403 L 430 403" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="618" y="338" width="150" height="130" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="693.0" y="393.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Verify</text>
+<text x="693.0" y="410.0" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">record counts, hashes,</text>
+<text x="693.0" y="427.0" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">readable Hebrew history</text>
+<path d="M 582 403 L 616 403" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="804" y="338" width="150" height="130" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="879.0" y="384.5" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Side daemon</text>
+<text x="879.0" y="401.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">started on the restored</text>
+<text x="879.0" y="418.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">root and checked; the</text>
+<text x="879.0" y="435.5" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">old root is untouched</text>
+<path d="M 768 403 L 802 403" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="990" y="338" width="150" height="130" rx="10" fill="#E5F5EC" stroke="#12A150" stroke-width="1.5"/>
+<text x="1065.0" y="393.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Switch</text>
+<text x="1065.0" y="410.0" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">only after validation;</text>
+<text x="1065.0" y="427.0" font-size="12" font-weight="400" fill="#5B6675" text-anchor="middle">then re-pair devices</text>
+<path d="M 954 403 L 988 403" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<text x="60" y="508" font-size="13.5" font-weight="400" fill="#5B6675" text-anchor="start">The store-level export and restore are merged and tested (T12, T46). The kn export commands that reach them are merged (T129).</text>
+<text x="60" y="532" font-size="13.5" font-weight="400" fill="#5B6675" text-anchor="start">Recovery steps count as verified only when the owning task records a replay. See docs/RECOVERY.md.</text>
+<text x="40" y="600" font-size="14.5" font-weight="600" fill="#0B0F14" text-anchor="start">Keep the existing root until the restored copy passes validation.</text>
+</svg>

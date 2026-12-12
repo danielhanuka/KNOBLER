@@ -4,7 +4,6 @@
 use std::{
     env, fs,
     io::{self, BufRead, BufReader},
-    net::SocketAddr,
     os::unix::{
         fs::{DirBuilderExt, OpenOptionsExt},
         process::CommandExt,
@@ -27,7 +26,7 @@ kn — לקוח שורת הפקודה של KNOBLER
   kn adapter list                הצגת המתאמים הכשירים לבחירה
   kn adapter select --adapter ID [--model MODEL]   שמירת בחירת המתאם והמודל
   kn service start|stop|status   הפעלה, עצירה ומצב של השירות knoblerd
-  kn service plist|install [--port N] [--lan ADDR:PORT]...   הדפסת קובץ LaunchAgent או התקנתו וטעינתו מחדש (--lan: האזנה לטלפון ברשת מקומית מאושרת; בלעדיו רק לולאה מקומית)
+  kn service plist|install [--port N] [--lan ADDR:PORT|IFACE:PORT]...   הדפסת קובץ LaunchAgent או התקנתו וטעינתו מחדש (--lan: האזנה לטלפון ברשת מקומית מאושרת; בלעדיו רק לולאה מקומית)
   kn web --project P             כתובת מאומתת ללקוח הרשת המקומי
   kn events --project P [--from N] [--follow]   אירועים אחרי הרצף N
 
@@ -44,16 +43,36 @@ kn — לקוח שורת הפקודה של KNOBLER
   kn device pair --project P --device-public HEX   קוד התאמה חד־פעמי לטלפון (מפתח המכשיר שלו, 64 תווים הקס)
   kn device list --project P     המכשירים המותאמים ומצבם
   kn device revoke --project P [--device ID]   ביטול מכשיר (או כל המכשירים והחיבורים של הפרויקט)
-  kn export <פעולה>
+  kn device grant --project P --device ID --pty ID [--seconds N]   הרשאת הקלדה זמנית של טלפון במסוף אחד (עד 3600 שניות)
+  kn device grant-revoke --project P --device ID [--pty ID]   ביטול הרשאת הקלדה
+  kn export create --out DIR     יצירת גיבוי דרך השירות הפועל
+  kn export restore --from DIR --root NEWROOT   שחזור ללא שירות לתיקיית נתונים ריקה
 ";
 
 fn main() -> ExitCode {
     let mut args: Vec<String> = env::args().skip(1).collect();
-    let root = match take_option(&mut args, "--root") {
+    let root_option = take_option(&mut args, "--root");
+    let explicit_root = root_option.is_some();
+    let root = match root_option {
         Some(root) => Ok(PathBuf::from(root)),
         None => knoblerd::data_root(),
     };
     let root = match root {
+        Ok(root)
+            if !root.is_absolute()
+                && args.first().is_some_and(|a| a == "export")
+                && args.get(1).is_some_and(|a| a == "restore") =>
+        {
+            match env::current_dir() {
+                Ok(current) => current.join(root),
+                Err(_) => {
+                    eprintln!(
+                        "לא ניתן לקבוע את תיקיית היעד. הנתונים נשמרו. בדקו את הנתיב ונסו שוב."
+                    );
+                    return ExitCode::from(1);
+                }
+            }
+        }
         Ok(root) if root.is_absolute() => root,
         _ => {
             eprintln!(
@@ -69,6 +88,8 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         ["doctor"] => doctor(&root),
+        ["export", "restore", ..] if !explicit_root => usage(),
+        ["export", action, ..] => export_command(&root, action, args[2..].to_vec()),
         ["adapter", action, ..] => adapter_command(&root, action, args[2..].to_vec()),
         ["service", action, ..] => service(&root, action, args[2..].to_vec()),
         ["web", ..] | ["events", ..] => {
@@ -167,8 +188,129 @@ fn report(response: &Value) -> ExitCode {
     ExitCode::from(1)
 }
 
+fn absolute_path(path: &str) -> io::Result<PathBuf> {
+    let path = PathBuf::from(path);
+    if path.is_absolute() {
+        Ok(path)
+    } else {
+        Ok(env::current_dir()?.join(path))
+    }
+}
+
+fn export_command(root: &Path, action: &str, mut rest: Vec<String>) -> ExitCode {
+    match action {
+        "create" => {
+            let Some(out) = take_option(&mut rest, "--out") else {
+                return usage();
+            };
+            if !rest.is_empty() || out.is_empty() {
+                return usage();
+            }
+            let Ok(out) = absolute_path(&out) else {
+                eprintln!("לא ניתן לקבוע את תיקיית הגיבוי. הנתונים נשמרו. בדקו את הנתיב ונסו שוב.");
+                return ExitCode::from(1);
+            };
+            let mut client = match connect(root) {
+                Ok(client) => client,
+                Err(code) => return code,
+            };
+            let Ok(op_id) = knoblerd::random_id() else {
+                return ExitCode::from(71);
+            };
+            let mut params = knoblerd::params(&op_id, "local", 0);
+            let mut payload = knobler_proto::Object::new();
+            payload.insert(
+                "out".into(),
+                Value::String(out.to_string_lossy().into_owned()),
+            );
+            params.insert("payload".into(), Value::Object(payload));
+            match client.call("export.create", params, |_| {}) {
+                Ok(response) => report(&response),
+                Err(error) => lost(error),
+            }
+        }
+        "restore" => {
+            let Some(from) = take_option(&mut rest, "--from") else {
+                return usage();
+            };
+            if !rest.is_empty() || from.is_empty() {
+                return usage();
+            }
+            restore_export(Path::new(&from), root)
+        }
+        _ => usage(),
+    }
+}
+
+fn restore_export(from: &Path, root: &Path) -> ExitCode {
+    // Stage alongside the destination, so verification finishes before publication.
+    // Reject symlinks and anything already present in the data root.
+    match fs::symlink_metadata(root) {
+        Ok(meta)
+            if meta.is_dir()
+                && fs::read_dir(root).is_ok_and(|mut entries| entries.next().is_none()) => {}
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+        _ => {
+            eprintln!(
+                "תיקיית הנתונים אינה ריקה או אינה תיקייה מתאימה. הנתונים הקיימים נשמרו. בחרו תיקייה חדשה או ריקה ונסו שוב."
+            );
+            return ExitCode::from(1);
+        }
+    }
+    let Some(parent) = root.parent() else {
+        return usage();
+    };
+    let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+        let staged = tempfile::tempdir_in(parent)?;
+        drop(knobler_store::Store::restore(
+            from,
+            &staged.path().join("store"),
+        )?);
+        // knoblerd refuses a data root that is not private, and the journal holds the owner's history.
+        make_private(staged.path())?;
+        fs::rename(staged.path(), root)?;
+        fs::File::open(parent)?.sync_all()?;
+        Ok(())
+    })();
+    match result {
+        Ok(()) => {
+            println!(
+                "הגיבוי שוחזר לתיקיית נתונים חדשה. יש להתאים מחדש את המכשירים לפי הרשימה בגיבוי."
+            );
+            ExitCode::SUCCESS
+        }
+        Err(_) => {
+            eprintln!(
+                "השחזור נכשל: הגיבוי פגום, שונה או אינו נגיש, או שתיקיית היעד אינה זמינה. הנתונים הקיימים נשמרו. בדקו את הגיבוי ובחרו תיקייה ריקה ונסו שוב."
+            );
+            ExitCode::from(1)
+        }
+    }
+}
+
+/// Directories 0700 and files 0600, recursively; symlinks are refused.
+fn make_private(path: &Path) -> io::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let meta = fs::symlink_metadata(path)?;
+    if meta.file_type().is_symlink() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "symlink in restored data",
+        ));
+    }
+    if meta.is_dir() {
+        fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
+        for entry in fs::read_dir(path)? {
+            make_private(&entry?.path())?;
+        }
+    } else {
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
+    }
+    Ok(())
+}
+
 fn kcp(root: &Path, family: &str, action: &str, mut rest: Vec<String>) -> ExitCode {
-    let method = format!("{family}.{action}");
+    let method = format!("{family}.{}", action.replace('-', "."));
     let known = matches!(family, "project" | "conversation" | "step" | "export")
         && action
             .as_bytes()
@@ -182,7 +324,10 @@ fn kcp(root: &Path, family: &str, action: &str, mut rest: Vec<String>) -> ExitCo
             ("plan", "propose" | "approve" | "reject" | "revise")
                 | ("run", "start" | "stop" | "resume" | "rewind" | "fork")
                 | ("approval", "answer")
-                | ("device", "pair" | "revoke" | "list")
+                | (
+                    "device",
+                    "pair" | "revoke" | "list" | "grant" | "grant-revoke"
+                )
         );
     if !known {
         return usage();
@@ -232,18 +377,27 @@ fn kcp(root: &Path, family: &str, action: &str, mut rest: Vec<String>) -> ExitCo
         ("--digest", "digest"),
         ("--device", "device_id"),
         ("--device-public", "device_public"),
+        ("--pty", "pty_id"),
     ] {
         if let Some(value) = take_option(&mut rest, flag) {
             sugar.push((key, value));
         }
     }
-    if !sugar.is_empty() {
+    let seconds = match take_option(&mut rest, "--seconds").map(|n| n.parse::<u64>()) {
+        None => None,
+        Some(Ok(n)) => Some(n),
+        Some(Err(_)) => return usage(),
+    };
+    if !sugar.is_empty() || seconds.is_some() {
         let mut payload = match params.remove("payload") {
             Some(Value::Object(object)) => object,
             _ => knobler_proto::Object::new(),
         };
         for (key, value) in sugar {
             payload.insert(key.into(), Value::String(value));
+        }
+        if let Some(n) = seconds {
+            payload.insert("seconds".into(), Value::Number(n.to_string()));
         }
         params.insert("payload".into(), Value::Object(payload));
     }
@@ -443,33 +597,34 @@ fn daemon_binary() -> PathBuf {
 /// not an approved local-network address, or no fixed port (a LaunchAgent restarts the
 /// daemon, so a random port would strand the paired phone). For `install` the address
 /// must also belong to an interface of this Mac right now.
-fn lan_options(rest: &mut Vec<String>, install: bool) -> Result<Vec<SocketAddr>, ExitCode> {
-    let mut lan = Vec::new();
+fn lan_options(rest: &mut Vec<String>, install: bool) -> Result<Vec<knoblerd::LanSpec>, ExitCode> {
+    let mut lan: Vec<knoblerd::LanSpec> = Vec::new();
     while let Some(text) = take_option(rest, "--lan") {
-        let Ok(address) = text.parse::<SocketAddr>() else {
+        let Ok(spec) = text.parse::<knoblerd::LanSpec>() else {
             eprintln!(
-                "הערך של {} חייב להיות כתובת ופתחה, לדוגמה {}. דבר לא השתנה.",
+                "הערך של {} חייב להיות כתובת ופתחה או ממשק ופתחה, לדוגמה {} או {}. דבר לא השתנה.",
                 iso("--lan"),
-                iso("192.168.1.20:47834")
+                iso("192.168.1.20:47834"),
+                iso("en0:47834")
             );
             return Err(ExitCode::from(64));
         };
-        if !knoblerd::lan_address_approved(address) || address.port() == 0 {
+        if !spec.approved() || spec.port() == 0 {
             eprintln!(
                 "הכתובת {} אינה ברשת מקומית מאושרת (פרטית, מקומית או link-local) עם פתחה קבועה. דבר לא השתנה.",
-                iso(address)
+                iso(&spec)
             );
             return Err(ExitCode::from(77));
         }
-        if install && knoblerd::interface_of(address.ip()).is_none() {
+        if install && !knoblerd::interfaces().is_some_and(|list| spec.resolve(&list).is_some()) {
             eprintln!(
-                "הכתובת {} אינה שייכת לאף ממשק רשת ב־Mac הזה כעת. חברו את ה־Mac לרשת ובחרו את כתובתו. דבר לא השתנה.",
-                iso(address.ip())
+                "{} אינו שייך לאף ממשק רשת ב־Mac הזה כעת, או שאין לו כתובת מקומית מאושרת. חברו את ה־Mac לרשת ובחרו את הממשק או הכתובת. דבר לא השתנה.",
+                iso(&spec)
             );
             return Err(ExitCode::from(77));
         }
-        if !lan.contains(&address) {
-            lan.push(address);
+        if !lan.contains(&spec) {
+            lan.push(spec);
         }
     }
     if !rest.is_empty() {
@@ -733,10 +888,11 @@ fn lan_lines(response: &Value) -> Vec<Line> {
                     format!("מאזין ב־{} (רשת מקומית מאושרת).", iso(address)),
                 ),
                 _ => (
-                    None,
+                    Some(false),
                     format!(
-                        "הכתובת {} מוגדרת אך אינה פעילה (אינה קיימת כעת באף ממשק). ההאזנה תיפתח כשהכתובת תופיע; בינתיים השירות המקומי פועל.",
-                        iso(address)
+                        "ההאזנה {} מוגדרת אך אינה פעילה (הכתובת אינה קיימת כעת באף ממשק), ולכן הטלפון לא יתחבר. הצעד הבא: חברו את ה־Mac לרשת, או התקינו מחדש עם שם ממשק שעוקב אחרי הכתובת: {}.",
+                        iso(address),
+                        iso("kn service install --lan en0:PORT")
                     ),
                 ),
             };

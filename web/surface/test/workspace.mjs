@@ -15,7 +15,7 @@ import { createHost, copiedText } from "./dom.mjs";
 
 const parts = await loadParts();
 const built = createBundle(parts);
-const file = join(tmpdir(), `knobler-surface-t51-${process.pid}.js`);
+const file = join(tmpdir(), `knobler-surface-t51-${process.pid}.mjs`);
 await writeFile(file, built.moduleSource);
 const kit = await import(pathToFileURL(file).href);
 await rm(file, { force: true });

@@ -7,33 +7,33 @@ import WebKit
 @MainActor
 final class WorkspaceSurfaceHost: NSObject, ObservableObject {
     let webView: WKWebView
-    let window: NSWindow
+    private let window: NSWindow?
     private let sink = SurfaceMessageSink()
     private let navigation = SurfaceNavigation()
     private(set) var commands: [JSONObject] = []
     private var isLoaded = false
     private var loadError: Error?
 
-    override init() {
+    init(presentsWindow: Bool = true) {
         let content = WKUserContentController()
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = content
         configuration.websiteDataStore = .nonPersistent()
         webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 900, height: 700), configuration: configuration)
-        window = NSWindow(
+        window = presentsWindow ? NSWindow(
             contentRect: NSRect(x: 80, y: 80, width: 900, height: 700),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
-        )
+        ) : nil
         super.init()
         sink.owner = self
         navigation.owner = self
         content.add(sink, name: "surface")
         webView.navigationDelegate = navigation
-        window.contentView = webView
-        window.title = WorkspaceCopy.editor
-        window.orderBack(nil)
+        window?.contentView = webView
+        window?.title = WorkspaceCopy.editor
+        window?.orderBack(nil)
     }
 
     deinit {
@@ -81,7 +81,7 @@ final class WorkspaceSurfaceHost: NSObject, ObservableObject {
 
     func didFinish() {
         isLoaded = true
-        window.orderFrontRegardless()
+        window?.orderFrontRegardless()
         webView.layoutSubtreeIfNeeded()
         loadSignal?(.success(()))
         loadSignal = nil

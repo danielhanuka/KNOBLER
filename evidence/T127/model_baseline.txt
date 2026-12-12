@@ -1,0 +1,1 @@
+BLOCKED confinement: this session cannot apply OS confinement, so the daemon refuses to run real steps (sandbox-exec: sandbox_apply: Operation not permitted); run the gate in a plain shell outside any sandbox

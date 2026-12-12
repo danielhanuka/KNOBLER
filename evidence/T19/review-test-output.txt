@@ -1,0 +1,54 @@
+iPhone SDK type-check: ok
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Phone against the real daemon over TLS (IOS-01, IOS-02, SEC-06)" started.
+◇ Suite "Phone pairing (SEC-06)" started.
+◇ Suite "iPhone shell (IOS-01, HEB-01)" started.
+◇ Test "pair; same plan, diff and status; one dispatch from two approvals; STOP; revoke refuses" started.
+◇ Test "a confirmation not signed by the offered Mac stores nothing" started.
+◇ Test "the certificate carries the channel key and forms a TLS identity" started.
+◇ Test "an invitation is read from the kn output; public addresses are refused" started.
+◇ Test "diff lines are classified and stay free of bidi controls" started.
+◇ Test "owner scenario against kcp-mock shows the same plan, diff and status as the Mac at the same revision" started.
+◇ Test "trust expiry stops signing; the sequence number never moves back" started.
+◇ Test "WebSocket endpoint also reaches the mock" started.
+◇ Test "Info.plist spec declares Hebrew development region" started.
+◇ Test "plan rows use the same catalog labels, order and values as the Mac proposal card" started.
+◇ Test "screens of an empty state show Hebrew empty copy and disable every action" started.
+◇ Test "sources have no physical left/right layout, no bidi controls, and pin RTL + Hebrew" started.
+◇ Test "iPhone chrome strings are complete Hebrew" started.
+◇ Test "launch arguments configure endpoint, tab and scenario" started.
+✔ Test "diff lines are classified and stay free of bidi controls" passed after 0.001 seconds.
+✔ Test "plan rows use the same catalog labels, order and values as the Mac proposal card" passed after 0.001 seconds.
+✔ Test "screens of an empty state show Hebrew empty copy and disable every action" passed after 0.001 seconds.
+✔ Test "Info.plist spec declares Hebrew development region" passed after 0.001 seconds.
+✔ Test "iPhone chrome strings are complete Hebrew" passed after 0.001 seconds.
+✔ Test "an invitation is read from the kn output; public addresses are refused" passed after 0.001 seconds.
+✔ Test "launch arguments configure endpoint, tab and scenario" passed after 0.001 seconds.
+✔ Test "sources have no physical left/right layout, no bidi controls, and pin RTL + Hebrew" passed after 0.013 seconds.
+✔ Test "the certificate carries the channel key and forms a TLS identity" passed after 0.020 seconds.
+✔ Test "a confirmation not signed by the offered Mac stores nothing" passed after 0.023 seconds.
+✔ Test "trust expiry stops signing; the sequence number never moves back" passed after 0.023 seconds.
+✔ Suite "Phone pairing (SEC-06)" passed after 0.023 seconds.
+✔ Test "WebSocket endpoint also reaches the mock" passed after 0.454 seconds.
+✔ Test "owner scenario against kcp-mock shows the same plan, diff and status as the Mac at the same revision" passed after 0.536 seconds.
+✔ Suite "iPhone shell (IOS-01, HEB-01)" passed after 0.536 seconds.
+T19 proposed mac: planRev=1 events=4 plan=בהצעה rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=-
+T19 proposed phone: planRev=1 events=4 plan=בהצעה rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=-
+T19 replay: refused, next_seq=6
+T19 concurrent approve [mac, phone]: ["accepted", "refused stale_revision"]
+T19 approved mac: planRev=2 events=5 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=-
+T19 approved phone: planRev=2 events=5 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=-
+T19 start: success()
+T19 after reconnect mac: planRev=2 events=6 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=בהרצה
+T19 after reconnect phone: planRev=2 events=6 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=בהרצה
+T19 after phone STOP mac: planRev=2 events=7 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=נעצר
+T19 after phone STOP phone: planRev=2 events=7 plan=לאחר אישור rows=["work/S1/x", "COR", "evidence/S1/REPORT.md", "$0"] diffLines=0 run=נעצר
+T19 phone-only approve: accepted
+T19 signed STOP after revoke: refused device_revoked
+T19 new TLS connection with the revoked key: refused
+T19 STOP after revoke: failure(KnoblerKit.KCPClientError.notConnected)
+✔ Test "pair; same plan, diff and status; one dispatch from two approvals; STOP; revoke refuses" passed after 18.699 seconds.
+✔ Suite "Phone against the real daemon over TLS (IOS-01, IOS-02, SEC-06)" passed after 18.699 seconds.
+✔ Test run with 14 tests in 3 suites passed after 18.700 seconds.

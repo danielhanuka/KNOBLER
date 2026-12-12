@@ -508,3 +508,137 @@ fn an_unannounced_phone_cannot_complete_tls_pairing() {
     assert!(pair(daemon.lan[0], &announced, &offer, now()).is_ok());
     assert!(pair(daemon.lan[0], &announced, &offer, now()).is_err());
 }
+
+/// The event bodies of `events` (bare or wrapped in a notification envelope).
+fn bodies(events: &[Value]) -> Vec<Object> {
+    events
+        .iter()
+        .map(|event| {
+            let object = event.as_object().unwrap();
+            object
+                .get("params")
+                .and_then(|params| params.as_object().ok())
+                .and_then(|params| params.get("event"))
+                .unwrap_or(event)
+                .as_object()
+                .unwrap()
+                .clone()
+        })
+        .collect()
+}
+
+/// `device_id` in the payload of the first event of `kind` for `entity`, and whether one exists.
+fn device_of(events: &[Object], kind: &str, entity: &str) -> Option<Option<String>> {
+    events
+        .iter()
+        .find(|body| {
+            String::decode(body.get("kind").unwrap()).unwrap() == kind
+                && String::decode(body.get("entity").unwrap()).unwrap() == entity
+        })
+        .map(|body| {
+            body.get("payload")
+                .and_then(|payload| payload.as_object().ok())
+                .and_then(|payload| payload.get("device_id"))
+                .map(|id| String::decode(id).unwrap())
+        })
+}
+
+/// T122 (1): an event caused by a paired device names it; the same command over the local
+/// socket names none, and a local client cannot forge one.
+#[test]
+fn events_caused_by_a_phone_carry_its_device_id_and_local_ones_none() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("root");
+    let daemon = start(root, &["127.0.0.1:0"]);
+    local(root, "project.create", 0, {
+        let mut payload = Object::new();
+        payload.insert("name".into(), "phone".to_string().encode());
+        payload
+    });
+    local(root, "plan.propose", 0, plan_payload("plan-phone"));
+    local(root, "plan.propose", 0, plan_payload("plan-mac"));
+
+    // Through the TLS listener, signed by the paired device.
+    let mut phone = Phone::pair(root, &daemon, "iphone-prov");
+    let mut session = phone.session();
+    let (approved, _) = phone.call(
+        &mut session,
+        &command(
+            "approve-phone",
+            "plan.approve",
+            1,
+            plan_payload("plan-phone"),
+        ),
+    );
+    assert!(is_success(&approved), "{}", approved.to_json());
+    // The same approve over the Unix socket (before any STOP, which halts the project); the
+    // client even tries to name a device.
+    let mut payload = plan_payload("plan-mac");
+    payload.insert("device_id".into(), "iphone-prov".to_string().encode());
+    let approved = local(root, "plan.approve", 1, payload);
+    assert!(is_success(&approved), "{}", approved.to_json());
+
+    // STOP from the phone, then from the Mac.
+    let mut stop = Object::new();
+    stop.insert("run_id".into(), "run-phone".to_string().encode());
+    let (stopped, _) = phone.call(&mut session, &command("stop-phone", "run.stop", 0, stop));
+    assert!(is_success(&stopped), "{}", stopped.to_json());
+    let mut stop = Object::new();
+    stop.insert("run_id".into(), "run-mac".to_string().encode());
+    stop.insert("device_id".into(), "iphone-prov".to_string().encode());
+    let stopped = local(root, "run.stop", 0, stop);
+    assert!(is_success(&stopped), "{}", stopped.to_json());
+
+    let events = bodies(&local_events(root));
+    let shown: Vec<String> = events
+        .iter()
+        .map(|body| Value::Object(body.clone()).to_json())
+        .collect();
+    println!("{}", shown.join("\n"));
+    let device = Some(Some("iphone-prov".to_string()));
+    assert_eq!(device_of(&events, "plan.approved", "plan-phone"), device);
+    assert_eq!(device_of(&events, "run.stopped", "run-phone"), device);
+    assert_eq!(device_of(&events, "plan.approved", "plan-mac"), Some(None));
+    assert_eq!(device_of(&events, "run.stopped", "run-mac"), Some(None));
+}
+
+/// T122 (2): `--lan IFACE:PORT` resolves the interface's approved address at start.
+#[test]
+fn an_interface_form_listener_on_lo0_accepts_a_pairing() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("root");
+    let daemon = start(root, &["lo0:0"]);
+    assert_eq!(daemon.lan.len(), 1, "lo0 resolved and bound");
+    assert!(daemon.lan[0].ip().is_loopback(), "{:?}", daemon.lan);
+    local(root, "project.create", 0, {
+        let mut payload = Object::new();
+        payload.insert("name".into(), "phone".to_string().encode());
+        payload
+    });
+    let mut phone = Phone::pair(root, &daemon, "iphone-lo0");
+    let mut session = phone.session();
+    let (subscribed, _) = phone.call(
+        &mut session,
+        &command("sub-lo0", "events.subscribe", 0, Object::new()),
+    );
+    assert!(is_success(&subscribed), "{}", subscribed.to_json());
+    let (code, doctor, _) = {
+        let output = Command::new(KN)
+            .arg("--root")
+            .arg(root)
+            .arg("doctor")
+            .output()
+            .unwrap();
+        (
+            output.status.code(),
+            String::from_utf8(output.stdout).unwrap(),
+            (),
+        )
+    };
+    let line = doctor
+        .lines()
+        .find(|line| line.contains("האזנה לטלפון"))
+        .unwrap_or_else(|| panic!("{code:?} {doctor}"));
+    println!("{line}");
+    assert!(line.starts_with('✓') && line.contains("lo0"), "{line}");
+}

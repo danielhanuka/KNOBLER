@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כרטיס הבדיקה של KNOBLER</title>
+<meta name="claude:search" content="רשימת בדיקה אינטראקטיבית בעברית לקבלת גרסה מותקנת של סביבת פיתוח: חמישה שלבים, פקודות עם כפתור העתקה, תיבות סימון לכל תוצאה צפויה ושדות לרישום מזהי הרצה והערות. בסוף מעתיקים סיכום טקסט של כל התוצאות. דומה לטופס קבלה או צ'קליסט בדיקות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4b5660,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7cb8d4);--panel:light-dark(#e3ecf0,#172630);--rule:light-dark(#c9d6dc,#2a3d48);--ok:light-dark(#1d6b3a,#6fd39a);--bad:light-dark(#b00d07,#ff8a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,"Arial Hebrew",system-ui,sans-serif;overflow-x:clip}
+header{border-top:6px solid var(--red);padding:20px 16px 8px;max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;margin-bottom:10px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Frank Ruhl Libre",serif;margin:0 0 10px}
+h2{font:700 26px/1.15 "Frank Ruhl Libre",serif;margin:0}
+p{margin:.4em 0;max-width:70ch}
+.lede{font-size:18px;color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);border-block:1px solid var(--rule);padding:8px 0;margin:12px 0 18px}
+.meta b{color:var(--ink);font-weight:500}
+.progress{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--slate);transition:width .3s}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+section.step{background:var(--panel);margin:18px 0;padding:18px 18px 12px;border-inline-start:6px solid var(--slate)}
+section.step.done{border-inline-start-color:var(--ok)}
+section.step.fail{border-inline-start-color:var(--bad)}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.num{font:700 30px/1 "Frank Ruhl Libre",serif;color:var(--red)}
+.why{color:var(--mute);font-size:15px}
+ol.acts{margin:10px 0;padding-inline-start:22px}
+ol.acts li{margin:6px 0}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:6px 0 2px;direction:ltr}
+.cmd code{flex:1;background:var(--bg);border:1px solid var(--rule);padding:8px 10px;font:14px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;text-align:left}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--slate);background:var(--bg);color:var(--slate);cursor:pointer}
+button:hover{background:var(--slate);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.checks{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--rule)}
+.checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.seg{display:flex}
+.seg label{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--rule);cursor:pointer;font-size:15px;background:var(--bg)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:700}
+.seg label:has(input[value=pass]:checked){background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.seg label:has(input[value=fail]:checked){background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.seg label:has(input:focus-visible){outline:3px solid var(--red)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 6px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],textarea{font:16px Heebo,system-ui,sans-serif;padding:9px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.note{font-size:14px;color:var(--mute);border-inline-start:3px solid var(--red);padding-inline-start:10px;margin:10px 0}
+.final{background:var(--ink);color:var(--bg);padding:20px 18px;margin-top:26px}
+.final h2{color:var(--bg)}
+.final p{color:inherit}
+.final button{border-color:var(--bg);color:var(--bg);background:transparent}
+.final button:hover{background:var(--bg);color:var(--ink)}
+.final pre{background:rgba(127,127,127,.15);padding:12px;white-space:pre-wrap;direction:rtl;font:14px/1.5 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<span class="tab">T23 · כרטיס הבדיקה של הבעלים</span>
+<h1>חמישה שלבים, והגרסה המותקנת שלך מאושרת</h1>
+<p class="lede">עוברים שלב אחרי שלב, מסמנים "עבר" או "נכשל" לכל תוצאה צפויה, ורושמים מזהי הרצה. בסוף מעתיקים את הסיכום ומדביקים לי בשיחה.</p>
+<div class="meta">
+<span>גרסה <b>phase2-rc8</b> (<b dir="ltr">dd645f0</b>)</span>
+<span>מודל <b dir="ltr">ollama / qwen2.5-coder:7b</b></span>
+<span>פרויקט הבדיקה <b dir="ltr">~/Developer/Experiments/knobler-test-project</b></span>
+<span>טלפון מותאם <b dir="ltr">iphone-7b5f3330</b></span>
+</div>
+<p class="note">כבר בדקתי אוטומטית על הגרסה הזאת: שער ההתקנה עבר, הצעד המרכזי עם המודל המקומי עבר 6 מתוך 6, החלון אחרי פתיחה מחדש תקין, וגיבוי ושחזור עובדים. מה שנשאר כאן דורש את הידיים והעיניים שלך: הטלפון, הקריאה והניתוק מהרשת.</p>
+</header>
+<main>
+<div class="progress" aria-live="polite"><span class="count" id="count">0 מתוך 0</span><div class="bar"><i id="fill"></i></div><button type="button" id="reset">איפוס הטופס</button></div>
+<div id="steps"></div>
+<section class="final">
+<h2>סיכום להדבקה בשיחה</h2>
+<p>הסיכום נבנה מהסימונים שלך. מעתיקים ומדביקים לי; אני רושם אותו בראיות של T23 וממשיך לשחרור.</p>
+<div class="row"><button type="button" id="copy">העתקת הסיכום</button><span class="msg" id="copymsg" role="status"></span></div>
+<pre id="summary"></pre>
+</section>
+</main>
+<script>
+{
+const P='knobler-test-project-3fc3c9441fde397';
+const KN='~/.local/opt/knobler-phase2-rc8/bin/kn';
+const REPO='~/Developer/Experiments/knobler-test-project';
+const GOAL='שנה את הברכה של הפרויקט מ-"Hello" ל-"Shalom" והוסף בדיקה לטקסט החדש';
+const steps=[
+{id:'s1',title:'פותחים, בוחרים מודל ופרויקט',why:'נקודת ההתחלה: האפליקציה המותקנת מחוברת לשירות.',
+ acts:['פותחים את קנובלר מתיקיית היישומים.','בסרגל הצד: "בחירת פרויקט" ← <span dir="ltr">knobler-test-project</span>. לוחצים "שיחה חדשה" כדי להתחיל נקי.','מעל ההודעה, "מודל השיחה": <span dir="ltr">ollama:qwen2.5-coder:7b</span>.','אופציונלי, לאישור מהטרמינל:'],
+ cmds:[KN+' doctor'],
+ checks:['בטרמינל מופיע "כל הבדיקות עברו"','האפליקציה נפתחת, הפרויקט נבחר והמודל מוצג','סרגל הצד, שדה ההודעה וכפתור STOP נראים בתוך החלון'],fields:[]},
+{id:'s2',title:'מבקשים בעברית ובודקים את התוכנית',why:'שום דבר לא נוגע בקוד לפני אישור.',
+ acts:['כותבים בשדה ההודעה ושולחים:','קוראים את כרטיס התוכנית: מטרה, קבצים, תקציב, צעדים.','לפני שמאשרים, בודקים שהפרויקט לא השתנה:'],
+ cmds:[GOAL,'git -C '+REPO+' status --short; git -C '+REPO+' log --oneline -1 main'],
+ checks:['מופיעה הצעת תוכנית בעברית עם הקבצים greeting.py ו-test_greeting.py','הפקודה לא מדפיסה שינויים, והענף main עדיין על be79a62'],fields:[]},
+{id:'s3',title:'מאשרים מהאייפון ועוקבים בדפדפן',why:'אישור מרחוק, ביקורת עצמאית, ותוצאה שאפשר לבדוק.',
+ acts:['באייפון, באפליקציית קנובלר: פותחים את התוכנית הממתינה ומאשרים.','בדפדפן במק: מריצים את הפקודה, ופותחים את הכתובת שהיא מדפיסה. אל תשתפו אותה, היא כוללת אסימון.','צופים במומחים ובביקורת, ואחרי הסיום פותחים את השינויים (Diff) ואת פלט הבדיקות.','בודקים את מה שנכנס לענף האינטגרציה:'],
+ cmds:[KN+' web --project '+P,'git -C '+REPO+' log --oneline -2 knobler/integration; git -C '+REPO+' show --stat knobler/integration | head -20'],
+ checks:['האישור מהטלפון נקלט והתוכנית במק עוברת ל"לאחר אישור"','בדפדפן רואים את הצעד, הביקורת ואת פלט הבדיקות','ב-greeting.py כתוב Shalom ונוספה בדיקה לטקסט החדש','הבדיקות עוברות'],fields:['מזהה ההרצה (run) של שלב 3']},
+{id:'s4',title:'STOP מהטלפון, פתיחה מחדש והמשך',why:'עבודה שנעצרה נשמרת, וצעד מושלם פעם אחת בלבד.',
+ acts:['מתחילים הרצה שנייה: מבקשים שינוי קטן נוסף ומאשרים.','בזמן שהיא רצה: לוחצים STOP באייפון.','סוגרים את אפליקציית המק לגמרי (⌘Q) ופותחים אותה שוב.','לוחצים "המשך ריצה" ומחכים לסיום. מוודאים ביומן:'],
+ cmds:[KN+' events --project '+P+' | tail -15'],
+ checks:['אחרי STOP ההרצה נעצרת ומופיעה הודעה שהעבודה נשמרה','אחרי פתיחה מחדש כל הכפתורים נראים, כולל "המשך ריצה"','"המשך ריצה" מחזיר את ההרצה, והצעד מסתיים פעם אחת','ביומן מופיעים run.stopped ואחריו run.resumed'],fields:['מזהה ההרצה של שלב 4']},
+{id:'s5',title:'בלי רשת, עם המודל המקומי',why:'הליבה עובדת לגמרי במצב לא מקוון, ושום חיבור לא יוצא מהמחשב.',
+ acts:['בטרמינל: עוצרים את Ollama ומפעילים אותו מחדש בלי ענן. משאירים את החלון פתוח:','בוחרים במק את המודל המקומי ollama.','מכבים Wi-Fi ומנתקים כבל רשת.','בטרמינל שני מתחילים לדגום חיבורים מתיקיית KNOBLER:','חוזרים על בקשת הברכה והבדיקה (שלב 2 ו-3, אפשר לאשר במק). בסיום לוחצים Ctrl-C בחלון הדגימה.','פותחים מחדש את הפרויקט וקוראים את ההיסטוריה והראיות.'],
+ cmds:['pkill -x ollama; OLLAMA_NO_CLOUD=1 ollama serve','cd ~/Developer/KNOBLER && sh evidence/T23/connection_sample.sh'],
+ checks:['ההרצה מסתיימת עם שינוי ובדיקה שעוברת, בלי רשת','הדגימה מסתיימת ב-"outbound (non-loopback) connections: []"','ההיסטוריה והראיות נקראות אחרי פתיחה מחדש'],fields:['מזהה ההרצה של שלב 5','חיבורים חיצוניים שנמצאו, אם היו']}
+];
+const KEY='t23-walkthrough-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.getElementById('steps');
+root.innerHTML=steps.map((s,i)=>`<section class="step" id="${s.id}" aria-labelledby="${s.id}-h">
+<div class="head"><span class="num">${i+1}</span><h2 id="${s.id}-h">${s.title}</h2></div>
+<p class="why">${s.why}</p>
+<ol class="acts">${s.acts.map(a=>`<li>${a}</li>`).join('')}</ol>
+${s.cmds.map((c,j)=>`<div class="cmd"><code id="${s.id}-c${j}">${esc(c)}</code><button type="button" data-copy="${s.id}-c${j}" aria-label="העתקה">העתקה</button></div>`).join('')}
+<ul class="checks">${s.checks.map((c,j)=>`<li><span>${c}</span><div class="seg" role="radiogroup" aria-label="${esc(c)}">
+<label><input type="radio" name="${s.id}-k${j}" value="pass"><span>עבר</span></label>
+<label><input type="radio" name="${s.id}-k${j}" value="fail"><span>נכשל</span></label></div></li>`).join('')}</ul>
+<div class="fields">${s.fields.map((f,j)=>`<label>${f}<input type="text" id="${s.id}-f${j}" dir="ltr" autocomplete="off"></label>`).join('')}
+<label>הערות או ליקוי שנמצא<textarea id="${s.id}-n"></textarea></label></div>
+</section>`).join('');
+const total=steps.reduce((n,s)=>n+s.checks.length,0);
+function load(){
+ for(const s of steps){
+  s.checks.forEach((c,j)=>{const v=st[`${s.id}-k${j}`];if(v){const r=document.querySelector(`input[name="${s.id}-k${j}"][value="${v}"]`);if(r)r.checked=true}});
+  s.fields.forEach((f,j)=>{document.getElementById(`${s.id}-f${j}`).value=st[`${s.id}-f${j}`]||''});
+  document.getElementById(`${s.id}-n`).value=st[`${s.id}-n`]||'';
+ }
+}
+function render(){
+ let done=0;const lines=['כרטיס הבדיקה T23 · phase2-rc8 (dd645f0) · '+new Date().toLocaleString('he-IL'),''];
+ steps.forEach((s,i)=>{
+  const res=s.checks.map((c,j)=>st[`${s.id}-k${j}`]);
+  done+=res.filter(Boolean).length;
+  const sec=document.getElementById(s.id);
+  sec.classList.toggle('fail',res.includes('fail'));
+  sec.classList.toggle('done',res.every(v=>v==='pass'));
+  lines.push(`שלב ${i+1}: ${s.title}`);
+  s.checks.forEach((c,j)=>lines.push(`  [${res[j]==='pass'?'עבר':res[j]==='fail'?'נכשל':'לא נבדק'}] ${c}`));
+  s.fields.forEach((f,j)=>{const v=st[`${s.id}-f${j}`];if(v)lines.push(`  ${f}: ${v}`)});
+  const n=st[`${s.id}-n`];if(n)lines.push(`  הערות: ${n}`);
+  lines.push('');
+ });
+ document.getElementById('count').textContent=`${done} מתוך ${total} סומנו`;
+ document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+ document.getElementById('summary').textContent=lines.join('\n');
+}
+root.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'){st[t.name]=t.value;save();render()}});
+root.addEventListener('input',e=>{const t=e.target;if(t.id&&(t.tagName==='TEXTAREA'||t.type==='text')){st[t.id]=t.value;save();render()}});
+root.addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;const txt=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(txt);b.textContent='הועתק';setTimeout(()=>b.textContent='העתקה',1500)}catch(err){b.textContent='סמנו והעתיקו ידנית'}});
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('copymsg');try{await navigator.clipboard.writeText(document.getElementById('summary').textContent);m.textContent='הסיכום הועתק. הדביקו אותו בשיחה.'}catch(err){m.textContent='ההעתקה נחסמה. סמנו את הטקסט למטה והעתיקו ידנית.'}});
+let armed=false;
+document.getElementById('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='ללחוץ שוב לאיפוס';setTimeout(()=>{armed=false;b.textContent='איפוס הטופס'},3000);return}armed=false;b.textContent='איפוס הטופס';st={};save();document.querySelectorAll('#steps input[type=radio]').forEach(r=>r.checked=false);load();render()});
+load();render();
+}
+</script>
+</body>
+</html>

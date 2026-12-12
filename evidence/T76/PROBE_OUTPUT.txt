@@ -1,0 +1,35 @@
+$ KNOBLERD_BIN=<main checkout>/target/debug/knoblerd evidence/T76/probe/run.sh
+ok   ANSI colors are removed, lines kept: "ok test_a\nFAIL test_b"
+ok   carriage return overwrites the line
+ok   escape sequences split across reads are handled: "xyz!"
+ok   Hebrew, Latin and emoji keep logical order and bytes
+ok   copied bytes are identical
+ok   scrollback is bounded
+ok   tab expands and stray controls are dropped: "a       bc"
+ok   first output reaches the model
+ok   later output is appended, nothing re-read
+ok   terminal is still running while streaming
+ok   exit code is shown
+ok   read-only by default
+ok   typing without a grant is refused (noGrant)
+ok   refused typing wrote zero bytes
+ok   grant opens typing for 60 s
+ok   typing under a grant is sent
+ok   typing after expiry is refused (grantExpired)
+ok   expired grant wrote nothing more and is closed
+ok   grant is capped at five minutes
+ok   revoked grant refuses typing
+ok   leaving the view closes the grant
+ok   a grant does not carry over to another terminal
+ok   exited terminal refuses typing
+ok   no write happened after any refusal
+ok   daemon PTY: line one is on the phone while the test is still running
+ok   daemon PTY: line two arrives later, in order, Hebrew intact
+ok   daemon PTY: transcript is exactly the program output: "test one: ok\ntest two: שלום ok"
+ok   daemon PTY: exit code 0 shown
+ok   daemon PTY: second terminal output is read
+ok   daemon PTY: typing without a grant is refused
+ok   daemon PTY: the PTY received zero bytes from the refused typing
+ok   daemon PTY: typing under a grant reaches the PTY: "ready\nhello\ngot:hello"
+ok   daemon PTY: typing after the grant expired is refused
+33 passed, 0 failed

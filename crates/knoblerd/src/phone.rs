@@ -29,7 +29,14 @@ pub const REPLY_BUDGET: usize = 48 * 1024;
 pub fn phone_method(method: &str) -> bool {
     matches!(
         method,
-        "project.get" | "events.subscribe" | "plan.approve" | "plan.reject" | "run.stop"
+        "project.get"
+            | "events.subscribe"
+            | "plan.approve"
+            | "plan.reject"
+            | "run.stop"
+            | "workspace.pty.list"
+            | "workspace.pty.read"
+            | "workspace.pty.write"
     )
 }
 

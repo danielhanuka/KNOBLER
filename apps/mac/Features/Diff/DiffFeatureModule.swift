@@ -35,6 +35,9 @@ public struct DiffFeatureView: View {
                 Label(HebrewCatalog.UI.diffFirstUse, systemImage: "doc.text.magnifyingglass")
                     .font(.title2.bold())
                 Spacer(minLength: 8)
+                if let branch = controller.state.latestDiff?.branch {
+                    Text(branch).font(.body.monospaced()).environment(\.layoutDirection, .leftToRight)
+                }
                 if let diff = controller.state.latestDiff, let check = diff.check {
                     HStack(spacing: 8) {
                         Text("\(HebrewCatalog.UI.checkCommandLabel):")

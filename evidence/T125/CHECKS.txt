@@ -1,0 +1,42 @@
+$ sh scripts/ci.sh --fast
+exit 0
+ct is refused for a non-repository or different path (1.426125ms)
+✔ a non-repository path gets a Hebrew error and nothing is opened (1.159958ms)
+✔ empty and relative paths are refused locally in Hebrew (0.057042ms)
+✔ a project already opened from the Mac app is read, with the same id and revision (0.138542ms)
+✔ other daemon failures are reported as unavailable, not as a bad path (0.066375ms)
+✔ the plan revision is shown beside the task (0.279417ms)
+✔ only project.* commands may name another project (6.541041ms)
+✔ skeleton (0.32275ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3140.264
+✔ surface package renders every corpus fixture with per-block direction and byte-exact copy (2.904958ms)
+✔ app package loads the shared catalog and renders every KCP error in Hebrew (0.399292ms)
+✔ app package status text and viewBlocks are Hebrew, control-free, and copy byte-exact (0.333875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.244375
+ci: ok   web test (4s)
+ci: SKIP apps/mac (SwiftPM atomic writes blocked inside nested Seatbelt sandbox)
+127 tasks (113 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 9 binaries
+ci: ok   libintl scan (REL-06) (1s)
+ci: ok   libintl scan selftest (1s)
+ci: PASS in 129s (--fast)
+הכתובת ⁨10.254.253.252:4000⁩ אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.
+fatal: invalid object name 'knobler/integration'.
+
+
+CHECKS: PASS

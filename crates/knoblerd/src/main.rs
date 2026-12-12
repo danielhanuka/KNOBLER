@@ -23,20 +23,20 @@ use std::{
 };
 
 use knobler_proto::Wire;
-use knoblerd::iso;
+use knoblerd::{LanSpec, iso};
 use rustix::fs::{FlockOperation, flock};
 
 struct Options {
     root: Option<PathBuf>,
     port: u16,
     adapter: Option<String>,
-    lan: Vec<SocketAddr>,
+    lan: Vec<LanSpec>,
     print_plist: bool,
 }
 
 fn usage() -> ExitCode {
     eprintln!(
-        "שימוש: {} [--root DIR] [--port N] [--adapter ID[:MODEL] | sim:SCENARIO] [--lan ADDR:PORT]... [--print-launch-agent]",
+        "שימוש: {} [--root DIR] [--port N] [--adapter ID[:MODEL] | sim:SCENARIO] [--lan ADDR:PORT|IFACE:PORT]... [--print-launch-agent]",
         iso("knoblerd")
     );
     ExitCode::from(64)
@@ -102,7 +102,7 @@ fn main() -> ExitCode {
         if let Some(address) = options
             .lan
             .iter()
-            .find(|address| !knoblerd::lan_address_approved(**address) || address.port() == 0)
+            .find(|spec| !spec.approved() || spec.port() == 0)
         {
             return fail(
                 77,
@@ -241,15 +241,32 @@ fn main() -> ExitCode {
         .unwrap_or(options.port);
     let origin = format!("http://127.0.0.1:{port}");
 
-    // Phone listeners: only approved local-network addresses ever get a socket. An
-    // approved address that no interface carries right now (Wi-Fi not up yet at
-    // login, or the Mac is away from home) must not take the whole service down:
-    // it stays configured and is bound as soon as the address appears.
-    let mut lan_listeners = Vec::new();
-    let mut lan_waiting = Vec::new();
-    for address in &options.lan {
-        match knobler_policy::pairing::bind_approved_lan(*address) {
-            Ok(listener) => lan_listeners.push(listener),
+    // Phone listeners: only approved local-network addresses ever get a socket. A listener
+    // whose address no interface carries right now (Wi-Fi not up yet at login, the Mac away from
+    // home, or DHCP moved it) must not take the whole service down: it stays configured, and
+    // `lan::maintain` binds it as soon as the address appears and follows it when it moves.
+    let interfaces = knoblerd::interfaces();
+    let mut lan_listeners: Vec<Option<TcpListener>> = Vec::new();
+    for spec in &options.lan {
+        let (target, waiting) = match spec {
+            LanSpec::Address(address) => (Some(*address), None),
+            LanSpec::Interface { .. } => (
+                interfaces.as_deref().and_then(|list| spec.resolve(list)),
+                Some(()),
+            ),
+        };
+        let Some(address) = target else {
+            if waiting.is_some() {
+                eprintln!(
+                    "לאף כתובת ברשת מקומית מאושרת בממשק {} אין כעת מענה. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.",
+                    iso(spec)
+                );
+            }
+            lan_listeners.push(None);
+            continue;
+        };
+        match knobler_policy::pairing::bind_approved_lan(address) {
+            Ok(listener) => lan_listeners.push(Some(listener)),
             Err(knobler_policy::pairing::PairError::OffLanDenied) => {
                 return fail(
                     77,
@@ -264,7 +281,7 @@ fn main() -> ExitCode {
                     "הכתובת {} אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.",
                     iso(address)
                 );
-                lan_waiting.push(*address);
+                lan_listeners.push(None);
             }
             Err(_) => {
                 return fail(
@@ -279,9 +296,9 @@ fn main() -> ExitCode {
     }
     let lan_bound: Vec<SocketAddr> = lan_listeners
         .iter()
+        .flatten()
         .filter_map(|listener| listener.local_addr().ok())
         .collect();
-    let lan_addrs: Vec<SocketAddr> = lan_bound.iter().chain(&lan_waiting).copied().collect();
 
     let socket = knoblerd::socket_path(&root);
     // We hold the lock, so any socket left here belongs to a dead instance.
@@ -326,13 +343,15 @@ fn main() -> ExitCode {
     // Approved steps run for real (worktree, OS sandbox, gates, merge queue) in the Git root each
     // project registered, with per-project state under the data root. No environment variable.
     daemon_runtime = daemon_runtime.with_step_state(root.join("exec"));
-    let phone_tls = if lan_addrs.is_empty() {
+    let phone_tls = if options.lan.is_empty() {
         None
     } else {
-        match daemon_runtime.phone_enable(lan_addrs.clone()) {
+        match daemon_runtime.phone_enable(options.lan.clone()) {
             Ok(tls) => {
-                for address in &lan_bound {
-                    daemon_runtime.phone_listening(*address);
+                // Already bound at start: report them at once, before the first client asks.
+                for (index, listener) in lan_listeners.iter().enumerate() {
+                    let bound = listener.as_ref().and_then(|l| l.local_addr().ok());
+                    daemon_runtime.phone_listening(index, bound);
                 }
                 Some(tls)
             }
@@ -345,26 +364,13 @@ fn main() -> ExitCode {
             }
         }
     };
+    let workspace: workspace::Shared = Arc::default();
+    daemon_runtime = daemon_runtime.with_workspace(workspace.clone());
     let runtime: rpc::Shared = Arc::new(Mutex::new(daemon_runtime));
     if let Some(tls) = phone_tls {
-        for listener in lan_listeners {
-            let (runtime, tls) = (runtime.clone(), tls.clone());
-            thread::spawn(move || lan::serve(listener, runtime, tls));
-        }
-        for address in lan_waiting {
-            let (runtime, tls) = (runtime.clone(), tls.clone());
-            thread::spawn(move || {
-                loop {
-                    thread::sleep(Duration::from_secs(5));
-                    if let Ok(listener) = knobler_policy::pairing::bind_approved_lan(address) {
-                        if let Ok(mut guard) = runtime.lock() {
-                            guard.phone_listening(address);
-                        }
-                        lan::serve(listener, runtime, tls);
-                        return;
-                    }
-                }
-            });
+        for (index, (spec, listener)) in options.lan.iter().zip(lan_listeners).enumerate() {
+            let (spec, runtime, tls) = (spec.clone(), runtime.clone(), tls.clone());
+            thread::spawn(move || lan::maintain(index, spec, listener, runtime, tls));
         }
     }
     {
@@ -393,7 +399,6 @@ fn main() -> ExitCode {
     println!("{}", knobler_proto::Value::Object(ready).to_json());
     let _ = io::stdout().flush();
 
-    let workspace: workspace::Shared = Arc::default();
     for stream in unix.incoming() {
         let Ok(stream) = stream else { continue };
         let runtime = runtime.clone();
@@ -449,11 +454,13 @@ fn serve_unix(
                 ) => {}
             Err(error) => return Err(error),
         }
-        if let Ok(events) = runtime
+        let mut guard = runtime
             .lock()
-            .map_err(|_| io::Error::other("runtime poisoned"))?
-            .events(&mut cursor)
-        {
+            .map_err(|_| io::Error::other("runtime poisoned"))?;
+        guard.sweep_grants();
+        let polled = guard.events(&mut cursor);
+        drop(guard);
+        if let Ok(events) = polled {
             outgoing.extend(events.iter().map(|event| event.encode().to_json()));
         }
         for line in outgoing {

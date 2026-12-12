@@ -92,8 +92,38 @@ pub struct WorkerPlan {
     pub extra_effects: BTreeSet<Capability>,
 }
 
+/// Why a worker produced nothing to run. Nothing is executed for either: the step fails with a
+/// reason that says which one it was.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Refusal {
+    /// The provider could not be reached, or answered with an error (login, quota, outage).
+    ProviderUnavailable,
+    /// The provider answered, but the answer cannot be turned into a worker plan.
+    UnusableAnswer,
+}
+
+/// Reason prefix of an `Outcome::Failed` for [`Refusal::ProviderUnavailable`].
+pub const REASON_PROVIDER_UNAVAILABLE: &str = "provider_unavailable";
+/// Reason prefix of an `Outcome::Failed` for [`Refusal::UnusableAnswer`].
+pub const REASON_UNUSABLE_ANSWER: &str = "unusable_answer";
+
+/// A provider answer rejected before execution, with its validation failure.
+pub struct RejectedAnswer {
+    pub attempt: usize,
+    pub reason: String,
+    pub text: String,
+}
+
 pub trait Worker {
     fn provider(&self) -> &str;
+    /// Set by `plan` when it has nothing to run; the runtime then fails the step without
+    /// claiming a worktree or executing anything in the sandbox.
+    fn refusal(&self) -> Option<Refusal> {
+        None
+    }
+    fn take_rejected_answers(&mut self) -> Vec<RejectedAnswer> {
+        Vec::new()
+    }
     /// Effects the worker must be authorized for before `plan` can make external calls.
     fn declared_effects(&self) -> BTreeSet<Capability> {
         BTreeSet::new()
@@ -130,6 +160,12 @@ impl<W: Worker> Worker for WithInputs<W> {
     }
     fn declared_effects(&self) -> BTreeSet<Capability> {
         self.inner.declared_effects()
+    }
+    fn refusal(&self) -> Option<Refusal> {
+        self.inner.refusal()
+    }
+    fn take_rejected_answers(&mut self) -> Vec<RejectedAnswer> {
+        self.inner.take_rejected_answers()
     }
     fn plan(&mut self, step: &StepSpec) -> WorkerPlan {
         self.inner.plan(step)
@@ -700,6 +736,22 @@ impl<P: SandboxProvider> Runtime<P> {
         // A provider call is an external effect: do not invoke it until policy has authorized the
         // declared tool, network and write effects above.
         let plan = worker.plan(step);
+        let rejections = worker.take_rejected_answers();
+        if !rejections.is_empty() {
+            self.record_rejected_answers(&key, &rejections)?;
+        }
+        if let Some(refusal) = worker.refusal() {
+            let (event, reason) = match refusal {
+                Refusal::ProviderUnavailable => {
+                    ("worker.provider_unavailable", REASON_PROVIDER_UNAVAILABLE)
+                }
+                Refusal::UnusableAnswer => ("worker.unusable_answer", REASON_UNUSABLE_ANSWER),
+            };
+            self.log(&key, event, "nothing executed");
+            return Ok(Outcome::Failed {
+                reason: format!("{reason}: nothing executed"),
+            });
+        }
         guard::check_effects(&plan.extra_effects, &self.manifests, &hosts)
             .and_then(|()| guard::check_script(&plan.script, &self.manifests))
             .map_err(|v| self.guarded(&key, v))?;
@@ -852,6 +904,89 @@ impl<P: SandboxProvider> Runtime<P> {
                 Ok(Outcome::Failed { reason })
             }
         }
+    }
+
+    fn redact_answer(&self, text: &str) -> String {
+        use knobler_proto::json::Value;
+
+        fn redact_json(value: &mut Value, redact: &impl Fn(&str) -> String) {
+            match value {
+                Value::String(text) => *text = redact(text),
+                Value::Number(text) => {
+                    let clean = redact(text);
+                    if clean != *text {
+                        *value = Value::String(clean);
+                    }
+                }
+                Value::Array(items) => {
+                    for item in items {
+                        redact_json(item, redact);
+                    }
+                }
+                Value::Object(fields) => {
+                    *fields = std::mem::take(fields)
+                        .into_iter()
+                        .map(|(key, mut value)| {
+                            redact_json(&mut value, redact);
+                            (redact(&key), value)
+                        })
+                        .collect();
+                }
+                Value::Null | Value::Bool(_) => {}
+            }
+        }
+
+        let redact = |text: &str| knobler_providers::redact::redact(&self.egress.redact_line(text));
+        let trimmed = text.trim();
+        let body = trimmed
+            .strip_prefix("```")
+            .and_then(|rest| rest.split_once('\n'))
+            .and_then(|(_, body)| body.strip_suffix("```"))
+            .unwrap_or(trimmed);
+        // JSON escapes can hide credentials from a scan of the original answer.
+        if let Ok(mut value) = Value::parse(body) {
+            redact_json(&mut value, &redact);
+            return value.to_json();
+        }
+        redact(text)
+    }
+
+    fn record_rejected_answers(&self, key: &str, rejections: &[RejectedAnswer]) -> io::Result<()> {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        const ANSWER_BYTES: usize = 8 * 1024;
+        const REASON_BYTES: usize = 512;
+
+        fn excerpt(text: &str, max: usize) -> &str {
+            &text[..text.floor_char_boundary(max)]
+        }
+
+        let name = format!("{key}-rejected-{}.txt", rand_hex());
+        let mut file = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .mode(0o600)
+            .open(self.state.join("evidence").join(&name))?;
+        for answer in rejections {
+            // Redact before truncating so a secret that crosses the limit is still removed.
+            let redact = |text| knobler_providers::redact::redact(&self.egress.redact_line(text));
+            let reason = redact(&answer.reason);
+            let text = self.redact_answer(&answer.text);
+            writeln!(
+                file,
+                "Attempt {}: {}",
+                answer.attempt,
+                excerpt(&reason, REASON_BYTES)
+            )?;
+            writeln!(file, "{}", excerpt(&text, ANSWER_BYTES))?;
+            if text.len() > ANSWER_BYTES {
+                writeln!(file, "[answer truncated]")?;
+            }
+            writeln!(file)?;
+        }
+        file.sync_all()?;
+        self.log(key, "worker.rejected_answers", &format!("evidence={name}"));
+        Ok(())
     }
 
     /// `knobler-gates` is the only thing that can say a candidate is complete.

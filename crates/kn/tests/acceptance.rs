@@ -40,8 +40,21 @@ impl Drop for Daemon {
     }
 }
 
+/// A PATH whose first `ollama` always answers. The daemon probes the runtime it finds, so without
+/// this the doctor result depends on whether the host has Ollama installed and serving.
+fn path_with_fake_ollama(root: &Path) -> std::ffi::OsString {
+    let bin = root.with_file_name("fake-bin");
+    fs::create_dir_all(&bin).unwrap();
+    let ollama = bin.join("ollama");
+    fs::write(&ollama, "#!/bin/sh\necho 'ollama version is 0.0.0'\n").unwrap();
+    fs::set_permissions(&ollama, fs::Permissions::from_mode(0o700)).unwrap();
+    let host = std::env::var_os("PATH").unwrap_or_default();
+    std::env::join_paths(std::iter::once(bin).chain(std::env::split_paths(&host))).unwrap()
+}
+
 fn start(root: &Path, port: u16, extra: &[&str]) -> Daemon {
     let mut child = Command::new(knoblerd())
+        .env("PATH", path_with_fake_ollama(root))
         .arg("--root")
         .arg(root)
         .arg("--port")

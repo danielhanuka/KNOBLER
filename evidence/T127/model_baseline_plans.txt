@@ -1,0 +1,26 @@
+selected model qwen2.5-coder:7b
+✓ ollama — eligible
+תוכנית גרסה 1 (חתימה d36362fcb0a85dc8496de5045389983edf0ef1781f60e0e582d6185468b1a70f)
+מטרה: שנה את הברכה ב-greeting.py מ-Hello ל-Shalom והוסף ב-test_greeting.py בדיקה לטקסט החדש
+מבצע: ollama:qwen2.5-coder:7b
+גבול כתיבה: README.md, greeting.py, test_greeting.py
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 שנה את הברכה ב-greeting.py מ-Hello ל-Shalom והוסף ב-test_greeting.py בדיקה לטקסט החדש [COR] תלוי ב: - | פקודה: git diff --check | ראיה: evidence/S1/REPORT.md | נתיבים: README.md, greeting.py, test_greeting.py
+ביקורת (sim-critic): תקינה
+תוכנית גרסה 1 (חתימה a3a588bddeb3c3d69f7c0c5f351c70f1d1fde60e50625ccb43e2279473ba0fb4)
+מטרה: בקובץ greeting.py החלף את המילה Hello במילה Shalom, ובקובץ test_greeting.py עדכן את הבדיקה כך שתצפה ל-Shalom, Dana!
+מבצע: ollama:qwen2.5-coder:7b
+גבול כתיבה: README.md, greeting.py, test_greeting.py
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 בקובץ greeting.py החלף את המילה Hello במילה Shalom, ובקובץ test_greeting.py עדכן את הבדיקה כך שתצפה ל-Shalom, Dana! [COR] תלוי ב: - | פקודה: git diff --check | ראיה: evidence/S1/REPORT.md | נתיבים: README.md, greeting.py, test_greeting.py
+ביקורת (sim-critic): תקינה
+תוכנית גרסה 1 (חתימה eefebd998ba8781a679674c6ce10117b373d039e56f6ed62b288c6ebdaaf6659)
+מטרה: שנה את הברכה של הפרויקט מ-"Hello" ל-"Shalom" והוסף בדיקה לטקסט החדש
+מבצע: ollama:qwen2.5-coder:7b
+גבול כתיבה: README.md, greeting.py, test_greeting.py
+רשת: חסומה
+תקציב: 0 סנט, עד 4 הפעלות, עד 60 דקות
+- S1 שנה את הברכה של הפרויקט מ-"Hello" ל-"Shalom" והוסף בדיקה לטקסט החדש [COR] תלוי ב: - | פקודה: git diff --check | ראיה: evidence/S1/REPORT.md | נתיבים: README.md, greeting.py, test_greeting.py
+ביקורת (sim-critic): תקינה

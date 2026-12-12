@@ -10,7 +10,7 @@ struct KnoblerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PhoneRootView(runtime: runtime)
+            OfflinePhoneRootView(runtime: runtime)
         }
     }
 }

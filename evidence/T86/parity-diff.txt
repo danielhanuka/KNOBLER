@@ -1,0 +1,5 @@
+AcademyEngine identical
+Files apps/mac/Features/Academy/AcademyCopy.swift and apps/ios/Features/Academy/AcademyCopy.swift differ
+37a38,39
+>     static let syncUnreachable = "אי אפשר להגיע למחשב כרגע. מה שלמדת נשמר בטלפון ויסונכרן כשהחיבור יחזור."
+>     static let syncTitle = "סנכרון עם המחשב"

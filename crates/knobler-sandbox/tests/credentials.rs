@@ -2,6 +2,8 @@
 //! cannot bind a listening port. Skips where the kernel will not apply a profile (nested Seatbelt) unless
 //! KNOBLER_SANDBOX_REQUIRE_LIVE=1, which makes the skip a failure.
 
+#![cfg(target_os = "macos")]
+
 use knobler_sandbox::host::{HostProvider, support_status};
 use knobler_sandbox::profile::SECRET_DIRS;
 use knobler_sandbox::{Cmd, ExecOutcome, Grants, Profile, SandboxProvider};

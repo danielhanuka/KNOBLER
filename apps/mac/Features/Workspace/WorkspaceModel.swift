@@ -71,9 +71,10 @@ final class WorkspaceModel: ObservableObject {
             try await daemon.connect(endpoint)
             let result = try await daemon.call(method: "workspace.open", payload: ["root": .string(requested.path)])
             let opened = Wire.string(result, "root") ?? requested.path
+            let rootEntries = try await tree(path: "")
             root = URL(fileURLWithPath: opened, isDirectory: true)
             relativeDirectory = ""
-            try await refreshTree()
+            entries = rootEntries
             statusHebrew = nil
             onWorkspaceOpened?(opened)
         } catch {
@@ -84,11 +85,15 @@ final class WorkspaceModel: ObservableObject {
     }
 
     func refreshTree() async throws {
+        entries = try await tree(path: relativeDirectory)
+    }
+
+    private func tree(path: String) async throws -> [WorkspaceEntry] {
         let result = try await daemon.call(
             method: "workspace.files.tree",
-            payload: ["path": .string(relativeDirectory)]
+            payload: ["path": .string(path)]
         )
-        entries = Wire.objects(result, "entries").map { entry in
+        return Wire.objects(result, "entries").map { entry in
             WorkspaceEntry(
                 name: Wire.string(entry, "name") ?? "",
                 isDirectory: Wire.bool(entry, "dir"),

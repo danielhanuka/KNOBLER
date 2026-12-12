@@ -1,0 +1,114 @@
+SCRATCH goal-1-trial-1 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-2-trial-1 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-3-trial-1 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-1-trial-2 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-2-trial-2 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-3-trial-2 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-1-trial-3 exit=1
+test_greeting (test_greeting.GreetingTest) ... ok
+test_greeting_default (test_greeting.GreetingTest) ... ERROR
+
+======================================================================
+ERROR: test_greeting_default (test_greeting.GreetingTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertEqual(greeting(), "Shalom, !")
+TypeError: greeting() missing 1 required positional argument: 'name'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (errors=1)
+SCRATCH goal-2-trial-3 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-3-trial-3 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-1-trial-4 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-2-trial-4 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-3-trial-4 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-1-trial-5 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-2-trial-5 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH goal-3-trial-5 exit=0
+test_greeting (test_greeting.GreetingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+SCRATCH passes by goal: [4, 5, 5]

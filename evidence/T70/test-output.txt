@@ -1,0 +1,37 @@
+iPhone SDK type-check: ok
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite MediaTests started.
+◇ Test daemonThatDoesNotAdvanceStallsInsteadOfLooping() started.
+◇ Test imageSentThroughModelAppearsWithHash() started.
+◇ Test secondSessionContinuesFromStagedBytes() started.
+◇ Test plainUnifiedDiffSplitsFilesAndNamesNewOnes() started.
+◇ Test corruptedTransferIsRefusedAndNotStored() started.
+◇ Test sameFileSentTwiceIsListedOnce() started.
+◇ Test kcpChannelWireShapeAndFrameBudget() started.
+◇ Test interruptedUploadResumesFromDaemonOffset() started.
+◇ Test fileAppearsInTaskWithMatchingHash() started.
+◇ Test emptyFileUploads() started.
+◇ Test diffParserNumbersLines() started.
+◇ Test finishNamesTheTask() started.
+◇ Test diffKeepsDashedContentAndPathsWithB() started.
+◇ Test liveEventsNewestFirstAndBounded() started.
+✔ Test secondSessionContinuesFromStagedBytes() passed after 0.052 seconds.
+✔ Test finishNamesTheTask() passed after 0.046 seconds.
+✔ Test diffKeepsDashedContentAndPathsWithB() passed after 0.046 seconds.
+✔ Test plainUnifiedDiffSplitsFilesAndNamesNewOnes() passed after 0.057 seconds.
+✔ Test liveEventsNewestFirstAndBounded() passed after 0.051 seconds.
+✔ Test daemonThatDoesNotAdvanceStallsInsteadOfLooping() passed after 0.067 seconds.
+✔ Test interruptedUploadResumesFromDaemonOffset() passed after 0.066 seconds.
+✔ Test diffParserNumbersLines() passed after 0.024 seconds.
+◇ Test receiptWithAnotherHashIsRejected() started.
+✔ Test emptyFileUploads() passed after 0.084 seconds.
+✔ Test corruptedTransferIsRefusedAndNotStored() passed after 0.095 seconds.
+✔ Test receiptWithAnotherHashIsRejected() passed after 0.095 seconds.
+✔ Test kcpChannelWireShapeAndFrameBudget() passed after 0.096 seconds.
+✔ Test imageSentThroughModelAppearsWithHash() passed after 0.109 seconds.
+✔ Test sameFileSentTwiceIsListedOnce() passed after 0.103 seconds.
+✔ Test fileAppearsInTaskWithMatchingHash() passed after 0.112 seconds.
+✔ Suite MediaTests passed after 0.128 seconds.
+✔ Test run with 15 tests in 1 suite passed after 0.132 seconds.

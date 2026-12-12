@@ -13,6 +13,26 @@ targets:
     type: application
     platform: macOS
     sources: [App, Features]
+    postBuildScripts:
+      - name: Bundle Offline Surface Kit
+        script: |
+          set -eu
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/share/mise/shims:$PATH"
+          node "$SRCROOT/Scripts/bundle-surface.mjs" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/surface/index.html"
+        inputFiles:
+          - $(SRCROOT)/Scripts/bundle-surface.mjs
+          - $(SRCROOT)/../../web/surface/build.mjs
+          - $(SRCROOT)/../../web/surface/src/index.js
+          - $(SRCROOT)/../../web/surface/src/render.js
+          - $(SRCROOT)/../../web/surface/src/mermaid.js
+          - $(SRCROOT)/../../web/surface/src/editor.js
+          - $(SRCROOT)/../../web/surface/src/review.js
+          - $(SRCROOT)/../../web/surface/src/surface.css
+          - $(SRCROOT)/../../web/surface/academy/academy.js
+          - $(SRCROOT)/../../web/surface/vendor/codemirror.js
+          - $(SRCROOT)/../../fixtures/hebrew/messages.json
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/surface/index.html
     dependencies:
       - package: KnoblerKit
       - package: SwiftTerm

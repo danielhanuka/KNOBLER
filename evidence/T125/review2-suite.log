@@ -1,0 +1,377 @@
+   Compiling libc v0.2.191
+   Compiling zeroize v1.8.1
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling pkg-config v0.3.34
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling getrandom v0.3.4
+   Compiling quote v1.0.47
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling base64ct v1.8.3
+   Compiling once_cell v1.21.4
+   Compiling generic-array v0.14.7
+   Compiling vcpkg v0.2.15
+   Compiling rustix v1.1.6
+   Compiling pem-rfc7468 v0.7.0
+   Compiling bitflags v2.13.2
+   Compiling aws-lc-rs v1.19.0
+   Compiling der v0.7.10
+   Compiling foldhash v0.2.0
+   Compiling itoa v1.0.19
+   Compiling knobler-proto v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-proto)
+   Compiling hashbrown v0.16.1
+   Compiling zerocopy v0.8.66
+   Compiling fallible-iterator v0.3.0
+   Compiling smallvec v1.16.6
+   Compiling bytes v1.10.1
+   Compiling base16ct v0.2.0
+   Compiling powerfmt v0.2.1
+   Compiling tinyvec v1.13.3
+   Compiling fastrand v2.5.0
+   Compiling hashlink v0.11.1
+   Compiling crypto-common v0.1.7
+   Compiling jobserver v0.1.35
+   Compiling block-buffer v0.10.4
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.2.17
+   Compiling errno v0.3.15
+   Compiling spki v0.7.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling digest v0.10.7
+   Compiling untrusted v0.7.1
+   Compiling cc v1.13.0
+   Compiling rand_core v0.6.4
+   Compiling pkcs8 v0.10.2
+   Compiling unicode-normalization v0.1.25
+   Compiling sha2 v0.10.9
+   Compiling syn v2.0.119
+   Compiling inout v0.1.4
+   Compiling deranged v0.5.9
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling sec1 v0.7.3
+   Compiling rustls-pki-types v1.16.0
+   Compiling group v0.13.0
+   Compiling time-core v0.1.6
+   Compiling pin-project-lite v0.2.19
+   Compiling num-conv v0.1.0
+   Compiling cipher v0.4.4
+   Compiling hmac v0.12.1
+   Compiling rand_core v0.9.5
+   Compiling universal-hash v0.5.1
+   Compiling syn v3.0.10
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling fnv v1.0.7
+   Compiling untrusted v0.9.0
+   Compiling rustls v0.23.48
+   Compiling opaque-debug v0.3.1
+   Compiling time v0.3.44
+   Compiling thiserror v2.0.21
+   Compiling cmake v0.1.58
+   Compiling httparse v1.10.1
+   Compiling elliptic-curve v0.13.8
+   Compiling polyval v0.6.2
+   Compiling http v1.3.1
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling tracing-core v0.1.36
+   Compiling equivalent v1.0.3
+   Compiling aws-lc-sys v0.47.0
+   Compiling libsqlite3-sys v0.37.0
+   Compiling tempfile v3.23.0
+   Compiling yasna v0.5.2
+   Compiling futures-sink v0.3.34
+   Compiling hashbrown v0.17.2
+   Compiling futures-core v0.3.34
+   Compiling tracing v0.1.44
+   Compiling ecdsa v0.16.9
+   Compiling ghash v0.5.1
+   Compiling primeorder v0.13.6
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling sha1 v0.10.7
+   Compiling indexmap v2.14.2
+   Compiling aead v0.5.2
+   Compiling knobler-providers v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-providers)
+   Compiling utf-8 v0.7.6
+   Compiling thiserror-impl v2.0.21
+   Compiling log v0.4.35
+   Compiling slab v0.4.12
+   Compiling atomic-waker v1.1.2
+   Compiling knoblerd v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knoblerd)
+   Compiling data-encoding v2.11.1
+   Compiling aes-gcm v0.10.3
+   Compiling p256 v0.13.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling knobler-workspace v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-workspace)
+   Compiling tokio-macros v2.5.0
+   Compiling knobler-sandbox v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-sandbox)
+   Compiling rand_chacha v0.9.0
+   Compiling knobler-manager v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-manager)
+   Compiling rand v0.9.5
+   Compiling tokio v1.47.1
+   Compiling knobler-provider-sim v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-providers/sim)
+   Compiling knobler-gates v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-gates)
+   Compiling tungstenite v0.28.0
+   Compiling rusqlite v0.39.0
+   Compiling tokio-util v0.7.19
+   Compiling knobler-store v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-store)
+   Compiling h2 v0.4.12
+   Compiling knobler-projects v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-projects)
+   Compiling knobler-engine v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-engine)
+   Compiling rustls-webpki v0.103.17
+   Compiling rcgen v0.13.2
+   Compiling knobler-policy v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/knobler-policy)
+   Compiling kn v0.0.0 (/Users/owner/Developer/KNOBLER-wt/T125/crates/kn)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.45s
+     Running unittests src/main.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/4408f4aca2771bbb/out/kn-4408f4aca2771bbb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acceptance.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/c3a8960adbc607af/out/acceptance-c3a8960adbc607af)
+
+running 1 test
+test clients_reconnect_probes_fail_closed_and_doctor_names_faults ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.17s
+
+     Running tests/adapters.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/29680132777d1637/out/adapters-29680132777d1637)
+
+running 4 tests
+test under_the_launchd_path_a_homebrew_install_is_found_without_a_shell ... ok
+test doctor_shows_the_resolved_absolute_path_of_the_adapter_binary ... ok
+test an_ollama_model_that_is_not_installed_is_refused_and_the_stored_choice_stays ... ok
+test doctor_marks_ollama_not_eligible_while_its_server_is_unreachable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/daily.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/e96fbf2b31d96115/out/daily-e96fbf2b31d96115)
+
+running 3 tests
+test failed_dispatch_is_repaired_by_retrying_the_same_operation ... ok
+test project_on_a_real_repository_hebrew_plan_and_untouched_until_approval ... ok
+test review_regressions_stale_create_second_plan_revision_and_retry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+
+     Running tests/phone.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/d6f784fbc098aaa7/out/phone-d6f784fbc098aaa7)
+
+running 7 tests
+test pairing_is_refused_without_a_listener_or_an_announced_key ... ok
+test an_unannounced_phone_cannot_complete_tls_pairing ... ok
+test an_interface_form_listener_on_lo0_accepts_a_pairing ... ok
+test the_listener_never_binds_a_non_approved_address ... ok
+test two_devices_approving_one_revision_yield_one_dispatch ... ok
+test events_caused_by_a_phone_carry_its_device_id_and_local_ones_none ... ok
+test phone_pairs_reads_approves_stops_and_is_cut_off_by_revoke ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/phone_pty.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/87cda5b5cea5bd21/out/phone_pty-87cda5b5cea5bd21)
+
+running 1 test
+test phone_reads_ptys_and_types_only_under_a_bounded_grant ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.48s
+
+     Running tests/service_lan.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/kn/168077a4f70398a0/out/service_lan-168077a4f70398a0)
+
+running 7 tests
+test install_refuses_addresses_that_may_not_listen_and_changes_nothing ... ok
+test plist_subcommand_prints_the_lan_arguments ... ok
+הכתובת ⁨10.254.253.252:4000⁩ אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.
+test an_approved_address_that_is_not_up_yet_keeps_the_service_running_but_doctor_fails ... ok
+test a_real_private_interface_address_is_reported_with_its_interface ... ok
+test without_lan_nothing_listens_beyond_loopback ... ok
+test install_replaces_a_hand_started_daemon ... ok
+test install_with_lan_writes_the_argument_reloads_and_doctor_names_the_listener ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running unittests src/lib.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/cb3a9f5de619b540/out/knoblerd-cb3a9f5de619b540)
+
+running 19 tests
+test tests::an_interface_resolves_to_its_best_approved_address ... ok
+test exec::gate_program_tests::builtins_comments_and_expansions_are_left_to_the_shell ... ok
+test tests::finds_the_interface_in_ifconfig_output ... ok
+test tests::a_lan_spec_is_an_address_or_an_interface_with_a_port ... ok
+test tests::plist_carries_every_lan_address_and_none_by_default ... ok
+test exec::gate_program_tests::a_gate_program_missing_from_the_launchd_path_is_named ... ok
+test tests::plist_carries_the_owner_login_path_only_when_given ... ok
+test guard::tests::hosts_and_paths ... ok
+test tests::plist_escapes_paths_and_names_the_service ... ok
+test exec::gate_program_tests::shell_syntax_and_a_non_executable_file_are_judged_correctly ... ok
+test tests::the_installed_plist_path_reads_back ... ok
+test tests::the_listener_follows_the_interface_when_the_mac_moves ... ok
+test guard::tests::script_words_skip_quoted_content ... ok
+test tests::read_line_rejects_oversized_frames ... ok
+test exec::gate_program_tests::the_same_program_found_through_the_captured_login_path_can_start ... ok
+test exec::gate_program_tests::a_relative_gate_program_is_resolved_in_the_checkout_not_the_daemon_cwd ... ok
+test tests::the_captured_path_drops_session_only_directories_and_duplicates ... ok
+test providers::tests::a_binary_outside_the_launchd_path_is_found_in_a_fallback_directory ... ok
+test tests::login_shell_path_keeps_only_existing_absolute_directories ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/856905ad3655ae15/out/knoblerd-856905ad3655ae15)
+
+running 39 tests
+test rpc::tests::adapter_probe_reports_seeded_faults ... ok
+test rpc::tests::a_stored_choice_that_stopped_being_eligible_is_refused_not_replaced ... ok
+test rpc::tests::an_unstartable_gate_command_has_its_own_hebrew_notice_naming_it ... ok
+test rpc::tests::adapter_selection_is_persisted_and_ineligible_is_a_hebrew_error ... ok
+fatal: invalid object name 'knobler/integration'.
+test rpc::tests::a_denied_ask_runs_nothing_and_cannot_be_reversed ... ok
+test rpc::tests::a_provider_that_fails_during_the_step_keeps_provider_unavailable ... ok
+test rpc::tests::a_model_that_leaves_out_the_quoted_text_lands_nothing ... ok
+test rpc::tests::an_unusable_model_answer_has_its_own_reason_and_runs_nothing ... ok
+test rpc::tests::answering_an_ask_after_the_approval_expired_names_the_expiry ... ok
+test rpc::tests::approving_a_project_without_a_registered_root_runs_nothing_and_records_nothing ... ok
+test rpc::tests::concurrent_plan_approve_single_dispatch_and_idempotent_retry ... ok
+test rpc::tests::device_revoke_invalidates_web_session_immediately_and_across_restart ... ok
+test rpc::tests::conversation_receipt_records_the_selected_adapter_and_model ... ok
+test rpc::tests::conversation_models_offer_only_eligible_adapters_and_the_stored_choice ... ok
+test rpc::tests::live_local_model_changes_the_greeting_and_adds_a_test ... ignored, needs a running local Ollama
+test rpc::tests::approving_a_plan_runs_its_steps_through_the_exec_runtime ... ok
+test rpc::tests::model_output_is_confined_to_approved_relative_files ... ok
+test rpc::tests::a_selected_adapter_plans_over_the_project_and_writes_the_greeting_and_test ... ok
+test rpc::tests::project_open_conversation_create_and_list_serve_a_fresh_client ... ok
+test rpc::tests::quoted_text_that_the_project_lacks_is_what_the_change_must_add ... ok
+test rpc::tests::a_selected_adapter_is_dispatched_with_its_id_in_the_outbox_receipt ... ok
+test rpc::tests::a_model_that_forgets_the_old_test_is_asked_for_it ... ok
+test rpc::tests::an_unreachable_server_is_refused_before_anything_is_dispatched ... ok
+test rpc::tests::a_failed_gate_is_reported_as_a_gate_failure_not_a_provider_failure ... ok
+test rpc::tests::missing_confinement_is_a_known_refusal_not_an_unknown_outcome ... ok
+test rpc::tests::tests_that_still_mention_quoted_text_are_named_to_the_model ... ok
+test rpc::tests::unimplemented_methods_are_unsupported_not_policy_denied ... ok
+test rpc::tests::run_stop_global_blocks_leases_and_resume_completes_steps_once_across_restart ... ok
+test rpc::tests::web_sessions_expire_persist_hashed_and_stay_in_their_project ... ok
+test rpc::tests::resume_naming_a_run_with_stale_revision_zero_is_refused ... ok
+test rpc::tests::resume_with_only_the_project_reads_the_stored_run ... ok
+test rpc::tests::resume_with_only_the_project_uses_the_run_a_stop_named_without_a_start ... ok
+test rpc::tests::write_paths_leave_out_untracked_ignored_and_generated_entries ... ok
+test rpc::tests::approve_on_a_stopped_project_is_refused_before_any_event_and_works_after_resume ... ok
+test rpc::tests::a_step_that_fails_its_gates_is_run_again_with_what_failed ... ok
+test rpc::tests::each_project_runs_in_its_registered_root_with_its_own_state ... ok
+test rpc::tests::injected_project_text_asks_before_the_local_model_can_reach_the_shell ... ok
+test rpc::tests::step_completed_carries_the_branch_and_the_diff_of_the_landed_commit ... ok
+test rpc::tests::plan_approve_preserves_paths_isolates_plan_budgets_and_enforces_expiry_on_retry ... ok
+
+test result: ok. 38 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.27s
+
+     Running tests/daemon.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/cc06c702ca74cab3/out/daemon-cc06c702ca74cab3)
+
+running 3 tests
+test refuses_a_data_root_other_users_can_read ... ok
+test prints_a_user_launch_agent ... ok
+test the_launch_agent_carries_every_lan_argument ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/daily.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/37894937de09c047/out/daily-37894937de09c047)
+
+running 3 tests
+test intent_is_durable_before_any_effect ... ok
+test crash_during_the_effect_pauses_as_outcome_unknown_and_never_repeats ... ok
+test crash_before_the_effect_replays_the_same_intent_once ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/exec.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/e1a593d9daedc073/out/exec-e1a593d9daedc073)
+
+running 15 tests
+test os_confinement_denies_write_outside_granted_roots_and_logs_it ... ok
+test a_provider_the_plan_does_not_grant_is_denied ... ok
+test nothing_in_the_repository_changes_before_approval_is_checked ... ok
+test declared_effect_outside_the_approved_scope_is_denied_before_anything_runs ... ok
+test unconfinable_host_fails_closed ... ok
+test stdout_redirected_confinement_refusal_is_denied_and_logged ... ok
+test approval_is_required_current_and_unexpired_on_fresh_and_resumed_workers ... ok
+test run_sim_steps_fails_closed_without_approved_paths ... ok
+test approved_step_leaves_diff_and_lands_only_after_gates ... ok
+test stop_then_resume_completes_once_across_restart ... ok
+test used_budget_survives_a_restart ... ok
+test results_that_pass_alone_but_break_together_are_caught_by_the_queue ... ok
+test a_landed_step_reports_its_own_commit_when_resumed_later ... ok
+test budget_is_isolated_per_plan_digest ... ok
+test ten_seeded_false_successes_produce_no_done ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+
+     Running tests/guard.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/6da10dfeada330c2/out/guard-6da10dfeada330c2)
+
+running 8 tests
+test a_secret_in_a_prompt_is_an_ask_not_a_send ... ok
+test local_adapter_sessions_are_screened ... ok
+test a_worker_reaching_a_host_off_the_allowlist_is_denied_and_logged ... ok
+test a_script_naming_a_credential_file_is_denied_before_the_sandbox_runs ... ok
+test tainted_text_cannot_become_the_childs_orders ... ok
+test clean_input_still_runs ... ok
+test a_worker_reading_a_provider_credential_is_denied_and_logged ... ok
+test tainted_input_cannot_reach_the_shell_sink_without_ask ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/media.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/8ebf855484f7ccdb/out/media-8ebf855484f7ccdb)
+
+running 4 tests
+test empty_upload_finishes ... ok
+test small_file_is_stored_inline_and_overrun_refused ... ok
+test corrupt_upload_is_rejected_and_discarded ... ok
+test interrupted_upload_resumes_and_hash_matches ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/notify.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/cf8323f191144e1f/out/notify-cf8323f191144e1f)
+
+running 3 tests
+test stub_receives_only_ciphertext_and_delivers_once ... ok
+test missed_notice_is_reconciled_once_on_open ... ok
+test transient_failure_retries_then_delivers_once_and_survives_restart ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/notify_sim.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/076011ff308c8486/out/notify_sim-076011ff308c8486)
+
+running 2 tests
+test duplicate_sent_does_not_burn_attempts_and_replay_matches_pending ... ok
+test simulator_holds_invariants_over_5000_seeds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.08s
+
+     Running tests/projects.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/f51a897b9a9ac5b0/out/projects-f51a897b9a9ac5b0)
+
+running 4 tests
+test a_path_passed_the_way_the_launch_agent_passes_it_makes_the_gate_run ... ignored, needs host confinement: run outside a sandbox with --ignored
+test live_ollama_project_runs_through_the_installed_daemon ... ignored, needs a running local Ollama
+test two_registered_projects_run_approved_work_in_their_own_roots ... ignored, needs host confinement: run outside a sandbox with --ignored
+test client_calls_are_served_and_unknown_methods_are_unsupported ... ok
+
+test result: ok. 1 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/workspace.rs (/tmp/knobler-t125-rv2.Gcjmkhat/debug/build/knoblerd/56e25f8ac9042671/out/workspace-56e25f8ac9042671)
+
+running 4 tests
+test real_rust_analyzer_definition ... ignored, needs rust-analyzer on PATH; run with --ignored
+test language_server_broker_speaks_lsp ... ok
+test search_stage_hunk_and_definition_through_kcp ... ok
+test terminal_and_scrollback_survive_client_close ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+   Doc-tests knoblerd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

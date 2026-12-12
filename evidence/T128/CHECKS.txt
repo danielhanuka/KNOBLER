@@ -1,0 +1,30 @@
+$ sh scripts/ci.sh --fast
+exit 0
+d after 1.384 seconds.
+✔ Test "Relaunched Mac commands resume a stopped run and create a conversation on the real daemon" passed after 1.726 seconds.
+✔ Suite MacRealDaemonWorkflowTests passed after 1.726 seconds.
+✔ Test run with 33 tests in 10 suites passed after 1.726 seconds.
+ci: ok   mac test (session sandbox) (8s)
+131 tasks (118 done), 103 requirements, 17 agents, 0 errors
+ci: ok   plan validate (0s)
+libintl scan: 506 binaries
+ci: ok   libintl scan (REL-06) (19s)
+ci: ok   libintl scan selftest (19s)
+ci: PASS in 183s (--fast)
+הכתובת ⁨10.254.253.252:4000⁩ אינה קיימת כעת באף ממשק. ההאזנה לטלפון תיפתח כשתופיע; השירות המקומי פועל.
+fatal: invalid object name 'knobler/integration'.
+/Users/owner/Developer/KNOBLER-wt/T128/apps/mac/Features/Terminal/TerminalScreenView.swift:80:20: [1;33mwarning: [1;39m'@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect[0;0m
+ [0;36m78 |[0;0m /// SwiftTerm's native view wired to a daemon-owned PTY.
+ [0;36m79 |[0;0m @MainActor
+ [0;36m80 |[0;0m public final class DaemonTerminalView: NSView, TerminalScreen, @preconcurrency TerminalViewDelegate {
+    [0;36m|[0;0m                    `- [1;33mwarning: [1;39m'@preconcurrency' on conformance to 'TerminalViewDelegate' has no effect[0;0m
+ [0;36m81 |[0;0m     public static let scrollbackLines = 20_000
+ [0;36m82 |[0;0m 
+Building for debugging...
+[2 / 8] KnoblerMacTests-product
+[4 / 10] KnoblerMacTests-product
+[10 / 12] KnoblerMacTests-product
+Build complete! (1.49 שנ׳)
+
+
+CHECKS: PASS

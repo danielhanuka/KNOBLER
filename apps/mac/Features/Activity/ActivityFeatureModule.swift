@@ -120,17 +120,28 @@ public struct ActivityFeatureView: View {
                 }
                 .pickerStyle(.segmented).frame(maxWidth: 420)
             }
-            if let error = store.commandError {
+            if let notice = controller.state.expiredApproval {
+                ExpiredApprovalCard(notice: notice, controller: controller)
+            } else if let error = store.commandError {
                 HebrewErrorBanner(error: error) { store.clearError() }
             }
-            ActivityTabContent(store: store, tab: ui.tab) { ui.forkTarget = $0 }
+            if ui.tab == .approvals {
+                ActivityApprovalsView(store: store, controller: controller)
+            } else {
+                ActivityTabContent(store: store, tab: ui.tab) { ui.forkTarget = $0 }
+            }
         }
         .padding(16)
-        .onAppear { store.ingest(controller.state.history) }
-        .onChange(of: controller.state.lastSeq) { _, _ in store.ingest(controller.state.history) }
+        .onAppear { syncProject() }
+        .onChange(of: controller.state.lastSeq) { _, _ in syncProject() }
+        .onChange(of: controller.state.activeProject?.id) { _, _ in syncProject() }
         .sheet(item: $ui.forkTarget) { step in
             ActivityForkSheet(step: step, store: store)
         }
+    }
+
+    private func syncProject() {
+        store.showProject(controller.state.activeProject?.id, history: controller.state.history)
     }
 }
 
@@ -148,14 +159,14 @@ public struct ActivityTabContent: View {
     }
 
     public var body: some View {
-        if store.projection.steps.isEmpty && store.projection.approvals.isEmpty {
+        if store.projection.runs.isEmpty && store.projection.approvals.isEmpty {
             Text(ActivityStrings.noActivity).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         } else {
             switch tab {
             case .activity: ActivityListView(store: store)
             case .graph: ActivityGraphView(store: store)
-            case .approvals: ActivityApprovalsView(store: store)
+            case .approvals: ActivityApprovalsView(store: store, controller: nil)
             case .board: ActivityBoardView(store: store)
             case .timeline: ActivityTimelineView(store: store, onFork: onFork)
             }
@@ -186,6 +197,9 @@ struct ActivityRunHeader: View {
             if let parent = run.parentRunID {
                 Text(ActivityStrings.forkOf)
                 Text(parent).font(.body.monospaced()).modifier(LTR())
+            }
+            if let state = TaskState(rawValue: run.state) {
+                Text(HebrewCatalog.label(for: state))
             }
             Spacer()
             Text("\(ActivityStrings.tokens) \(totals.tokens) · \(ActivityStrings.quota) \(ActivityStrings.percent(totals.quotaShare)) · \(ActivityStrings.reworkLabel) \(totals.rework)")
@@ -255,27 +269,50 @@ struct ActivityGraphView: View {
 
 struct ActivityApprovalsView: View {
     @ObservedObject var store: ActivityStore
+    let controller: ManagerController?
+
     var body: some View {
         let pending = store.projection.pendingApprovals
+        let stopped = controller?.state.stoppedRun != nil
         if pending.isEmpty {
             Text(ActivityStrings.noApprovals).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         } else {
-            List(pending) { approval in
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(approval.summary)
-                        Text("\(approval.runID)/\(approval.stepID)").font(.caption.monospaced()).modifier(LTR())
-                    }
-                    Spacer()
-                    Button(ActivityStrings.approve) {
-                        Task { await store.perform { try await store.answerApproval(id: approval.id, approve: true) } }
-                    }
-                    Button(ActivityStrings.deny) {
-                        Task { await store.perform { try await store.answerApproval(id: approval.id, approve: false) } }
-                    }
+            VStack(alignment: .leading) {
+                if stopped {
+                    Text(HebrewCatalog.UI.resumeBeforeApproval).foregroundStyle(.secondary)
                 }
-                .accessibilityIdentifier("approval-\(approval.id)")
+                List(pending) { approval in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(approval.summary)
+                            Text("\(approval.runID)/\(approval.stepID)").font(.caption.monospaced()).modifier(LTR())
+                        }
+                        Spacer()
+                        Button(ActivityStrings.approve) { answer(approval, approve: true) }
+                            .disabled(stopped || controller?.isBusy == true)
+                        Button(ActivityStrings.deny) { answer(approval, approve: false) }
+                            .disabled(controller?.isBusy == true)
+                    }
+                    .accessibilityIdentifier("approval-\(approval.id)")
+                }
+            }
+        }
+    }
+
+    private func answer(_ approval: ActivityApproval, approve: Bool) {
+        Task {
+            await store.perform {
+                if let controller {
+                    store.clearError()
+                    do {
+                        try await controller.answerAsk(id: approval.id, approve: approve)
+                    } catch where controller.state.expiredApproval?.approvalId == approval.id {
+                        return
+                    }
+                } else {
+                    try await store.answerApproval(id: approval.id, approve: approve)
+                }
             }
         }
     }

@@ -35,6 +35,18 @@ esac
 exit 64
 "#;
 
+/// `kn doctor` exits 1 for any ✗ line. These tests are about the phone listener, so a host whose
+/// installed Ollama is not serving must not fail them: only faults outside the adapter lines count.
+fn faults_outside_adapters(code: i32, doctor: &str) -> i32 {
+    if code == 0 {
+        return 0;
+    }
+    let other = doctor
+        .lines()
+        .any(|line| line.starts_with('✗') && !line.contains("מתאם (adapter)"));
+    i32::from(other)
+}
+
 struct Sandbox {
     _dir: tempfile::TempDir,
     home: PathBuf,
@@ -258,7 +270,7 @@ fn without_lan_nothing_listens_beyond_loopback() {
     let pid = pid.trim();
 
     let (code, doctor, _) = kn(&sandbox, &["doctor"]);
-    assert_eq!(code, 0, "{doctor}");
+    assert_eq!(faults_outside_adapters(code, &doctor), 0, "{doctor}");
     let line = doctor
         .lines()
         .find(|line| line.contains("האזנה לטלפון"))
@@ -360,7 +372,7 @@ fn a_real_private_interface_address_is_reported_with_its_interface() {
 }
 
 #[test]
-fn an_approved_address_that_is_not_up_yet_keeps_the_service_running_on_loopback() {
+fn an_approved_address_that_is_not_up_yet_keeps_the_service_running_but_doctor_fails() {
     let sandbox = sandbox();
     let mut daemon = Command::new(Path::new(KN).with_file_name("knoblerd"))
         .arg("--root")
@@ -382,13 +394,19 @@ fn an_approved_address_that_is_not_up_yet_keeps_the_service_running_on_loopback(
     let (code, doctor, _) = kn(&sandbox, &["doctor"]);
     let _ = daemon.kill();
     let _ = daemon.wait();
-    assert_eq!(code, 0, "{doctor}");
+    // T122: a configured listener whose address is on no interface is a fault: the phone
+    // cannot connect, so doctor exits 1 and says what to do next.
+    println!("{doctor}");
+    assert_eq!(code, 1, "{doctor}");
     let line = doctor
         .lines()
         .find(|line| line.contains("האזנה לטלפון"))
         .unwrap();
     assert!(
-        line.starts_with('!') && line.contains("10.254.253.252:4000"),
+        line.starts_with('✗')
+            && line.contains("10.254.253.252:4000")
+            && line.contains("הצעד הבא")
+            && line.contains("en0:PORT"),
         "{line}"
     );
 }

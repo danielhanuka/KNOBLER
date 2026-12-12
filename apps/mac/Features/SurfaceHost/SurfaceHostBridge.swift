@@ -74,13 +74,17 @@ public struct WKSurfaceHostView: NSViewRepresentable {
     public let blocks: [SurfaceBlock]
     public let configuration: SurfaceHostConfiguration
     public let onOutboundCommand: ((JSONObject) -> Void)?
+    /// A transcript: scroll to the newest block whenever blocks change or the view is resized.
+    public let followsNewest: Bool
 
     public init(
         indexHTMLURL: URL,
         blocks: [SurfaceBlock],
         configuration: SurfaceHostConfiguration = SurfaceHostConfiguration(),
+        followsNewest: Bool = false,
         onOutboundCommand: ((JSONObject) -> Void)? = nil
     ) {
+        self.followsNewest = followsNewest
         self.indexHTMLURL = indexHTMLURL
         self.blocks = blocks
         self.configuration = configuration
@@ -89,6 +93,20 @@ public struct WKSurfaceHostView: NSViewRepresentable {
 
     public func makeCoordinator() -> Coordinator {
         Coordinator(onOutboundCommand: onOutboundCommand)
+    }
+
+    /// The script that draws `blocks`. A transcript also scrolls to its end, and keeps doing so
+    /// when the view is resized (for example when an Ask card appears below it).
+    public static func renderScript(followsNewest: Bool) -> String {
+        var script = "window.knoblerSurface?.render(blocks);"
+        if followsNewest {
+            script += """
+             const end = () => window.scrollTo(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+             end();
+             if (!window.knoblerFollowsNewest) { window.knoblerFollowsNewest = true; window.addEventListener("resize", end); }
+            """
+        }
+        return script
     }
 
     public func makeNSView(context: Context) -> WKWebView {
@@ -104,6 +122,7 @@ public struct WKSurfaceHostView: NSViewRepresentable {
         context.coordinator.webView = webView
         context.coordinator.pendingConfiguration = configuration
         context.coordinator.pendingBlocks = blocks
+        context.coordinator.followsNewest = followsNewest
 
         webView.loadFileURL(indexHTMLURL, allowingReadAccessTo: indexHTMLURL.deletingLastPathComponent())
         return webView
@@ -111,6 +130,7 @@ public struct WKSurfaceHostView: NSViewRepresentable {
 
     public func updateNSView(_ webView: WKWebView, context: Context) {
         context.coordinator.onOutboundCommand = onOutboundCommand
+        context.coordinator.followsNewest = followsNewest
         context.coordinator.update(configuration: configuration, blocks: blocks)
     }
 
@@ -128,6 +148,7 @@ public struct WKSurfaceHostView: NSViewRepresentable {
         var lastRenderedBlocks: [SurfaceBlock]?
         var lastAppliedConfiguration: SurfaceHostConfiguration?
         var onOutboundCommand: ((JSONObject) -> Void)?
+        var followsNewest = false
 
         init(onOutboundCommand: ((JSONObject) -> Void)?) {
             self.onOutboundCommand = onOutboundCommand
@@ -183,7 +204,7 @@ public struct WKSurfaceHostView: NSViewRepresentable {
             if pendingBlocks != lastRenderedBlocks {
                 lastRenderedBlocks = pendingBlocks
                 webView.callAsyncJavaScript(
-                    "window.knoblerSurface?.render(blocks);",
+                    WKSurfaceHostView.renderScript(followsNewest: followsNewest),
                     arguments: ["blocks": pendingBlocks.map { $0.toDictionary() }],
                     in: nil,
                     in: .page,
@@ -203,14 +224,17 @@ public struct SurfaceView: View {
     public let bridge: (any SurfaceHostBridge)?
     public let configuration: SurfaceHostConfiguration
     public let emptyStateHebrew: String
+    public let followsNewest: Bool
 
     public init(
         blocks: [SurfaceBlock],
         bundleURL: URL? = nil,
         bridge: (any SurfaceHostBridge)? = nil,
         configuration: SurfaceHostConfiguration = SurfaceHostConfiguration(),
-        emptyStateHebrew: String
+        emptyStateHebrew: String,
+        followsNewest: Bool = false
     ) {
+        self.followsNewest = followsNewest
         self.blocks = blocks
         self.bundleURL = bundleURL
         self.bridge = bridge
@@ -226,9 +250,10 @@ public struct SurfaceView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .padding(16)
             } else if let bundleURL {
-                WKSurfaceHostView(indexHTMLURL: bundleURL, blocks: blocks, configuration: configuration)
+                WKSurfaceHostView(indexHTMLURL: bundleURL, blocks: blocks, configuration: configuration,
+                                  followsNewest: followsNewest)
             } else {
-                NativeSurfaceFallbackView(blocks: blocks)
+                NativeSurfaceFallbackView(blocks: blocks, followsNewest: followsNewest)
             }
         }
         .onAppear {
@@ -251,20 +276,34 @@ public struct SurfaceView: View {
 @MainActor
 public struct NativeSurfaceFallbackView: View {
     public let blocks: [SurfaceBlock]
+    public let followsNewest: Bool
 
-    public init(blocks: [SurfaceBlock]) {
+    public init(blocks: [SurfaceBlock], followsNewest: Bool = false) {
         self.blocks = blocks
+        self.followsNewest = followsNewest
     }
 
+    /// The block a transcript scrolls to: the newest one.
+    static func newestIndex(in blocks: [SurfaceBlock]) -> Int? { blocks.indices.last }
+
     public var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 10) {
-                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
-                    blockView(for: block)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 10) {
+                    ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                        blockView(for: block).id(index)
+                    }
                 }
+                .padding(12)
             }
-            .padding(12)
+            .onAppear { scrollToNewest(proxy) }
+            .onChange(of: blocks) { _, _ in scrollToNewest(proxy) }
         }
+    }
+
+    private func scrollToNewest(_ proxy: ScrollViewProxy) {
+        guard followsNewest, let index = Self.newestIndex(in: blocks) else { return }
+        proxy.scrollTo(index, anchor: .bottom)
     }
 
     @ViewBuilder
@@ -280,16 +319,12 @@ public struct NativeSurfaceFallbackView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .environment(\.layoutDirection, .leftToRight)
         case .chat, .markdown, .list, .table:
-            let direction: LayoutDirection = HebrewBidi.firstStrongDirection(of: block.logical) == .ltr
-                ? .leftToRight
-                : .rightToLeft
-            Text(block.logical)
-                .textSelection(.enabled)
+            let direction = HebrewBidi.firstStrongDirection(of: block.logical)
+            NativeBidiText(logical: block.logical, direction: direction, isolates: block.isolates)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
                 .background(Color(nsColor: .controlBackgroundColor))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
-                .environment(\.layoutDirection, direction)
         }
     }
 }

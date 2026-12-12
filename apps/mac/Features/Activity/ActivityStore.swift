@@ -57,6 +57,8 @@ public final class ActivityStore: ObservableObject {
     @Published public private(set) var commandError: LocalizedKCPError?
     public private(set) var journal: [Event] = []
     private var sender: (any ActivityCommandSending)?
+    /// The clock that decides whether an approval has expired. Replaceable in tests.
+    var now: @Sendable () -> Date = { Date() }
 
     public init(sender: (any ActivityCommandSending)? = nil) {
         self.sender = sender
@@ -77,6 +79,17 @@ public final class ActivityStore: ObservableObject {
         if selectedRunID == nil || projection.runs.contains(where: { $0.id == selectedRunID }) == false {
             selectedRunID = projection.runs.first?.id
         }
+    }
+
+    func showProject(_ projectID: ProjectId?, history: [Event]) {
+        let events = history.filter { $0.project_id == projectID }
+        if projection.projectID != projectID {
+            journal = []
+            projection = ActivityProjection()
+            selectedRunID = nil
+            commandError = nil
+        }
+        ingest(events)
     }
 
     /// Hebrew happened / preserved / next for `commandError`. Nil when the last command succeeded.
@@ -141,8 +154,23 @@ public final class ActivityStore: ObservableObject {
                 method: method, projectId: project, expectedRev: projection.lastRev,
                 step: step, changes: changes, payload: payload)
         } catch {
+            if method == "approval.answer", case KCPClientError.rpcError(let response) = error,
+               response.error.data.kind == .policyDenied, payload?["decision"]?.stringValue == "approve",
+               isApprovalExpired(payload?["approval_id"]?.stringValue) {
+                // The daemon's refusal is a generic `policy_denied`; the journal says the approval ended.
+                commandError = LocalizedKCPError(kind: .policyDenied, copy: HebrewCatalog.UI.approvalExpired)
+                throw error
+            }
             throw record(error)
         }
+    }
+
+    /// True when the plan an Ask belongs to was approved with an `expires_at` that has passed.
+    func isApprovalExpired(_ approvalID: String?) -> Bool {
+        guard let approvalID else { return false }
+        var state = KnoblerSessionState()
+        state.history = journal
+        return state.expiredApprovalNotice(forAsk: approvalID, now: now()) != nil
     }
 
     @discardableResult

@@ -100,6 +100,8 @@
     "stream-json",
     "--verbose",
     "--dangerously-skip-permissions",
+    "--allowedTools",
+    "Bash,Read,Edit,Write,Glob,Grep,NotebookEdit,TodoWrite",
     "--exclude-dynamic-system-prompt-sections",
     "--session-id",
     "{uuid}"
@@ -118,6 +120,8 @@
     "stream-json",
     "--verbose",
     "--dangerously-skip-permissions",
+    "--allowedTools",
+    "Bash,Read,Edit,Write,Glob,Grep,NotebookEdit,TodoWrite",
     "--exclude-dynamic-system-prompt-sections",
     "--resume",
     "{uuid}"

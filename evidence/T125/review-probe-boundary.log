@@ -1,0 +1,19 @@
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["aes_gcm","bytes","getrandom","h2","http","knobler_gates","knobler_manager","p256","tokio"]}
+{"$message_type":"artifact","artifact":"/Users/owner/Developer/KNOBLER-wt/T125/evidence/T125/probe-2u18r90g/expiry-probe","emit":"link"}
+
+running 1 test
+
+thread 'rpc::tests::answering_an_ask_after_the_approval_expired_names_the_expiry' (3752532) panicked at /Users/owner/Developer/KNOBLER-wt/T125/evidence/T125/probe-2u18r90g/src/rpc.rs:4574:9:
+assertion `left == right` failed: expired answer changed the journal: Object({"error": Object({"code": Number("-32000"), "data": Object({"kind": String("policy_denied")}), "message": String("הפקודה חסומה או שהשירות הדרוש עדיין לא מחובר. הנתונים נשמרו. בדקו את השירות לפני ניסיון נוסף.")}), "id": String("1"), "jsonrpc": String("2.0")})
+  left: ["project.created", "plan.proposed", "conversation.answered", "plan.approved", "step.started", "step.queued", "approval.requested", "approval.answered", "step.started", "step.failed", "step.failed"]
+ right: ["project.created", "plan.proposed", "conversation.answered", "plan.approved", "step.started", "step.queued", "approval.requested"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rpc::tests::answering_an_ask_after_the_approval_expired_names_the_expiry ... FAILED
+
+failures:
+
+failures:
+    rpc::tests::answering_an_ask_after_the_approval_expired_names_the_expiry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.55s
+

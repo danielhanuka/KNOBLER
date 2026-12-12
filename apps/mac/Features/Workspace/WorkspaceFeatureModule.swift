@@ -24,14 +24,14 @@ public struct WorkspaceFeatureModule: KnoblerFeatureModule {
 
     @MainActor
     public func makeView(context: FeatureModuleContext) -> AnyView {
-        AnyView(WorkspaceFeatureView(context: context))
+        AnyView(WorkspaceFeatureView(context: context).id(context.controller.state.selectedProjectId))
     }
 }
 
 @MainActor
 final class WorkspaceFeatureViewModel: ObservableObject {
     let model: WorkspaceModel
-    let host = WorkspaceSurfaceHost()
+    private(set) lazy var host = WorkspaceSurfaceHost(presentsWindow: false)
     let projectId: String
     private var didLoadSurface = false
     private var modelTicket: AnyCancellable?
@@ -56,7 +56,14 @@ final class WorkspaceFeatureViewModel: ObservableObject {
     func loadSurface(bundleURL: URL?) {
         guard !didLoadSurface, let bundleURL else { return }
         didLoadSurface = true
-        loadTask = Task { try? await host.load(page: bundleURL) }
+        loadTask = Task {
+            do {
+                try await host.load(page: bundleURL)
+            } catch {
+                didLoadSurface = false
+                model.report(WorkspaceFailure.from(error))
+            }
+        }
     }
 
     private var loadTask: Task<Void, Never>?
@@ -97,19 +104,25 @@ final class WorkspaceFeatureViewModel: ObservableObject {
         }
     }
 
-    func restoreSession(endpoint: KCPEndpoint?) {
-        guard !didRestore, let layout, model.root == nil, let endpoint else { return }
+    @discardableResult
+    func restoreSession(endpoint: KCPEndpoint?, projectRoot: String?) -> Task<Void, Never>? {
+        guard !didRestore, model.root == nil, let endpoint else { return restoreTask }
+        let session = layout?.session(projectId)
+        guard let root = session?.workspaceRoot ?? projectRoot, !root.isEmpty else { return nil }
         didRestore = true
-        let session = layout.session(projectId)
-        guard let root = session.workspaceRoot else { return }
         restoreTask = Task {
-            try? await model.openWorkspace(root: URL(fileURLWithPath: root, isDirectory: true), endpoint: endpoint)
+            do {
+                try await model.openWorkspace(root: URL(fileURLWithPath: root, isDirectory: true), endpoint: endpoint)
+            } catch {
+                didRestore = false
+                return
+            }
             try? await model.refreshGit()
             await loadTask?.value
             // Reopen every recorded file (so each is back in the tab strip), the active one last.
-            let active = session.activeFile
-            for file in session.openFiles where file != active {
-                if (try? model.openFile(file)) == nil { layout.recordClosedFile(file, project: projectId) }
+            let active = session?.activeFile
+            for file in session?.openFiles ?? [] where file != active {
+                if (try? model.openFile(file)) == nil { layout?.recordClosedFile(file, project: projectId) }
             }
             if let file = active {
                 try? model.openFile(file)
@@ -117,6 +130,7 @@ final class WorkspaceFeatureViewModel: ObservableObject {
             }
             objectWillChange.send()
         }
+        return restoreTask
     }
 
     /// Files recorded as open for this project, in tab order.
@@ -140,7 +154,12 @@ final class WorkspaceFeatureViewModel: ObservableObject {
     private func presentEditorAndWait() async {
         await loadTask?.value
         guard let path = model.openPath, let bytes = model.editorBytes else { return }
-        try? await host.openEditor(path: path, bytes: bytes, projectId: projectId, revision: 0)
+        do {
+            try await host.openEditor(path: path, bytes: bytes, projectId: projectId, revision: model.daemon.revision)
+        } catch {
+            model.report(WorkspaceFailure.from(error))
+            return
+        }
         if let top = layout?.scrollPosition(ScrollKey.file(path), project: projectId) {
             try? await host.setEditorScrollTop(top)
         }
@@ -171,11 +190,15 @@ final class WorkspaceFeatureViewModel: ObservableObject {
 struct WorkspaceFeatureView: View {
     @StateObject private var screen: WorkspaceFeatureViewModel
     private let surfaceBundleURL: URL?
+    private let projectRoot: String?
+    private let isConnected: Bool
 
     init(context: FeatureModuleContext) {
         let projectId = context.controller.state.selectedProjectId ?? "demo"
         _screen = StateObject(wrappedValue: WorkspaceFeatureViewModel(projectId: projectId, layout: context.layout))
         surfaceBundleURL = context.surfaceBundleURL ?? SurfaceBundleLocator.locateIndexHTML()
+        projectRoot = context.controller.state.activeProject?.root
+        isConnected = context.controller.isConnected
     }
 
     var body: some View {
@@ -201,16 +224,26 @@ struct WorkspaceFeatureView: View {
         }
         .onAppear {
             screen.loadSurface(bundleURL: surfaceBundleURL)
-            screen.restoreSession(endpoint: ServiceEndpoint.resolve(KnoblerMacAppConfiguration.fromProcess().endpoint))
+            restoreProject()
             if let action = WorkspacePaletteRelay.shared.take() {
                 screen.runPaletteAction(action)
             }
         }
+        .onChange(of: projectRoot) { _, _ in restoreProject() }
+        .onChange(of: isConnected) { _, _ in restoreProject() }
         .onDisappear { screen.stopScrollCapture() }
         .onReceive(WorkspacePaletteRelay.shared.$pending) { pending in
             guard pending != nil, let action = WorkspacePaletteRelay.shared.take() else { return }
             screen.runPaletteAction(action)
         }
+    }
+
+    private func restoreProject() {
+        guard isConnected else { return }
+        screen.restoreSession(
+            endpoint: ServiceEndpoint.resolve(KnoblerMacAppConfiguration.fromProcess().endpoint),
+            projectRoot: projectRoot
+        )
     }
 
     private var toolbar: some View {
@@ -236,7 +269,7 @@ struct WorkspaceFeatureView: View {
                     .font(.caption.monospaced())
                     .environment(\.layoutDirection, .leftToRight)
             }
-            if screen.model.entries.isEmpty {
+            if screen.model.root != nil, screen.model.entries.isEmpty {
                 Text(WorkspaceCopy.emptyTree).foregroundStyle(.secondary)
             }
             List(screen.model.entries) { entry in

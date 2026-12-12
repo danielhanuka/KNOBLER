@@ -112,35 +112,128 @@ public enum HebrewBidi {
         return true
     }
 
-    /// Computes valid UTF-8 isolation ranges for interpolated technical values inside Hebrew prose:
-    /// URLs, file paths, version strings, ISO dates, currency amounts, and technical identifiers.
-    /// Does not modify `logical` (Rule 3 & Rule 5).
+    /// Computes valid UTF-8 isolation ranges for the left-to-right runs inside Hebrew prose.
+    ///
+    /// A run is the whole stretch of non-Hebrew text between two Hebrew words or list separators
+    /// (`a, b`, ` · `): `ollama:qwen2.5-coder:7b` and `git diff --check` are each ONE isolate.
+    /// Isolating the pieces separately lets the neutral `:` `-` and spaces between them take the
+    /// paragraph direction and mirror the identifier. URLs, paths (with Hebrew segments), dates,
+    /// amounts and Git object IDs found by the token patterns are kept inside a run. A run
+    /// needs a Latin letter or one of those tokens. Does not modify `logical` (Rule 3 & Rule 5).
     public static func detectIsolationRanges(in logical: String) -> [UTF8IsolationRange] {
-        // Order matters: broader tokens (URLs, paths, ISO dates, currency) before shorter identifiers.
-        let pattern = #"(?:https?://[^\s\)\]\}\u0590-\u05FF]+?(?=[.,;:!?]*(?:\s|\)|\]|\}|$))|(?:(?:\.{0,2}/|[A-Za-z0-9._-]+/)[A-Za-z0-9._/\-\u0590-\u05FF]+)|(?:\b\d{4}-\d{2}-\d{2}\b)|(?:\b\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*(?:₪|\$|USD|EUR)\b)|(?:\bv\d+(?:\.\d+)+\b)|(?:\b[A-Za-z][A-Za-z0-9_.-]*(?:[._-][A-Za-z0-9_.-]+)+\b))"#
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: []) else {
-            return []
+        let pathCharacters = #"[A-Za-z0-9._/\-\u0590-\u05FF]"#
+        let pathStart = #"(?:\.{0,2}/|[A-Za-z0-9._-]+/)"#
+        // A slash or extension after a space can mark a continuation of a path in prose.
+        // Stop at the first such endpoint. A new absolute or dot-relative path starts a
+        // separate token.
+        let continuation = #"[ ]+(?!\.{0,2}/)"# + pathCharacters
+        let spacedPath = pathStart + pathCharacters + "+"
+            + "(?:" + continuation + "+)*?" + continuation
+            + #"+?(?:\.[A-Za-z0-9]+|/"# + pathCharacters + #"+)(?![A-Za-z0-9_\-\u0590-\u05FF])"#
+        let pattern = [
+            #"https?://[^\s\)\]\}\u0590-\u05FF]+?(?=[.,;:!?]*(?:\s|\)|\]|\}|$))"#,
+            spacedPath,
+            pathStart + pathCharacters + "+",
+            #"\b(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})\b"#,
+            #"\b\d{4}-\d{2}-\d{2}\b"#,
+            #"\b\d{1,3}(?:,\d{3})*(?:\.\d+)?[ ]*(?:₪|\$|USD|EUR)\b"#,
+        ].joined(separator: "|")
+        let scalars = Array(logical.unicodeScalars)
+        guard !scalars.isEmpty else { return [] }
+        var offsets = [Int](repeating: 0, count: scalars.count + 1)
+        for (index, scalar) in scalars.enumerated() { offsets[index + 1] = offsets[index] + scalar.utf8.count }
+        var scalarIndexAtOffset: [Int: Int] = [:]
+        for (index, offset) in offsets.enumerated() { scalarIndexAtOffset[offset] = index }
+
+        // Scalars inside a token match are never run boundaries, even when they are Hebrew.
+        var inToken = [Bool](repeating: false, count: scalars.count)
+        if let regex = try? NSRegularExpression(pattern: pattern, options: []) {
+            let nsText = logical as NSString
+            for match in regex.matches(in: logical, options: [], range: NSRange(location: 0, length: nsText.length)) {
+                guard let range = Range(match.range, in: logical) else { continue }
+                let start = logical.utf8.distance(from: logical.startIndex, to: range.lowerBound)
+                let end = logical.utf8.distance(from: logical.startIndex, to: range.upperBound)
+                guard let first = scalarIndexAtOffset[start], let last = scalarIndexAtOffset[end] else { continue }
+                for index in first..<last { inToken[index] = true }
+            }
         }
 
-        let nsText = logical as NSString
-        let matches = regex.matches(in: logical, options: [], range: NSRange(location: 0, length: nsText.length))
-        var candidates: [UTF8IsolationRange] = []
-        var lastEnd = 0
-
-        for match in matches {
-            guard let swiftRange = Range(match.range, in: logical) else { continue }
-            let slice = logical[swiftRange]
-            if slice.contains(where: { $0 == "\n" || $0 == "\r" || $0 == "\t" }) {
-                continue
+        func isBlank(_ scalar: Unicode.Scalar) -> Bool { scalar == " " || scalar == "\u{A0}" }
+        func isBoundary(_ index: Int) -> Bool {
+            if inToken[index] { return false }
+            let scalar = scalars[index]
+            if isStrongRTL(scalar) || (0x0590...0x06FF).contains(scalar.value) || (0xFB1D...0xFDFF).contains(scalar.value) { return true }
+            if scalar == "\n" || scalar == "\r" || scalar == "\t" { return true }
+            if forbiddenControlScalars.contains(scalar) { return true }
+            if scalar == "·" || scalar == "•" || scalar == "—" || scalar == "–" { return true }
+            if scalar == "," || scalar == ";" {
+                return index + 1 == scalars.count || isBlank(scalars[index + 1])
             }
-            let startUTF8 = logical.utf8.distance(from: logical.startIndex, to: swiftRange.lowerBound)
-            let endUTF8 = logical.utf8.distance(from: logical.startIndex, to: swiftRange.upperBound)
-            if startUTF8 >= lastEnd && endUTF8 > startUTF8 {
-                candidates.append(UTF8IsolationRange(start_utf8: startUTF8, end_utf8: endUTF8))
-                lastEnd = endUTF8
-            }
+            return false
         }
-        return validateIsolationRanges(candidates, in: logical) ? candidates : []
+        let openers: [Unicode.Scalar: Unicode.Scalar] = [")": "(", "]": "[", "}": "{"]
+        let leadingSkipped: Set<Unicode.Scalar> = ["(", "[", "{", "\"", "'", "“", "‘", "`", "<", ":", "!", "?", ";", ",", "«"]
+        let leadingKept: Set<Unicode.Scalar> = ["-", "/", ".", "~", "$", "#", "@", "_", "+"]
+        let trailingSkipped: Set<Unicode.Scalar> = [".", ",", ";", ":", "!", "?", "-", "…", "\"", "'", "`", "”", "’", "»", ">", ")", "]", "}"]
+
+        var ranges: [UTF8IsolationRange] = []
+        var index = 0
+        while index < scalars.count {
+            if isBoundary(index) { index += 1; continue }
+            var end = index
+            while end < scalars.count, !isBoundary(end) { end += 1 }
+            var lower = index
+            var upper = end
+            // Leading punctuation and blanks belong to the prose, except a flag or path start.
+            while lower < upper {
+                let scalar = scalars[lower]
+                if isBlank(scalar) || leadingSkipped.contains(scalar) {
+                    lower += 1
+                    continue
+                }
+                // The manager separates step metadata with a spaced pipe.
+                if scalar == "|", lower + 1 < upper, isBlank(scalars[lower + 1]) {
+                    lower += 1
+                    continue
+                }
+                if leadingKept.contains(scalar), lower + 1 < upper {
+                    let previous: Unicode.Scalar? = lower == 0 ? nil : scalars[lower - 1]
+                    let startsWord = previous.map { isBlank($0) || leadingSkipped.contains($0) } ?? true
+                    let next = scalars[lower + 1]
+                    if !startsWord || !(next.properties.isAlphabetic || (0x30...0x39).contains(next.value) || leadingKept.contains(next) || next == "/") {
+                        lower += 1; continue
+                    }
+                }
+                break
+            }
+            // Trailing punctuation stays outside, but a closer that matches an opener inside is part of the run.
+            while upper > lower {
+                let scalar = scalars[upper - 1]
+                if isBlank(scalar) { upper -= 1; continue }
+                if scalar == "|", upper - 1 > lower, isBlank(scalars[upper - 2]) {
+                    upper -= 1
+                    continue
+                }
+                guard trailingSkipped.contains(scalar) else { break }
+                if scalar == "-", inToken[upper - 1] { break }
+                if let opener = openers[scalar] {
+                    let inside = scalars[lower..<upper - 1]
+                    if inside.filter({ $0 == opener }).count > inside.filter({ $0 == scalar }).count { break }
+                } else if scalar == "\"" || scalar == "'" || scalar == "`" {
+                    if scalars[lower..<upper - 1].filter({ $0 == scalar }).count % 2 == 1 { break }
+                }
+                upper -= 1
+            }
+            if lower < upper {
+                let slice = scalars[lower..<upper]
+                let hasToken = (lower..<upper).contains { inToken[$0] }
+                if hasToken || slice.contains(where: isStrongLTR) {
+                    ranges.append(UTF8IsolationRange(start_utf8: offsets[lower], end_utf8: offsets[upper]))
+                }
+            }
+            index = end
+        }
+        return validateIsolationRanges(ranges, in: logical) ? ranges : []
     }
 
     /// Strips Hebrew niqqud & cantillation marks and folds final letters (ך->כ, ם->מ, ן->נ, ף->פ, ץ->צ)

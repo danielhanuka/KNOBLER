@@ -1,8 +1,0 @@
-# The Claude Code executor is pay-per-token on this Mac (found 2026-12-06)
-
-- Fact: supervised `claude` sessions log `apiKeySource: /login managed key` in their `system/init` event and a `total_cost_usd` in the `result` event. The account reports `billingType: prepaid`. It is not a subscription, whatever older documents say.
-- **Why it matters:** D-01 allows no new charges. Seven small sessions cost USD 1.13; a full build would cost hundreds.
-- **How to apply:** `tasks/executors.json` marks it `"billing": "metered"`; the supervisor skips such an executor once its recorded spend reaches `limits.metered_usd_cap` in `tasks/agents.json` (USD 45 since the owner approved USD 70 of Anthropic credit in total on 2026-12-06: 45 supervised, 22 lead session and subagents, 3 reserve; D-10). `devloop.py status` prints the spend. Never raise the cap without the owner's number. A lead session started with `ANTHROPIC_API_KEY` in its environment is metered as well: keep it lean.
-- Update 2026-12-06 04:25: the owner logged Claude Code into a Pro subscription. A session started without `ANTHROPIC_API_KEY` now logs `apiKeySource: none`; the executor is `"billing": "subscription"` and uncapped. The `total_cost_usd` it still prints is notional. Check the `system/init` event again if sessions start failing with billing errors.
-- Evidence: `python3 scripts/dev/usage.py --log .knobler-dev/logs/T02/impl-1.jsonl`; `grep -o '"apiKeySource":"[^"]*"' .knobler-dev/logs/T02/impl-1.jsonl | head -1`.
-- Unverified: whether the prepaid credit reloads automatically; whether the Codex ChatGPT plan has paid credits enabled.

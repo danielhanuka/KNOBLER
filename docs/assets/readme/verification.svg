@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Verification" font-family='Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Verification</title>
+<defs><marker id="a-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5B6675" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2D5BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12A150" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="540" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="26" font-weight="800" fill="#0B0F14" text-anchor="start">Verification</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#5B6675" text-anchor="start">A model saying it is done is a claim. Only deterministic gates produce a result.</text>
+<g transform="translate(1126 30) scale(0.26562)"><line x1="27.94" y1="100.06" x2="20.87" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="91.50" x2="11.17" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="78.24" x2="5.08" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="13.00" y1="64.00" x2="3.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="49.76" x2="5.08" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="36.50" x2="11.17" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="27.94" y1="27.94" x2="20.87" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="36.50" y1="16.37" x2="33.50" y2="11.17" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="49.76" y1="10.87" x2="48.21" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="64.00" y1="13.00" x2="64.00" y2="3.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="78.24" y1="10.87" x2="79.79" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="89.00" y1="20.70" x2="94.50" y2="11.17" stroke="#2D5BFF" stroke-width="5" stroke-linecap="round"/><line x1="100.06" y1="27.94" x2="107.13" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="36.50" x2="116.83" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="49.76" x2="122.92" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="115.00" y1="64.00" x2="125.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="78.24" x2="122.92" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="91.50" x2="116.83" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="100.06" y1="100.06" x2="107.13" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="42" fill="#0B0F14"/><path d="M47 43 V85 M47 67 L78 92" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 67 L87 25" fill="none" stroke="#2D5BFF" stroke-width="7.5" stroke-linecap="round"/></g>
+<rect x="40" y="215" width="170" height="100" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="125.0" y="254.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Candidate</text>
+<text x="125.0" y="272.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">a commit in the</text>
+<text x="125.0" y="290.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">step's worktree</text>
+<path d="M 210 265 L 256 265" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="260" y="130" width="680" height="280" rx="14" fill="none" stroke="#D5DCE4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="278" y="156" font-size="13" font-weight="600" fill="#5B6675" text-anchor="start">Gates run by code, not by a model</text>
+<rect x="280" y="170" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="355.0" y="219.0" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="middle">Build</text>
+<text x="355.0" y="236.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">compiles clean</text>
+<text x="355.0" y="254.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">from the commit</text>
+<rect x="445" y="170" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="520.0" y="219.0" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="middle">Tests</text>
+<text x="520.0" y="236.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">the step's acceptance</text>
+<text x="520.0" y="254.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">commands, rerun</text>
+<rect x="610" y="170" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="685.0" y="219.0" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="middle">Diff scope</text>
+<text x="685.0" y="236.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">only the step's</text>
+<text x="685.0" y="254.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">paths changed</text>
+<rect x="775" y="170" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="850.0" y="219.0" font-size="15" font-weight="600" fill="#0B0F14" text-anchor="middle">Independent audit</text>
+<text x="850.0" y="236.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">an auditor that is</text>
+<text x="850.0" y="254.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">not the implementer</text>
+<rect x="280" y="322" width="640" height="62" rx="10" fill="#0B0F14" stroke="#0B0F14" stroke-width="1.5"/>
+<text x="600.0" y="351.5" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Gate runner</text>
+<text x="600.0" y="369.5" font-size="13" font-weight="400" fill="#9AA6B5" text-anchor="middle">the only writer of DONE. A forged completion from a client is refused.</text>
+<rect x="980" y="160" width="180" height="110" rx="10" fill="#E5F5EC" stroke="#12A150" stroke-width="1.5"/>
+<text x="1070.0" y="204.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Done</text>
+<text x="1070.0" y="222.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">receipt stored,</text>
+<text x="1070.0" y="240.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">merge queue lands it</text>
+<rect x="980" y="300" width="180" height="110" rx="10" fill="#FCEAEB" stroke="#E5484D" stroke-width="1.5"/>
+<text x="1070.0" y="344.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Failed</text>
+<text x="1070.0" y="362.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">evidence kept,</text>
+<text x="1070.0" y="380.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">branch untouched</text>
+<path d="M 940 215 H 976" fill="none" stroke="#12A150" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-g)"/>
+<path d="M 940 355 H 976" fill="none" stroke="#E5484D" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-r)"/>
+<text x="40" y="470" font-size="14.5" font-weight="400" fill="#5B6675" text-anchor="start">Deterministic first: build, tests and scope are mechanical, so no reviewer tokens are spent on a candidate that fails them.</text>
+<text x="40" y="496" font-size="14.5" font-weight="400" fill="#5B6675" text-anchor="start">Every gate run leaves an evidence file. Anything not run is recorded as unverified, never as passed.</text>
+</svg>

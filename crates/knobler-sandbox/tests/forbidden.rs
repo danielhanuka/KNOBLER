@@ -3,6 +3,8 @@
 //! another Seatbelt sandbox) the live suite reports SKIP, unless KNOBLER_SANDBOX_REQUIRE_LIVE=1, which
 //! turns the skip into a failure (use it outside the development sandbox).
 
+#![cfg(target_os = "macos")]
+
 use knobler_sandbox::host::HostProvider;
 use knobler_sandbox::host::support_status;
 use knobler_sandbox::{Error, Profile, SandboxProvider, probe};

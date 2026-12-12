@@ -23,11 +23,17 @@ public struct ChatFeatureModule: KnoblerFeatureModule {
 public struct ChatFeatureView: View {
     @ObservedObject private var controller: ManagerController
     private let context: FeatureModuleContext
+    private let onLayout: ((ChatLayoutRegion, CGRect) -> Void)?
     @FocusState private var isComposerFocused: Bool
 
     public init(context: FeatureModuleContext) {
+        self.init(context: context, onLayout: nil)
+    }
+
+    init(context: FeatureModuleContext, onLayout: ((ChatLayoutRegion, CGRect) -> Void)?) {
         self.context = context
         self.controller = context.controller
+        self.onLayout = onLayout
     }
 
     public var body: some View {
@@ -38,12 +44,29 @@ public struct ChatFeatureView: View {
                 }
             }
 
-            if let run = controller.state.activeRun, run.state == .stopped, run.workPreserved {
-                Label(HebrewCatalog.UI.workPreservedNotice, systemImage: "checkmark.shield")
-                    .padding(10)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.orange.opacity(0.14))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            if let stoppedRun = controller.state.stoppedRun {
+                HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if stoppedRun.workPreserved {
+                            Label(HebrewCatalog.UI.workPreservedNotice, systemImage: "checkmark.shield")
+                        }
+                        Text(HebrewCatalog.UI.resumeBeforeApproval)
+                    }
+                    Spacer()
+                    Button("המשך ריצה") {
+                        Task { try? await controller.resume() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!controller.isConnected || controller.isBusy)
+                    .accessibilityIdentifier("resume-run")
+                    .observeChatLayout(.resume, onLayout)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.orange.opacity(0.14))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .fixedSize(horizontal: false, vertical: true)
+                .observeChatLayout(.stoppedBanner, onLayout)
             }
 
             HStack(spacing: 8) {
@@ -68,16 +91,36 @@ public struct ChatFeatureView: View {
                 Spacer()
             }
 
-            SurfaceView(
-                blocks: controller.currentChatSurfaceBlocks,
-                bundleURL: context.surfaceBundleURL,
-                bridge: context.surfaceBridge,
-                configuration: context.surfaceConfiguration,
-                emptyStateHebrew: "טרם נשלחו הודעות בשיחה."
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // The window sizes this viewport independently of the restored document's ideal size.
+            GeometryReader { viewport in
+                SurfaceView(
+                    blocks: controller.currentChatSurfaceBlocks,
+                    bundleURL: context.surfaceBundleURL,
+                    bridge: context.surfaceBridge,
+                    configuration: context.surfaceConfiguration,
+                    emptyStateHebrew: "טרם נשלחו הודעות בשיחה.",
+                    followsNewest: true
+                )
+                .frame(width: viewport.size.width, height: viewport.size.height)
+                .clipped()
+                .contentShape(Rectangle())
+            }
+            .layoutPriority(ChatLayoutPolicy.transcriptPriority)
+            .observeChatLayout(.transcript, onLayout)
 
-            NativeProposalAndApprovalCard(controller: controller)
+            if let notice = controller.state.expiredApproval {
+                ExpiredApprovalCard(notice: notice, controller: controller)
+            }
+
+            PendingAskCards(controller: controller)
+                .observeChatLayout(.pendingAsks, onLayout)
+
+            NativeProposalAndApprovalCard(controller: controller, onLayout: onLayout)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("chat-plan-card")
+                .observeChatLayout(.planCard, onLayout)
+                .layoutPriority(ChatLayoutPolicy.cardPriority)
 
             Divider()
 
@@ -89,6 +132,8 @@ public struct ChatFeatureView: View {
                         Task { try? await controller.perform(.sendDraftMessage) }
                     }
                     .accessibilityLabel(HebrewCatalog.UI.chatPlaceholder)
+                    .accessibilityIdentifier("message-composer")
+                    .observeChatLayout(.composer, onLayout)
 
                 Button {
                     Task { try? await controller.perform(.sendDraftMessage) }
@@ -101,9 +146,136 @@ public struct ChatFeatureView: View {
             }
         }
         .padding(16)
+        .coordinateSpace(name: "chat-layout")
         .onChange(of: controller.composerFocusNonce) { _, _ in
             isComposerFocused = true
         }
+    }
+}
+
+enum ChatLayoutRegion: Hashable {
+    case stoppedBanner, transcript, pendingAsks, planCard, stop, composer, resume
+}
+
+private extension View {
+    @ViewBuilder
+    func observeChatLayout(_ region: ChatLayoutRegion, _ observer: ((ChatLayoutRegion, CGRect) -> Void)?) -> some View {
+        if let observer {
+            onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named("chat-layout")) }) { frame in
+                observer(region, frame)
+            }
+        } else {
+            self
+        }
+    }
+}
+
+/// The transcript takes the space left by the native controls and bounded detail areas.
+enum ChatLayoutPolicy {
+    /// Higher priority is sized first by a stack.
+    static let cardPriority: Double = 1
+    static let transcriptPriority: Double = 0
+    /// More Asks than this would crowd out the transcript, so they scroll in a bounded block.
+    static let maxAskCardsWithoutScroll = 2
+    static let scrolledAsksMaxHeight: CGFloat = 160
+
+    static func asksScroll(count: Int) -> Bool { count > maxAskCardsWithoutScroll }
+}
+
+/// Short Ask lists use their natural height. Longer lists or summaries scroll in a bounded area.
+struct AskCardStack<Content: View>: View {
+    let count: Int
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if count > 0 {
+            let stack = VStack(alignment: .leading, spacing: 8) { content() }
+            if ChatLayoutPolicy.asksScroll(count: count) {
+                ScrollView { stack }
+                    .frame(maxHeight: ChatLayoutPolicy.scrolledAsksMaxHeight)
+                    .layoutPriority(ChatLayoutPolicy.cardPriority)
+            } else {
+                ViewThatFits(in: .vertical) {
+                    stack.fixedSize(horizontal: false, vertical: true)
+                    ScrollView { stack }
+                }
+                .frame(maxHeight: ChatLayoutPolicy.scrolledAsksMaxHeight)
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(ChatLayoutPolicy.cardPriority)
+            }
+        }
+    }
+}
+
+@MainActor
+struct PendingAskCards: View {
+    @ObservedObject var controller: ManagerController
+
+    var body: some View {
+        AskCardStack(count: controller.state.pendingAsks.count) {
+            ForEach(controller.state.pendingAsks, id: \.id) { ask in
+                VStack(alignment: .leading, spacing: 6) {
+                    Label(ActivityStrings.lane(.needsApproval), systemImage: "hand.raised")
+                        .font(.headline)
+                    let direction = HebrewBidi.firstStrongDirection(of: ask.summary)
+                    NativeBidiText(logical: ask.summary, direction: direction)
+                    HStack {
+                        Button(ActivityStrings.approve) {
+                            Task { try? await controller.answerAsk(id: ask.id, approve: true) }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!controller.isConnected || controller.isBusy || controller.state.stoppedRun != nil)
+                        .accessibilityIdentifier("ask-approve-\(ask.id)")
+                        Button(ActivityStrings.deny, role: .destructive) {
+                            Task { try? await controller.answerAsk(id: ask.id, approve: false) }
+                        }
+                        .disabled(!controller.isConnected || controller.isBusy)
+                        .accessibilityIdentifier("ask-deny-\(ask.id)")
+                    }
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.accentColor.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .accessibilityIdentifier("ask-\(ask.id)")
+            }
+        }
+    }
+}
+
+/// Shown instead of the generic policy error when the owner approved an Ask whose plan approval
+/// had expired: what happened, what was kept, and a button that proposes the plan again.
+@MainActor
+struct ExpiredApprovalCard: View {
+    let notice: ExpiredApprovalNotice
+    @ObservedObject var controller: ManagerController
+
+    var body: some View {
+        let copy = HebrewCatalog.UI.approvalExpired
+        VStack(alignment: .leading, spacing: 6) {
+            Label(copy.happened, systemImage: "clock.badge.exclamationmark").font(.headline)
+            Text(copy.preserved).font(.subheadline)
+            Text(copy.next).font(.subheadline).foregroundStyle(.secondary)
+            HStack {
+                Button(HebrewCatalog.UI.proposeAgain) {
+                    Task { try? await controller.proposeAgainAfterExpiry() }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!controller.isConnected || controller.isBusy)
+                .accessibilityIdentifier("expired-propose-again")
+                Button(HebrewCatalog.UI.dismissError) {
+                    Task { try? await controller.perform(.dismissError) }
+                }
+                .accessibilityIdentifier("expired-dismiss")
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.14))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fixedSize(horizontal: false, vertical: true)
+        .layoutPriority(ChatLayoutPolicy.cardPriority)
+        .accessibilityIdentifier("expired-approval")
     }
 }
 
@@ -142,14 +314,20 @@ public struct HebrewErrorBanner: View {
 @MainActor
 public struct NativeProposalAndApprovalCard: View {
     @ObservedObject public var controller: ManagerController
+    private let onLayout: ((ChatLayoutRegion, CGRect) -> Void)?
 
     public init(controller: ManagerController) {
+        self.init(controller: controller, onLayout: nil)
+    }
+
+    init(controller: ManagerController, onLayout: ((ChatLayoutRegion, CGRect) -> Void)?) {
         self.controller = controller
+        self.onLayout = onLayout
     }
 
     /// A named run that is running or already done is not started a second time.
     private var runBlocksStart: Bool {
-        guard let run = controller.state.activeRun, !run.isImplicit else { return false }
+        guard let run = controller.state.planRun, !run.isImplicit else { return false }
         return run.state == .running || run.state == .done
     }
 
@@ -183,9 +361,16 @@ public struct NativeProposalAndApprovalCard: View {
             }
 
             if let proposal = controller.state.latestProposal {
-                PlanRowsView(plan: proposal, run: controller.state.activeRun)
+                ViewThatFits(in: .vertical) {
+                    PlanRowsView(plan: proposal, run: controller.state.planRun)
+                        .fixedSize(horizontal: false, vertical: true)
+                    ScrollView {
+                        PlanRowsView(plan: proposal, run: controller.state.planRun)
+                    }
+                }
+                .frame(maxHeight: 150)
 
-                RunStatusView(run: controller.state.activeRun, plan: proposal)
+                RunStatusView(run: controller.state.planRun, plan: proposal)
 
                 HStack(spacing: 8) {
                     Button {
@@ -194,7 +379,7 @@ public struct NativeProposalAndApprovalCard: View {
                         Label(HebrewCatalog.UI.approve, systemImage: "checkmark.circle.fill")
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(controller.isBusy || proposal.state != .proposed)
+                    .disabled(controller.isBusy || proposal.state != .proposed || controller.state.stoppedRun != nil)
 
                     Button(role: .destructive) {
                         Task { try? await controller.perform(.rejectPlan(reason: "נדחה על ידי הבעלים")) }
@@ -208,23 +393,19 @@ public struct NativeProposalAndApprovalCard: View {
                     } label: {
                         Label(HebrewCatalog.UI.startRun, systemImage: "play.fill")
                     }
-                    .disabled(controller.isBusy || proposal.state != .approved || runBlocksStart)
+                    .disabled(controller.isBusy || proposal.state != .approved || runBlocksStart || controller.state.stoppedRun != nil)
 
                     Spacer(minLength: 8)
-
-                    Button(role: .destructive) {
-                        Task { try? await controller.perform(.emergencyStop) }
-                    } label: {
-                        Label(HebrewCatalog.UI.stopFirstUse, systemImage: "stop.circle.fill")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.red)
-                    .disabled(!controller.isConnected)
+                    stopButton
                 }
             } else {
-                Text(HebrewCatalog.UI.noProposalYet)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                HStack {
+                    Text(HebrewCatalog.UI.noProposalYet)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    stopButton
+                }
             }
         }
         .padding(12)
@@ -235,8 +416,20 @@ public struct NativeProposalAndApprovalCard: View {
         )
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
-}
 
+    private var stopButton: some View {
+        Button(role: .destructive) {
+            Task { try? await controller.perform(.emergencyStop) }
+        } label: {
+            Label(HebrewCatalog.UI.stopFirstUse, systemImage: "stop.circle.fill")
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(.red)
+        .disabled(!controller.isConnected)
+        .accessibilityIdentifier("emergency-stop")
+        .observeChatLayout(.stop, onLayout)
+    }
+}
 
 /// The plan as labeled rows. Each value takes its own paragraph direction (Hebrew goal right to
 /// left, path or executor id left to right) and is aligned to the row's start edge.
@@ -265,10 +458,7 @@ public struct PlanRowsView: View {
                                         .foregroundStyle(StepProgressStyle.color(progress.state))
                                         .accessibilityLabel(StepProgressStyle.label(progress.state))
                                 }
-                                Text(verbatim: value.text)
-                                    .font(.subheadline)
-                                    .environment(\.layoutDirection, value.direction == .rtl ? .rightToLeft : .leftToRight)
-                                    .textSelection(.enabled)
+                                NativeBidiText(logical: value.text, direction: value.direction)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }

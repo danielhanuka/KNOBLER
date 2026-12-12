@@ -19,8 +19,11 @@ use knobler_proto::{Object, Value, Wire};
 use knobler_store::{EntityType, Store};
 
 use super::{Fault, Runtime, Session, Subscription, denied, invalid, unavailable};
-use knoblerd::phone::{
-    CODE_TTL, REPLY_BUDGET, TRUST_TTL, describe, phone_method, refusal, reply_frame, unhex,
+use knoblerd::{
+    LanSpec,
+    phone::{
+        CODE_TTL, REPLY_BUDGET, TRUST_TTL, describe, phone_method, refusal, reply_frame, unhex,
+    },
 };
 
 const MAX_PENDING: usize = 4;
@@ -37,9 +40,22 @@ pub struct Phone {
     registries: std::collections::BTreeMap<String, PairingRegistry>,
     pending: Vec<Pending>,
     known: BTreeSet<(String, String)>,
-    pub addrs: Vec<SocketAddr>,
-    /// The subset of `addrs` that currently has a bound socket.
-    listening: Vec<SocketAddr>,
+    /// Each configured listener and the address it holds a socket on right now, if any.
+    listeners: Vec<(LanSpec, Option<SocketAddr>)>,
+}
+
+impl Phone {
+    /// Addresses a phone can be told to dial: the bound ones, and a fixed one even while it waits.
+    fn addresses(&self) -> Vec<SocketAddr> {
+        self.listeners
+            .iter()
+            .filter_map(|(spec, bound)| match (bound, spec) {
+                (Some(bound), _) => Some(*bound),
+                (None, LanSpec::Address(address)) => Some(*address),
+                (None, LanSpec::Interface { .. }) => None,
+            })
+            .collect()
+    }
 }
 
 struct Pending {
@@ -97,7 +113,7 @@ fn parse_row(project: &str, device_id: &str, text: &str) -> Option<Row> {
     })
 }
 
-fn row(store: &Store, project: &str, device_id: &str) -> Option<Row> {
+pub(super) fn row(store: &Store, project: &str, device_id: &str) -> Option<Row> {
     let event = store.state(project, EntityType::Grant, device_id).ok()??;
     if !DEVICE_KINDS.contains(&event.kind.as_str()) {
         return None;
@@ -148,7 +164,7 @@ fn fault(error: PairError) -> Fault {
 impl Runtime {
     /// Turn the phone listener's identity on. Idempotent; returns the TLS
     /// identity the listener presents. The Mac key is per process: see REPORT.
-    pub fn phone_enable(&mut self, addrs: Vec<SocketAddr>) -> Result<Arc<TlsIdentity>, PairError> {
+    pub fn phone_enable(&mut self, specs: Vec<LanSpec>) -> Result<Arc<TlsIdentity>, PairError> {
         let now = (self.clock)();
         let identity = DaemonIdentity::generate("knobler-mac")?;
         let tls = Arc::new(identity.tls(now.saturating_add(TRUST_TTL * 5))?);
@@ -167,28 +183,27 @@ impl Runtime {
             registries: Default::default(),
             pending: Vec::new(),
             known,
-            addrs,
-            listening: Vec::new(),
+            listeners: specs.into_iter().map(|spec| (spec, None)).collect(),
         });
         Ok(tls)
     }
 
-    /// Record that the phone listener now holds a socket on `address`.
-    pub fn phone_listening(&mut self, address: SocketAddr) {
-        if let Some(phone) = self.phone.as_mut() {
-            phone.listening.push(address);
+    /// Record the address listener `index` holds a socket on now (`None`: it holds none).
+    pub fn phone_listening(&mut self, index: usize, address: Option<SocketAddr>) {
+        if let Some(entry) = self
+            .phone
+            .as_mut()
+            .and_then(|phone| phone.listeners.get_mut(index))
+        {
+            entry.1 = address;
         }
     }
 
-    /// Configured phone addresses and whether each one has a socket, for `kn doctor`.
-    pub fn phone_listeners(&self) -> Vec<(SocketAddr, bool)> {
-        self.phone.as_ref().map_or_else(Vec::new, |phone| {
-            phone
-                .addrs
-                .iter()
-                .map(|address| (*address, phone.listening.contains(address)))
-                .collect()
-        })
+    /// Configured phone listeners and the address each holds a socket on, for `kn doctor`.
+    pub fn phone_listeners(&self) -> Vec<(LanSpec, Option<SocketAddr>)> {
+        self.phone
+            .as_ref()
+            .map_or_else(Vec::new, |phone| phone.listeners.clone())
     }
 
     /// Keys the TLS layer admits right now: live paired devices and the
@@ -254,7 +269,8 @@ impl Runtime {
     ) -> Result<(), Fault> {
         let now = (self.clock)();
         let phone = self.phone.as_mut().ok_or_else(unavailable)?;
-        if phone.addrs.is_empty() {
+        let addresses = phone.addresses();
+        if addresses.is_empty() {
             return Err(unavailable());
         }
         let device_public = super::optional_str(payload, "device_public")?
@@ -277,8 +293,7 @@ impl Runtime {
         result.insert(
             "addresses".into(),
             Value::Array(
-                phone
-                    .addrs
+                addresses
                     .iter()
                     .map(|addr| addr.to_string().encode())
                     .collect(),
@@ -455,7 +470,10 @@ impl Runtime {
             device: true,
         };
         let raw = String::from_utf8(message.payload).unwrap_or_default();
+        // Everything this command journals names the device that authenticated it.
+        self.workflow.device = Some(message.device_id.clone());
         let reply = self.handle(raw.trim_end(), Some(&session), cursor);
+        self.workflow.device = None;
         let mut events = reply.events;
         if let Ok(more) = self.events(cursor) {
             events.extend(more);
@@ -481,9 +499,16 @@ impl Runtime {
 
 /// True for methods only the local owner may call.
 pub fn owner_only(method: &str) -> bool {
-    matches!(method, "device.pair" | "device.list")
+    matches!(
+        method,
+        "device.pair" | "device.list" | "device.grant" | "device.grant.revoke"
+    )
 }
 
 pub fn session_allows(session: &Session, method: &str) -> bool {
-    !session.device || phone_method(method)
+    if session.device {
+        phone_method(method)
+    } else {
+        !method.starts_with("workspace.")
+    }
 }

@@ -50,6 +50,9 @@ public final class ManagerController: ObservableObject {
     private var revisionWaiters: [(entity: String?, target: Revision, continuation: CheckedContinuation<Void, Never>)] = []
     private var answerWaiters: [(conversationId: String, opId: OperationId, continuation: CheckedContinuation<Void, Never>)] = []
 
+    /// The clock that decides whether an approval has expired. Replaceable in tests.
+    public var now: @Sendable () -> Date = { Date() }
+
     public init(persistence: any SessionPersistenceStore = InMemorySessionPersistence()) {
         self.persistence = persistence
         if let loaded = try? persistence.load() {
@@ -228,6 +231,7 @@ public final class ManagerController: ObservableObject {
             selectedModuleID = "diff"
         case .dismissError:
             state.lastError = nil
+            state.expiredApproval = nil
             persistSilently()
         }
     }
@@ -349,10 +353,12 @@ public final class ManagerController: ObservableObject {
     }
 
     public func sendMessage(_ text: String) async throws {
+        // The plan revision, rather than the project revision, controls conversation.send.
+        try await sendMessage(text, planId: state.latestProposal?.id ?? "plan-1")
+    }
+
+    private func sendMessage(_ text: String, planId: String) async throws {
         let projectId = state.selectedProjectId ?? state.projects.first?.id ?? "demo"
-        // T99's conversation flow creates/revises this plan; expected_rev belongs to the plan,
-        // not to the project or to whichever unrelated entity changed most recently.
-        let planId = state.latestProposal?.id ?? "plan-1"
         guard let client else {
             throw KCPClientError.notConnected
         }
@@ -453,6 +459,47 @@ public final class ManagerController: ObservableObject {
                 expectedRev: state.expectedRevision(forEntity: runId)
             )
         }
+    }
+
+    public func resume() async throws {
+        guard let run = state.stoppedRun else { return }
+        let revision = state.history.last {
+            $0.project_id == run.projectId && $0.entity == run.id && $0.kind == "run.stopped"
+        }?.rev ?? 0
+        try await runMutatingCommand(entity: run.id) { client in
+            try await client.sendCommand(method: "run.resume", projectId: run.projectId, expectedRev: revision,
+                                         payload: ["run_id": .string(run.id)])
+        }
+    }
+
+    public func answerAsk(id: String, approve: Bool) async throws {
+        guard let project = state.selectedProjectId ?? state.activeProject?.id,
+              let ask = state.pendingAsks.first(where: { $0.id == id }) else { return }
+        do {
+            try await runMutatingCommand(entity: ask.id) { client in
+                try await client.sendCommand(method: "approval.answer", projectId: project, expectedRev: ask.revision,
+                                             payload: ["approval_id": .string(id),
+                                                       "decision": .string(approve ? "approve" : "deny")])
+            }
+        } catch let error as KCPClientError {
+            // The daemon refuses an Ask of an expired plan approval with a generic `policy_denied`.
+            // The owner is told what happened and offered a new proposal instead.
+            if approve, case .rpcError(let response) = error, response.error.data.kind == .policyDenied,
+               let notice = state.expiredApprovalNotice(forAsk: id, now: now()) {
+                state.lastError = nil
+                state.expiredApproval = notice
+                persistSilently()
+            }
+            throw error
+        }
+    }
+
+    /// Proposes the plan again after its approval expired, with the same goal (a new revision).
+    public func proposeAgainAfterExpiry() async throws {
+        guard let notice = state.expiredApproval else { return }
+        try await sendMessage(notice.goal, planId: notice.planId)
+        state.expiredApproval = nil
+        persistSilently()
     }
 
     /// The daemon's run entity: steps that ran during approval sit in an implicit run until

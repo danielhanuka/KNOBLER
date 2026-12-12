@@ -14,3 +14,15 @@ DerivedData/
 *.mobileprovision
 /apps/mac/Knobler.xcodeproj/
 /apps/ios/KnoblerIOS.xcodeproj/
+.claude/worktrees/
+# Build output a session may leave under its evidence folder (e.g. a reviewer's CARGO_TARGET_DIR).
+evidence/*/.review-target/
+evidence/**/target/
+evidence/**/*.dylib
+evidence/**/*.dSYM/
+evidence/**/*.swiftmodule
+evidence/**/*.tar.gz
+evidence/**/*.zip
+evidence/**/*.swiftdoc
+evidence/**/*.swiftsourceinfo
+evidence/**/*.abi.json

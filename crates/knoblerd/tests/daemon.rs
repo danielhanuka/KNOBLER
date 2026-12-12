@@ -18,6 +18,8 @@ fn prints_a_user_launch_agent() {
     let plist = String::from_utf8(output.stdout).unwrap();
     assert!(plist.contains("<string>com.knobler.knoblerd</string>"));
     assert!(plist.contains("<key>KeepAlive</key>") && plist.contains("<key>RunAtLoad</key>"));
+    // A crash is restarted; `kn service stop` (clean exit 0) is not undone by launchd.
+    assert!(plist.contains("<key>SuccessfulExit</key>\n    <false/>"));
     assert!(plist.contains(&format!("<string>{}</string>", root.path().display())));
     assert!(plist.contains("<string>47833</string>"));
 }

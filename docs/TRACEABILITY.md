@@ -4,13 +4,13 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 
 | Requirement | State | Tasks | Done |
 |---|---|---|---|
-| CORE-01 | open | T11, T30, T21, T99, T108, T115, T120 | 6/7 |
+| CORE-01 | done | T11, T30, T21, T99, T108, T115, T120 | 7/7 |
 | CORE-02 | done | T07, T08 | 2/2 |
 | CORE-03 | done | T10, T99 | 2/2 |
 | CORE-04 | done | T08, T21 | 2/2 |
 | CORE-05 | done | T06, T25 | 2/2 |
-| CORE-06 | done | T12, T46 | 2/2 |
-| CORE-07 | open | T101, T23, T66, T92, T111, T114, T116, T119 | 6/8 |
+| CORE-06 | done | T12, T46, T129 | 3/3 |
+| CORE-07 | open | T101, T23, T66, T92, T111, T114, T116, T119, T127 | 8/9 |
 | CORE-08 | done | T08 | 1/1 |
 | CORE-09 | done | T08 | 1/1 |
 | CORE-10 | done | T07 | 1/1 |
@@ -21,16 +21,16 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | SEC-03 | done | T62, T107 | 2/2 |
 | SEC-04 | done | T07, T09 | 2/2 |
 | SEC-05 | done | T13, T105, T106, T107, T93 | 5/5 |
-| SEC-06 | open | T28, T19, T73, T109, T112, T113 | 5/6 |
+| SEC-06 | done | T28, T19, T73, T109, T112, T113, T122, T123, T126 | 9/9 |
 | SEC-07 | done | T01, T04, T13 | 3/3 |
 | SEC-08 | done | T67 | 1/1 |
 | SEC-09 | done | T11 | 1/1 |
 | SEC-10 | done | T13, T105, T107 | 3/3 |
 | SEC-11 | done | T08, T21 | 2/2 |
 | SEC-13 | done | T68 | 1/1 |
-| SEC-12 | open | T28, T37, T78 | 2/3 |
+| SEC-12 | done | T28, T37, T78 | 3/3 |
 | ORC-01 | done | T14, T99 | 2/2 |
-| ORC-02 | open | T04, T13, T14, T101, T110, T114, T119 | 6/7 |
+| ORC-02 | done | T04, T13, T14, T101, T110, T114, T119, T125, T127 | 9/9 |
 | ORC-03 | done | T15, T100 | 2/2 |
 | ORC-04 | done | T15, T45 | 2/2 |
 | ORC-05 | done | T26, T31, T16, T100, T117 | 5/5 |
@@ -52,7 +52,7 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | MEM-01 | done | T43 | 1/1 |
 | MEM-03 | done | T43 | 1/1 |
 | MEM-02 | done | T43 | 1/1 |
-| MAC-01 | open | T17, T102, T103, T108, T115, T120 | 5/6 |
+| MAC-01 | done | T17, T102, T103, T108, T115, T120, T124, T128 | 8/8 |
 | MAC-02 | done | T34, T51, T54, T95 | 4/4 |
 | MAC-03 | done | T51, T54 | 2/2 |
 | MAC-04 | done | T52, T53, T95 | 3/3 |
@@ -66,17 +66,17 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | WEB-01 | done | T11, T18, T103 | 3/3 |
 | WEB-02 | done | T18 | 1/1 |
 | WEB-03 | done | T59 | 1/1 |
-| IOS-01 | open | T29, T19, T109, T112, T113 | 4/5 |
-| IOS-02 | open | T19, T21, T109 | 2/3 |
-| IOS-03 | open | T75, T70 | 1/2 |
+| IOS-01 | done | T29, T19, T109, T112, T113, T121, T126 | 7/7 |
+| IOS-02 | done | T19, T21, T109, T122, T126 | 5/5 |
+| IOS-03 | done | T75, T70 | 2/2 |
 | IOS-04 | open | T71 | 0/1 |
-| IOS-05 | open | T72 | 0/1 |
+| IOS-05 | done | T72 | 1/1 |
 | IOS-06 | open | T75, T74 | 1/2 |
-| IOS-07 | open | T76 | 0/1 |
+| IOS-07 | done | T76, T123 | 2/2 |
 | IOS-08 | open | T77 | 0/1 |
 | NET-01 | done | T36, T73 | 2/2 |
 | NTF-01 | open | T37, T75, T74 | 2/3 |
-| HEB-01 | open | T33, T17, T29, T20, T115, T120 | 5/6 |
+| HEB-01 | done | T33, T17, T29, T20, T115, T120, T121, T124, T125, T128 | 10/10 |
 | HEB-02 | done | T34, T32, T33, T20 | 4/4 |
 | HEB-03 | done | T34, T32, T20 | 3/3 |
 | HEB-04 | open | T05, T24, T94 | 1/3 |
@@ -85,7 +85,7 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | AUT-03 | done | T64 | 1/1 |
 | AUT-04 | done | T63 | 1/1 |
 | AUT-05 | done | T101, T66 | 2/2 |
-| ACA-01 | open | T86, T83, T84, T96, T85 | 4/5 |
+| ACA-01 | done | T86, T83, T84, T96, T85 | 5/5 |
 | ACA-02 | done | T83 | 1/1 |
 | ACA-03 | done | T83, T85 | 2/2 |
 | LRN-01 | done | T80 | 1/1 |
@@ -94,11 +94,11 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | LRN-04 | done | T90 | 1/1 |
 | REL-01 | open | T39, T97, T03, T98, T30, T22, T91, G8 | 7/8 |
 | REL-02 | done | T02, T22, T91 | 3/3 |
-| REL-03 | open | T01, T05, T23, G3, G4, G5, G6, G7, T114, T116, T118, T93, G8 | 7/13 |
+| REL-03 | open | T01, T05, T23, G3, G4, G5, G6, G7, T114, T116, T118, T127, T93, G8 | 8/14 |
 | REL-04 | done | T92 | 1/1 |
 | REL-06 | done | T53, T91 | 2/2 |
 | PERF-01 | done | T34, T31, T92 | 3/3 |
-| REL-05 | open | T02, T05, T24, T94 | 2/4 |
+| REL-05 | open | T02, T05, T24, T129, T94 | 3/5 |
 | DEV-01 | done | T00 | 1/1 |
 | DEV-02 | done | T00 | 1/1 |
 | DEV-03 | done | T00, T35 | 2/2 |
@@ -146,7 +146,7 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | T17 | x | fb35473 | `evidence/T17/` | Grok 4.7 | PASS |
 | T18 | x | 3ca015e | `evidence/T18/` | Grok 4.7 | PASS |
 | T29 | x | 3c61dd9 | `evidence/T29/` | OpenCode GPT-6 Luna | PASS |
-| T19 |   | - | - | - | - |
+| T19 | x | b4e06b7 | `evidence/T19/` | Claude Code, claude-opus-5-5 | PASS |
 | T30 | x | 5b1ec62 | `evidence/T30/` | DeepSeek V4 Pro | PASS |
 | T36 | x | 5fea566 | `evidence/T36/` | Grok 4.7 | PASS |
 | T37 | x | 46b8c96 | `evidence/T37/` | - | PASS |
@@ -159,7 +159,7 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | T102 | x | 671ecc8 | `evidence/T102/` | - | PASS |
 | T103 | x | 1ef43ef | `evidence/T103/` | OpenCode | PASS |
 | T108 | x | 8c40837 | `evidence/T108/` | OpenCode, GPT-6 Luna | PASS |
-| T23 |   | - | - | - | - |
+| T23 |   | - | `evidence/T23/` | - | - |
 | T24 |   | - | - | - | - |
 | T40 | x | f27937d | `evidence/T40/` | OpenCode GPT-6 Luna | PASS |
 | T41 | x | 991b9af | `evidence/T41/` | OpenCode, GPT-6 Luna | PASS |
@@ -193,15 +193,13 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | T66 | x | 8fa42df | `evidence/T66/` | grok:default | PASS |
 | G5 |   | - | - | - | - |
 | T75 | x | eaf824c | `evidence/T75/` | OpenCode, GPT-6 Luna | PASS |
-| T70 |   | - | - | - | - |
+| T70 | x | 36b46a1 | `evidence/T70/` | Claude Code / claude-opus-5-5 | PASS |
 | T71 |   | - | - | - | - |
-| T72 |   | - | - | - | - |
+| T72 | x | 0d1a72e | `evidence/T72/` | Claude Sonnet 5.5 | PASS |
 | T73 | x | b10a7b5 | `evidence/T73/` | claude-api-sonnet | PASS |
-| T74 |   | - | - | - | - |
-| T76 |   | - | - | - | - |
-| T77 |   | - | - | - | - |
-| T78 |   | - | - | - | - |
-| T86 |   | - | - | - | - |
+| T76 | x | faa5f0d | `evidence/T76/` | Claude Code claude-opus-5-5 | PASS |
+| T78 | x | dd3eda7 | `evidence/T78/` | Claude Code, claude-opus-5-5 | PASS |
+| T86 | x | 20b9e34 | `evidence/T86/` | Claude Code, Opus 5.5 | PASS |
 | G6 |   | - | - | - | - |
 | T80 | x | 65298d2 | `evidence/T80/` | Grok 4.7 | PASS |
 | T81 | x | 54de212 | `evidence/T81/` | Grok 4.7 | PASS |
@@ -229,8 +227,19 @@ Requirement → tasks → merge revision → evidence → independent reviewer (
 | T116 | x | a7ae17c | `evidence/T116/` | - | PASS |
 | T117 | x | 4e4b636 | `evidence/T117/` | Claude Code, Opus 5.5 | PASS |
 | T118 | x | 1831f65 | `evidence/T118/` | Codex GPT-6 | PASS |
-| T119 |   | - | - | - | - |
-| T120 |   | - | - | - | - |
+| T119 | x | e6e9c07 | `evidence/T119/` | Codex | PASS |
+| T120 | x | 8e37707 | `evidence/T120/` | - | PASS |
+| T121 | x | 1f8fd0a | `evidence/T121/` | Claude Code, claude-opus-5-5 | PASS |
+| T122 | x | 5862abc | `evidence/T122/` | Claude Sonnet 5.5 | PASS |
+| T123 | x | 1793d14 | `evidence/T123/` | Claude Code / Opus 5.5 | PASS |
+| T124 | x | 3c92cab | `evidence/T124/` | - | PASS |
+| T125 | x | 955bc39 | `evidence/T125/` | - | PASS |
+| T126 | x | d84566b | `evidence/T126/` | Claude Sonnet 5.5 | PASS |
+| T127 | x | 2287e74 | `evidence/T127/` | - | PASS |
+| T128 | x | ea7f38b | `evidence/T128/` | - | PASS |
+| T129 | x | 6bb24bc | `evidence/T129/` | - | PASS |
 | T93 | x | 15f4910 | `evidence/T93/` | - | PASS |
 | T94 |   | - | - | - | - |
 | G8 |   | - | - | - | - |
+| T74 |   | - | - | - | - |
+| T77 |   | - | - | - | - |

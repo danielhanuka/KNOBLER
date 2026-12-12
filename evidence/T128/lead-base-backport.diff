@@ -1,0 +1,65 @@
+diff --git a/apps/mac/Features/Chat/ChatFeatureModule.swift b/apps/mac/Features/Chat/ChatFeatureModule.swift
+index 1a18297..2f61a72 100644
+--- a/apps/mac/Features/Chat/ChatFeatureModule.swift
++++ b/apps/mac/Features/Chat/ChatFeatureModule.swift
+@@ -59,6 +59,7 @@ public struct ChatFeatureView: View {
+                     .buttonStyle(.borderedProminent)
+                     .disabled(!controller.isConnected || controller.isBusy)
+                     .accessibilityIdentifier("resume-run")
++                    .observeChatLayout(.resume, onLayout)
+                 }
+                 .padding(10)
+                 .frame(maxWidth: .infinity, alignment: .leading)
+@@ -110,9 +111,10 @@ public struct ChatFeatureView: View {
+             PendingAskCards(controller: controller)
+                 .observeChatLayout(.pendingAsks, onLayout)
+ 
+-            NativeProposalAndApprovalCard(controller: controller)
++            NativeProposalAndApprovalCard(controller: controller, onLayout: onLayout)
+                 .fixedSize(horizontal: false, vertical: true)
+                 .layoutPriority(ChatLayoutPolicy.cardPriority)
++                .observeChatLayout(.planCard, onLayout)
+ 
+             Divider()
+ 
+@@ -124,6 +126,7 @@ public struct ChatFeatureView: View {
+                         Task { try? await controller.perform(.sendDraftMessage) }
+                     }
+                     .accessibilityLabel(HebrewCatalog.UI.chatPlaceholder)
++                    .observeChatLayout(.composer, onLayout)
+ 
+                 Button {
+                     Task { try? await controller.perform(.sendDraftMessage) }
+@@ -144,7 +147,7 @@ public struct ChatFeatureView: View {
+ }
+ 
+ enum ChatLayoutRegion: Hashable {
+-    case stoppedBanner, transcript, pendingAsks
++    case stoppedBanner, transcript, pendingAsks, planCard, stop, composer, resume
+ }
+ 
+ private extension View {
+@@ -303,8 +306,15 @@ public struct HebrewErrorBanner: View {
+ public struct NativeProposalAndApprovalCard: View {
+     @ObservedObject public var controller: ManagerController
+ 
++    private let onLayout: ((ChatLayoutRegion, CGRect) -> Void)?
++
+     public init(controller: ManagerController) {
++        self.init(controller: controller, onLayout: nil)
++    }
++
++    init(controller: ManagerController, onLayout: ((ChatLayoutRegion, CGRect) -> Void)?) {
+         self.controller = controller
++        self.onLayout = onLayout
+     }
+ 
+     /// A named run that is running or already done is not started a second time.
+@@ -380,6 +390,7 @@ public struct NativeProposalAndApprovalCard: View {
+                     .buttonStyle(.borderedProminent)
+                     .tint(.red)
+                     .disabled(!controller.isConnected)
++                    .observeChatLayout(.stop, onLayout)
+                 }
+             } else {
+                 Text(HebrewCatalog.UI.noProposalYet)

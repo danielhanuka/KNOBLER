@@ -1,0 +1,8 @@
+הפעל git diff --check ואז שמור
+["git diff --check"]
+פתח "/Users/me/תיקייה חדשה/README.md" עכשיו
+["/Users/me/תיקייה", "README.md"]
+הפעל git diff -- "מסמך README.md" עכשיו
+["git diff", "README.md"]
+העתק 123456 או 123/456 עכשיו
+["123/456"]

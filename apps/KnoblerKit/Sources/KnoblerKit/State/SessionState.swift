@@ -219,6 +219,7 @@ public struct DiffRecord: Codable, Equatable, Identifiable, Sendable {
     public var id: String
     public var entity: String
     public var reviewer: String
+    public var branch: String?
     public var unifiedDiff: String
     public var check: DiffCheckResult?
     public var seq: SequenceNumber
@@ -229,10 +230,12 @@ public struct DiffRecord: Codable, Equatable, Identifiable, Sendable {
         reviewer: String,
         unifiedDiff: String,
         check: DiffCheckResult? = nil,
-        seq: SequenceNumber
+        seq: SequenceNumber,
+        branch: String? = nil
     ) {
         self.id = id
         self.entity = entity
+        self.branch = branch
         self.reviewer = reviewer
         self.unifiedDiff = unifiedDiff
         self.check = check
@@ -251,6 +254,10 @@ public struct RunRecord: Codable, Equatable, Identifiable, Sendable {
     public var progress: [StepProgress]
     /// True until a `run.started` event names the run (steps may run before it, during approval).
     public var isImplicit: Bool
+    public var planId: String?
+    /// True once a newer revision of `planId` was proposed: the run belongs to an earlier revision,
+    /// so the plan card must not show its state, steps or counter for the new proposal.
+    public var isSuperseded: Bool
 
     public init(
         id: String,
@@ -260,10 +267,14 @@ public struct RunRecord: Codable, Equatable, Identifiable, Sendable {
         steps: [StepRecord] = [],
         diff: DiffRecord? = nil,
         progress: [StepProgress] = [],
-        isImplicit: Bool = false
+        isImplicit: Bool = false,
+        planId: String? = nil,
+        isSuperseded: Bool = false
     ) {
+        self.isSuperseded = isSuperseded
         self.progress = progress
         self.isImplicit = isImplicit
+        self.planId = planId
         self.id = id
         self.projectId = projectId
         self.state = state
@@ -273,7 +284,7 @@ public struct RunRecord: Codable, Equatable, Identifiable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, projectId, state, workPreserved, steps, diff, progress, isImplicit
+        case id, projectId, state, workPreserved, steps, diff, progress, isImplicit, planId, isSuperseded
     }
 
     public init(from decoder: Decoder) throws {
@@ -286,7 +297,32 @@ public struct RunRecord: Codable, Equatable, Identifiable, Sendable {
         diff = try c.decodeIfPresent(DiffRecord.self, forKey: .diff)
         progress = try c.decodeIfPresent([StepProgress].self, forKey: .progress) ?? []
         isImplicit = try c.decodeIfPresent(Bool.self, forKey: .isImplicit) ?? false
+        planId = try c.decodeIfPresent(String.self, forKey: .planId)
+        isSuperseded = try c.decodeIfPresent(Bool.self, forKey: .isSuperseded) ?? false
     }
+}
+
+/// The owner answered an Ask of a plan whose approval had already expired (the daemon refuses it
+/// with a generic `policy_denied`). Kept apart from `lastError`, which any later event clears.
+public struct ExpiredApprovalNotice: Codable, Equatable, Sendable {
+    public var planId: String
+    public var approvalId: String
+    /// The plan's goal, so "propose again" re-proposes the same work.
+    public var goal: String
+
+    public init(planId: String, approvalId: String, goal: String = "") {
+        self.planId = planId
+        self.approvalId = approvalId
+        self.goal = goal
+    }
+}
+
+public struct PendingAsk: Equatable, Identifiable, Sendable {
+    public let id: String
+    public let summary: String
+    public let runID: String
+    public let stepID: String
+    public let revision: Revision
 }
 
 public struct LocalizedKCPError: Codable, Equatable, Identifiable, Sendable {
@@ -332,6 +368,8 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
     /// The daemon's optimistic-concurrency cursor for each individual entity.
     public var revisionsByEntity: [String: Revision]
     public var lastError: LocalizedKCPError?
+    /// Set when an Ask was refused because its plan approval expired; cleared by a new proposal.
+    public var expiredApproval: ExpiredApprovalNotice?
 
     public init(
         projects: [ProjectRecord] = [],
@@ -344,8 +382,10 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
         lastSeq: SequenceNumber = 0,
         currentRev: Revision = 0,
         revisionsByEntity: [String: Revision] = [:],
-        lastError: LocalizedKCPError? = nil
+        lastError: LocalizedKCPError? = nil,
+        expiredApproval: ExpiredApprovalNotice? = nil
     ) {
+        self.expiredApproval = expiredApproval
         self.projects = projects
         self.selectedProjectId = selectedProjectId
         self.conversations = conversations
@@ -361,7 +401,7 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case projects, selectedProjectId, conversations, selectedConversationId, proposals, runs
-        case history, lastSeq, currentRev, revisionsByEntity, lastError
+        case history, lastSeq, currentRev, revisionsByEntity, lastError, expiredApproval
     }
 
     /// Decodes pre-T102 session files and reconstructs entity cursors from their event history.
@@ -378,6 +418,7 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
         currentRev = try container.decodeIfPresent(Revision.self, forKey: .currentRev) ?? 0
         revisionsByEntity = try container.decodeIfPresent([String: Revision].self, forKey: .revisionsByEntity) ?? [:]
         lastError = try container.decodeIfPresent(LocalizedKCPError.self, forKey: .lastError)
+        expiredApproval = try container.decodeIfPresent(ExpiredApprovalNotice.self, forKey: .expiredApproval)
         if revisionsByEntity.isEmpty {
             for event in history {
                 revisionsByEntity[event.entity] = max(revisionsByEntity[event.entity] ?? 0, event.rev)
@@ -421,8 +462,67 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
         return runs.last
     }
 
+    public var planRun: RunRecord? {
+        guard let plan = latestProposal else { return nil }
+        // A revision that was only proposed has not run: the previous revision's run is not its state.
+        guard plan.state != .proposed else { return nil }
+        return runs.last(where: { $0.projectId == plan.projectId && $0.planId == plan.id && !$0.isSuperseded })
+            ?? (usesLegacyProjectWideRevision || stoppedRun != nil ? activeRun.flatMap { $0.isSuperseded ? nil : $0 } : nil)
+    }
+
     public var latestDiff: DiffRecord? {
-        activeRun?.diff ?? runs.compactMap(\.diff).last
+        let projectId = selectedProjectId ?? activeProject?.id ?? activeRun?.projectId
+        return runs.filter { $0.projectId == projectId }.compactMap(\.diff).max { $0.seq < $1.seq }
+    }
+
+    public var stoppedRun: RunRecord? {
+        let projectId = selectedProjectId ?? activeProject?.id ?? activeRun?.projectId
+        guard let event = history.last(where: {
+            $0.project_id == projectId && ($0.kind == "run.stopped" || $0.kind == "run.resumed")
+        }), event.kind == "run.stopped" else { return nil }
+        return runs.last { $0.projectId == projectId && $0.id == event.entity }
+    }
+
+    public var pendingAsks: [PendingAsk] {
+        let projectId = selectedProjectId ?? activeProject?.id
+        var pending: [PendingAsk] = []
+        for event in history where event.project_id == projectId {
+            guard event.kind == "approval.requested" || event.kind == "approval.answered",
+                  let payload = event.payload, let id = payload["approval_id"]?.stringValue else { continue }
+            pending.removeAll { $0.id == id }
+            if event.kind == "approval.requested" {
+                pending.append(PendingAsk(id: id, summary: payload["summary"]?.stringValue ?? "",
+                                          runID: payload["run"]?.stringValue ?? event.entity,
+                                          stepID: payload["step"]?.stringValue ?? "", revision: event.rev))
+            }
+        }
+        return pending
+    }
+
+    /// The daemon reports expiry as policy_denied. Match the Ask to the approval
+    /// that dispatched it so a newer approval of the same plan cannot mask expiry.
+    public func expiredApprovalNotice(forAsk askId: String, now: Date) -> ExpiredApprovalNotice? {
+        guard let requested = history.last(where: {
+            $0.kind == "approval.requested" && $0.payload?["approval_id"]?.stringValue == askId
+                && (selectedProjectId == nil || $0.project_id == selectedProjectId)
+        }), let planId = requested.payload?["plan_id"]?.stringValue ?? requested.payload?["run"]?.stringValue
+        else { return nil }
+
+        let planKey = requested.payload?["plan_key"]?.stringValue
+        let approval = history.last { event in
+            guard event.seq < requested.seq, event.project_id == requested.project_id,
+                  event.kind == "plan.approved", event.entity == planId else { return false }
+            guard let planKey, let revision = event.payload?["approved_rev"]?.uint64Value else { return true }
+            return planKey == "\(planId)@\(revision)"
+        }
+        guard let approval, let expiry = approval.payload?["expires_at"]?.uint64Value,
+              now.timeIntervalSince1970 >= Double(expiry) else { return nil }
+        let proposal = history.last {
+            $0.seq < approval.seq && $0.project_id == requested.project_id && $0.entity == planId
+                && ($0.kind == "plan.proposed" || $0.kind == "plan.revised")
+        }
+        let goal = approval.payload?["goal"]?.stringValue ?? proposal?.payload?["goal"]?.stringValue ?? ""
+        return ExpiredApprovalNotice(planId: planId, approvalId: askId, goal: goal)
     }
 
     /// The original T25 owner fixture models one project-wide revision. T99's real daemon uses
@@ -613,6 +713,11 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
             } else {
                 proposals.append(proposal)
             }
+            // The earlier revision's run stays in history (diff, Activity) but no longer speaks for this plan.
+            for index in runs.indices where runs[index].projectId == event.project_id && runs[index].planId == event.entity {
+                runs[index].isSuperseded = true
+            }
+            if expiredApproval?.planId == event.entity { expiredApproval = nil }
 
         case "plan.approved":
             let state = payload["state"]?.stringValue.flatMap(TaskState.init(rawValue:)) ?? .approved
@@ -642,25 +747,36 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
 
         case "run.started":
             let state = payload["state"]?.stringValue.flatMap(TaskState.init(rawValue:)) ?? .running
-            if let index = runs.firstIndex(where: { $0.id == event.entity }) {
-                runs[index].state = state
-                recomputeRunState(at: index)
-            } else if let implicit = runs.lastIndex(where: { $0.projectId == event.project_id && $0.isImplicit }) {
-                // Steps ran during approval, before the owner started the run: adopt them.
-                runs[implicit].id = event.entity
-                runs[implicit].isImplicit = false
-                runs[implicit].state = state
-                recomputeRunState(at: implicit)
-            } else {
-                runs.append(RunRecord(id: event.entity, projectId: event.project_id, state: state))
+            var run = runs.last(where: { $0.projectId == event.project_id && $0.id == event.entity })
+                ?? RunRecord(id: event.entity, projectId: event.project_id, state: state)
+            if let implicit = runs.lastIndex(where: { $0.projectId == event.project_id && $0.isImplicit }) {
+                let previousDiff = run.diff
+                run = runs.remove(at: implicit)
+                run.diff = run.diff ?? previousDiff
             }
+            if run.isSuperseded {
+                // The same run entity starts again for a newer plan revision: nothing carries over
+                // except the last diff, which stays viewable until the new run replaces it.
+                let previousDiff = run.diff
+                let current = proposals.last { $0.projectId == event.project_id && $0.state != .proposed }
+                run = RunRecord(id: event.entity, projectId: event.project_id, state: state, planId: current?.id)
+                run.diff = previousDiff
+            }
+            runs.removeAll { $0.projectId == event.project_id && $0.id == event.entity }
+            run.id = event.entity
+            run.isImplicit = false
+            run.state = state
+            run.workPreserved = false
+            runs.append(run)
+            recomputeRunState(at: runs.count - 1)
 
         case "step.started":
-            let runIndex = ensureRunIndex(forProject: event.project_id)
+            let runIndex = ensureRunIndex(forProject: event.project_id, planId: payload["plan_id"]?.stringValue)
             setProgress(StepProgress(id: payload["step"]?.stringValue ?? event.entity, state: .running), run: runIndex)
+            recomputeRunState(at: runIndex)
 
         case "step.failed":
-            let runIndex = ensureRunIndex(forProject: event.project_id)
+            let runIndex = ensureRunIndex(forProject: event.project_id, planId: payload["plan_id"]?.stringValue)
             setProgress(
                 StepProgress(
                     id: payload["step"]?.stringValue ?? event.entity,
@@ -673,7 +789,10 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
 
         case "step.completed":
             let completedStepId = payload["step"]?.stringValue ?? event.entity
-            let completedRun = ensureRunIndex(forProject: event.project_id)
+            // The approval journal can also report a terminal lane for the Ask.
+            // Its event carries no commit and must leave the landed step intact.
+            if payload["approval_id"] != nil && payload["commit"] == nil { break }
+            let completedRun = ensureRunIndex(forProject: event.project_id, planId: payload["plan_id"]?.stringValue)
             setProgress(
                 StepProgress(id: completedStepId, state: .done, commit: payload["commit"]?.stringValue),
                 run: completedRun
@@ -687,6 +806,25 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
                 seq: event.seq
             )
             runs[completedRun].steps.append(step)
+            let branch = payload["branch"]?.stringValue
+            if let diff = payload["diff"]?.stringValue {
+                runs[completedRun].diff = DiffRecord(
+                    id: "diff-\(event.seq)", entity: event.entity, reviewer: step.worker,
+                    unifiedDiff: diff, seq: event.seq, branch: branch
+                )
+            }
+            if let branch, let commit = payload["commit"]?.stringValue,
+               let conversation = conversations.lastIndex(where: {
+                   $0.projectId == event.project_id && $0.id == "conversation:\(payload["plan_id"]?.stringValue ?? "")"
+               }) ?? conversations.lastIndex(where: { $0.projectId == event.project_id }) {
+                let title = proposals.first { $0.projectId == event.project_id && $0.id == payload["plan_id"]?.stringValue }?
+                    .steps.first { $0.id == completedStepId }?.title ?? completedStepId
+                conversations[conversation].messages.append(ChatMessage(
+                    id: "event-\(event.seq)", conversationId: conversations[conversation].id,
+                    role: .manager, text: "הצעד \(title) הושלם בענף \(branch) עם הקומיט \(commit).",
+                    at: event.at, seq: event.seq, causationOpId: event.causation_op_id
+                ))
+            }
             recomputeRunState(at: completedRun)
 
         case "step.reviewed":
@@ -707,16 +845,24 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
                 check: checkResult,
                 seq: event.seq
             )
-            let runIndex = ensureRunIndex(forProject: event.project_id)
+            let runIndex = ensureRunIndex(forProject: event.project_id, planId: payload["plan_id"]?.stringValue)
             runs[runIndex].state = state
             runs[runIndex].diff = diffRecord
 
-        case "run.stopped":
-            let state = payload["state"]?.stringValue.flatMap(TaskState.init(rawValue:)) ?? .stopped
-            let preserved = payload["work_preserved"]?.boolValue ?? true
-            if let index = runs.firstIndex(where: { $0.id == event.entity }) {
+        case "run.stopped", "run.resumed":
+            let stopped = event.kind == "run.stopped"
+            let state: TaskState = stopped ? .stopped : .running
+            let preserved = stopped && (payload["work_preserved"]?.boolValue ?? true)
+            if let index = runs.lastIndex(where: { $0.projectId == event.project_id && $0.id == event.entity }) {
                 runs[index].state = state
                 runs[index].workPreserved = preserved
+                if !stopped { recomputeRunState(at: index) }
+            } else if let index = runs.lastIndex(where: { $0.projectId == event.project_id && $0.isImplicit }) {
+                runs[index].id = event.entity
+                runs[index].isImplicit = false
+                runs[index].state = state
+                runs[index].workPreserved = preserved
+                if !stopped { recomputeRunState(at: index) }
             } else {
                 runs.append(RunRecord(id: event.entity, projectId: event.project_id, state: state, workPreserved: preserved))
             }
@@ -728,11 +874,16 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
         return true
     }
 
-    private mutating func ensureRunIndex(forProject projectId: ProjectId) -> Int {
+    private mutating func ensureRunIndex(forProject projectId: ProjectId, planId: String?) -> Int {
         if let index = runs.lastIndex(where: { $0.projectId == projectId }) {
-            return index
+            if !runs[index].isSuperseded && (planId == nil || runs[index].planId == planId ||
+                (runs[index].planId == nil && runs[index].state == .running)) {
+                runs[index].planId = planId ?? runs[index].planId
+                return index
+            }
         }
-        runs.append(RunRecord(id: "run-implicit-\(projectId)", projectId: projectId, state: .running, isImplicit: true))
+        runs.append(RunRecord(id: "run-implicit-\(projectId)", projectId: projectId, state: .running,
+                              isImplicit: true, planId: planId))
         return runs.count - 1
     }
 
@@ -752,7 +903,7 @@ public struct KnoblerSessionState: Codable, Equatable, Sendable {
             runs[index].state = .failed
             return
         }
-        let planned = proposals.last(where: { $0.projectId == run.projectId })?.steps.map(\.id) ?? []
+        let planned = proposals.last(where: { $0.projectId == run.projectId && (run.planId == nil || $0.id == run.planId) })?.steps.map(\.id) ?? []
         let done = Set(run.progress.filter { $0.state == .done }.map(\.id))
         if !planned.isEmpty, planned.allSatisfy(done.contains) {
             runs[index].state = .done

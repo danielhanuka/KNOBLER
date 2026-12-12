@@ -1,0 +1,25 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+iPhone SDK type-check: ok
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Biometric-bound approvals (SEC-12)" started.
+◇ Test "the Swift signature is accepted by the Rust verifier; a second presentation is a replay" started.
+◇ Test "a signature over another digest, revision, device or an expired window is rejected" started.
+◇ Test "a revoked device cannot approve" started.
+◇ Test "lifetime is capped, bad digests and an unpaired phone sign nothing, bytes match the contract" started.
+◇ Test "approval without a biometric signs nothing" started.
+◇ Test "a lost approval key destroys the pairing: signing fails and re-pairing is required" started.
+✔ Test "lifetime is capped, bad digests and an unpaired phone sign nothing, bytes match the contract" passed after 0.421 seconds.
+T78 other digest: ERR Stale; other revision: ERR Stale; expired: ERR Expired; tampered: ERR BadSignature
+✔ Test "a signature over another digest, revision, device or an expired window is rejected" passed after 0.438 seconds.
+T78 revoked device: ERR Revoked
+T78 key lost: keyLost, pairing record deleted, further signing: notPaired
+✔ Test "a revoked device cannot approve" passed after 0.451 seconds.
+T78 no biometric: signer throws biometricFailed; verifier: ERR BiometricRequired; unsigned: ERR Unsigned
+✔ Test "approval without a biometric signs nothing" passed after 0.448 seconds.
+T78 accepted: OK; replayed identical signature: ERR Replayed
+✔ Test "the Swift signature is accepted by the Rust verifier; a second presentation is a replay" passed after 0.471 seconds.
+✔ Test "a lost approval key destroys the pairing: signing fails and re-pairing is required" passed after 0.472 seconds.
+✔ Suite "Biometric-bound approvals (SEC-12)" passed after 0.479 seconds.
+✔ Test run with 6 tests in 1 suite passed after 0.482 seconds.

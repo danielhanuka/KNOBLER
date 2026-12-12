@@ -262,6 +262,27 @@ final class RealDaemonOwnerScenarioTests: XCTestCase {
         await c.disconnect()
     }
 
+    func testStopAndResumeReplayAcrossClients() async throws {
+        let store = persistence()
+        let controller = ManagerController(persistence: store)
+        try await controller.connect(endpoint: endpoint)
+        try await controller.createOrOpenProject(at: repo)
+        try await controller.startRun()
+        try await controller.emergencyStop()
+        XCTAssertEqual(controller.state.stoppedRun?.id, "run-1")
+        XCTAssertEqual(controller.state.stoppedRun?.workPreserved, true)
+        await controller.disconnect()
+
+        let relaunched = ManagerController(persistence: store)
+        try await relaunched.connect(endpoint: endpoint)
+        XCTAssertEqual(relaunched.state.stoppedRun?.id, "run-1")
+        try await relaunched.resume()
+        XCTAssertNil(relaunched.state.stoppedRun)
+        XCTAssertEqual(relaunched.state.activeRun?.state, .running)
+        XCTAssertEqual(relaunched.state.history.last(where: { $0.kind == "run.resumed" })?.entity, "run-1")
+        await relaunched.disconnect()
+    }
+
     // MARK: - Approve, start, progress, done (needs host confinement)
 
     func testApproveStartProgressDoneAndRelaunchRestoresTheRun() async throws {
@@ -275,6 +296,10 @@ final class RealDaemonOwnerScenarioTests: XCTestCase {
         c.draftMessage = goal
         try await c.sendDraftMessage()
         let plan = try XCTUnwrap(c.state.latestProposal)
+        try await c.emergencyStop()
+        XCTAssertNotNil(c.state.stoppedRun)
+        try await c.resume()
+        XCTAssertNil(c.state.stoppedRun)
         try await c.approvePlan()
         XCTAssertEqual(c.state.latestProposal?.state, .approved)
         try await c.startRun()
@@ -282,6 +307,17 @@ final class RealDaemonOwnerScenarioTests: XCTestCase {
         let run = try XCTUnwrap(c.state.activeRun)
         XCTAssertEqual(Set(run.progress.filter { $0.state == .done }.map(\.id)), Set(plan.steps.map(\.id)))
         XCTAssertFalse(run.progress.contains { $0.commit == nil && $0.state == .done }, "each done step names its commit")
+        XCTAssertEqual(c.state.planRun?.state, .done)
+        let diff = try XCTUnwrap(c.state.latestDiff)
+        XCTAssertEqual(diff.branch, "knobler/integration")
+        XCTAssertFalse(diff.unifiedDiff.isEmpty)
+        XCTAssertEqual(c.currentDiffSurfaceBlocks.first?.logical, diff.unifiedDiff)
+        let commit = try XCTUnwrap(run.progress.last?.commit)
+        let block = try XCTUnwrap(c.currentChatSurfaceBlocks.last)
+        let bytes = Array(block.logical.utf8)
+        let isolated = block.isolates.map { String(decoding: bytes[$0.start_utf8..<$0.end_utf8], as: UTF8.self) }
+        XCTAssertTrue(isolated.contains("knobler/integration"))
+        XCTAssertTrue(isolated.contains(commit))
         XCTAssertNil(c.state.lastError)
         await c.disconnect()
 
@@ -290,6 +326,8 @@ final class RealDaemonOwnerScenarioTests: XCTestCase {
         XCTAssertEqual(relaunched.state.activeProject?.id, c.state.activeProject?.id)
         XCTAssertEqual(relaunched.state.activeConversation?.messages.first?.text, goal)
         XCTAssertEqual(relaunched.state.activeRun?.state, .done)
+        XCTAssertEqual(relaunched.state.latestDiff, diff)
+        XCTAssertEqual(relaunched.currentChatSurfaceBlocks.last, block)
         XCTAssertNil(relaunched.state.lastError)
         await relaunched.disconnect()
     }

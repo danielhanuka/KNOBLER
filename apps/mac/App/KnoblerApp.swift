@@ -31,71 +31,96 @@ struct KnoblerApp: App {
                 .frame(minWidth: 920, minHeight: 620)
         }
         .commands {
-            CommandMenu(HebrewCatalog.UI.commandsMenu) {
-                Button(HebrewCatalog.UI.selectProject) {
-                    Task { try? await runtime.controller.perform(.openProjectPicker) }
-                }
-                .keyboardShortcut("k", modifiers: .command)
-
-                Button(HebrewCatalog.UI.newConversation) {
-                    Task { try? await runtime.controller.perform(.createConversation) }
-                }
-                .keyboardShortcut("n", modifiers: .command)
-
-                Button(HebrewCatalog.UI.chatPlaceholder) {
-                    Task { try? await runtime.controller.perform(.focusComposer) }
-                }
-                .keyboardShortcut("l", modifiers: .command)
-
-                Divider()
-
-                Button(HebrewCatalog.UI.proposePlan) {
-                    Task { try? await runtime.controller.perform(.proposePlan) }
-                }
-                .keyboardShortcut("p", modifiers: .command)
-
-                Button(HebrewCatalog.UI.approve) {
-                    Task { try? await runtime.controller.perform(.approvePlan) }
-                }
-                .keyboardShortcut("a", modifiers: [.command, .shift])
-
-                Button(HebrewCatalog.UI.startRun) {
-                    Task { try? await runtime.controller.perform(.startRun) }
-                }
-                .keyboardShortcut("r", modifiers: [.command, .shift])
-
-                Button(HebrewCatalog.UI.stopFirstUse) {
-                    Task { try? await runtime.controller.perform(.emergencyStop) }
-                }
-                .keyboardShortcut(".", modifiers: .command)
-
-                Divider()
-
-                Button(LayoutCopy.paletteTitle) {
-                    runtime.layout.palettePresented = true
-                }
-                .keyboardShortcut("p", modifiers: [.command, .shift])
-
-                Button(LayoutCopy.beginnerPreset) { runtime.layout.apply(preset: .beginner) }
-                Button(LayoutCopy.professionalPreset) { runtime.layout.apply(preset: .professional) }
-
-                Divider()
-
-                Button(HebrewCatalog.UI.conversation) {
-                    Task { try? await runtime.handleModuleShortcutDigit("1") }
-                }
-                .keyboardShortcut("1", modifiers: .command)
-
-                Button(HebrewCatalog.UI.diffFirstUse) {
-                    Task { try? await runtime.handleModuleShortcutDigit("2") }
-                }
-                .keyboardShortcut("2", modifiers: .command)
-
-                Button(HebrewCatalog.UI.history) {
-                    Task { try? await runtime.handleModuleShortcutDigit("3") }
-                }
-                .keyboardShortcut("3", modifiers: .command)
-            }
+            KnoblerCommands(runtime: runtime)
         }
+    }
+}
+
+@MainActor
+private struct KnoblerCommands: Commands {
+    private let runtime: KnoblerMacRuntime
+    @ObservedObject private var controller: ManagerController
+
+    init(runtime: KnoblerMacRuntime) {
+        self.runtime = runtime
+        controller = runtime.controller
+    }
+
+    var body: some Commands {
+        CommandMenu(HebrewCatalog.UI.commandsMenu) {
+            Button(HebrewCatalog.UI.selectProject) {
+                Task { try? await controller.perform(.openProjectPicker) }
+            }
+            .keyboardShortcut("k", modifiers: .command)
+
+            Button(commandTitle(HebrewCatalog.UI.newConversation, reason: runtime.newConversationUnavailableReason)) {
+                Task { try? await runtime.performNewConversationCommand() }
+            }
+            .keyboardShortcut("n", modifiers: [.command, .shift])
+            .disabled(runtime.newConversationUnavailableReason != nil)
+
+            Button(HebrewCatalog.UI.chatPlaceholder) {
+                Task { try? await controller.perform(.focusComposer) }
+            }
+            .keyboardShortcut("l", modifiers: .command)
+
+            Divider()
+
+            Button(commandTitle(HebrewCatalog.UI.proposePlan, reason: runtime.projectCommandUnavailableReason)) {
+                Task { try? await controller.perform(.proposePlan) }
+            }
+            .keyboardShortcut("p", modifiers: .command)
+            .disabled(runtime.projectCommandUnavailableReason != nil)
+
+            Button(commandTitle(HebrewCatalog.UI.approve, reason: runtime.approvePlanUnavailableReason)) {
+                Task { try? await controller.perform(.approvePlan) }
+            }
+            .keyboardShortcut("a", modifiers: [.command, .shift])
+            .disabled(runtime.approvePlanUnavailableReason != nil)
+
+            Button(commandTitle(runtime.runCommandTitle, reason: runtime.runCommandUnavailableReason)) {
+                Task { try? await runtime.performRunCommand() }
+            }
+            .keyboardShortcut("r", modifiers: [.command, .shift])
+            .disabled(runtime.runCommandUnavailableReason != nil)
+
+            Button(commandTitle(HebrewCatalog.UI.stopFirstUse, reason: controller.isConnected ? nil : HebrewCatalog.UI.disconnected)) {
+                Task { try? await controller.perform(.emergencyStop) }
+            }
+            .keyboardShortcut(".", modifiers: .command)
+            .disabled(!controller.isConnected)
+
+            Divider()
+
+            Button(LayoutCopy.paletteTitle) {
+                runtime.layout.palettePresented = true
+            }
+            .keyboardShortcut("p", modifiers: [.command, .shift])
+
+            Button(LayoutCopy.beginnerPreset) { runtime.layout.apply(preset: .beginner) }
+            Button(LayoutCopy.professionalPreset) { runtime.layout.apply(preset: .professional) }
+
+            Divider()
+
+            Button(HebrewCatalog.UI.conversation) {
+                Task { try? await runtime.handleModuleShortcutDigit("1") }
+            }
+            .keyboardShortcut("1", modifiers: .command)
+
+            Button(HebrewCatalog.UI.diffFirstUse) {
+                Task { try? await runtime.handleModuleShortcutDigit("2") }
+            }
+            .keyboardShortcut("2", modifiers: .command)
+
+            Button(HebrewCatalog.UI.history) {
+                Task { try? await runtime.handleModuleShortcutDigit("3") }
+            }
+            .keyboardShortcut("3", modifiers: .command)
+        }
+    }
+
+    private func commandTitle(_ title: String, reason: String?) -> String {
+        guard let reason else { return title }
+        return "\(title) (\(reason))"
     }
 }

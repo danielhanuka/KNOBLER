@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Journal, checkpoints and memory" font-family='Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Journal, checkpoints and memory</title>
+<defs><marker id="a-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5B6675" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2D5BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12A150" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="800" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="26" font-weight="800" fill="#0B0F14" text-anchor="start">Journal, checkpoints and memory</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#5B6675" text-anchor="start">Everything the daemon does is recorded once, in order, and can be replayed, rewound or forked.</text>
+<g transform="translate(1126 30) scale(0.26562)"><line x1="27.94" y1="100.06" x2="20.87" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="91.50" x2="11.17" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="78.24" x2="5.08" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="13.00" y1="64.00" x2="3.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="49.76" x2="5.08" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="36.50" x2="11.17" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="27.94" y1="27.94" x2="20.87" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="36.50" y1="16.37" x2="33.50" y2="11.17" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="49.76" y1="10.87" x2="48.21" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="64.00" y1="13.00" x2="64.00" y2="3.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="78.24" y1="10.87" x2="79.79" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="89.00" y1="20.70" x2="94.50" y2="11.17" stroke="#2D5BFF" stroke-width="5" stroke-linecap="round"/><line x1="100.06" y1="27.94" x2="107.13" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="36.50" x2="116.83" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="49.76" x2="122.92" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="115.00" y1="64.00" x2="125.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="78.24" x2="122.92" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="91.50" x2="116.83" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="100.06" y1="100.06" x2="107.13" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="42" fill="#0B0F14"/><path d="M47 43 V85 M47 67 L78 92" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 67 L87 25" fill="none" stroke="#2D5BFF" stroke-width="7.5" stroke-linecap="round"/></g>
+<rect x="40" y="112" width="1120" height="260" rx="14" fill="none" stroke="#D5DCE4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="58" y="138" font-size="13" font-weight="600" fill="#5B6675" text-anchor="start">Journal: append-only, hash-chained events in SQLite</text>
+<rect x="70" y="160" width="170" height="74" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="155.0" y="195.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>seq 41</text>
+<text x="155.0" y="212.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">prev_hash of seq 40</text>
+<rect x="285" y="160" width="170" height="74" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="370.0" y="195.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>seq 42</text>
+<text x="370.0" y="212.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">prev_hash of seq 41</text>
+<path d="M 285 197 L 242 197" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="500" y="160" width="170" height="74" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="585.0" y="195.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>seq 43</text>
+<text x="585.0" y="212.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">prev_hash of seq 42</text>
+<path d="M 500 197 L 457 197" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="532.3199999999999" y="248" width="105.36000000000001" height="21" rx="10.5" fill="#FFFFFF" stroke="#2D5BFF" stroke-width="1.2"/>
+<text x="585.0" y="262.5" font-size="12" font-weight="600" fill="#2D5BFF" text-anchor="middle">step boundary</text>
+<rect x="500" y="278" width="170" height="40" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="585.0" y="304.0" font-size="14" font-weight="600" fill="#0B0F14" text-anchor="middle">checkpoint</text>
+<rect x="715" y="160" width="170" height="74" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="800.0" y="195.25" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>seq 44</text>
+<text x="800.0" y="212.75" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">prev_hash of seq 43</text>
+<path d="M 715 197 L 672 197" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="930" y="160" width="170" height="74" rx="10" fill="#0B0F14" stroke="#0B0F14" stroke-width="1.5"/>
+<text x="1015.0" y="195.25" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle" font-family='"JetBrains Mono", "SF Mono", Menlo, monospace'>seq 45</text>
+<text x="1015.0" y="212.75" font-size="12.5" font-weight="400" fill="#9AA6B5" text-anchor="middle">prev_hash of seq 44</text>
+<path d="M 930 197 L 887 197" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="962.3199999999999" y="248" width="105.36000000000001" height="21" rx="10.5" fill="#FFFFFF" stroke="#2D5BFF" stroke-width="1.2"/>
+<text x="1015.0" y="262.5" font-size="12" font-weight="600" fill="#2D5BFF" text-anchor="middle">step boundary</text>
+<rect x="930" y="278" width="170" height="40" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="1015.0" y="304.0" font-size="14" font-weight="600" fill="#0B0F14" text-anchor="middle">checkpoint</text>
+<path d="M 285 342 H 1130" fill="none" stroke="#2D5BFF" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-b)"/>
+<rect x="530.0" y="328" width="340.00000000000006" height="21" rx="10.5" fill="#FFFFFF" stroke="#2D5BFF" stroke-width="1.2"/>
+<text x="700.0" y="342.5" font-size="12.5" font-weight="600" fill="#2D5BFF" text-anchor="middle">replay: subscribe from_seq = 42, state rebuilt</text>
+<text x="70" y="358" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="start">State change and event commit in one transaction.</text>
+<rect x="40" y="392" width="1120" height="190" rx="14" fill="none" stroke="#2D5BFF" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="58" y="418" font-size="13" font-weight="600" fill="#2D5BFF" text-anchor="start">Checkpoints: hidden Git refs, one per step boundary, tied to the journal sequence</text>
+<rect x="70" y="438" width="330" height="112" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="235.0" y="483.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Rewind</text>
+<text x="235.0" y="501.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">run.rewind(step) returns the run</text>
+<text x="235.0" y="519.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">to the snapshot of that step</text>
+<rect x="435" y="438" width="330" height="112" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="600.0" y="474.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Fork</text>
+<text x="600.0" y="492.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">run.fork(step, changes) starts a new run</text>
+<text x="600.0" y="510.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">in a new worktree: another instruction,</text>
+<text x="600.0" y="528.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">provider or model</text>
+<rect x="800" y="438" width="330" height="112" rx="10" fill="#E5F5EC" stroke="#12A150" stroke-width="1.5"/>
+<text x="965.0" y="483.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Nothing is deleted</text>
+<text x="965.0" y="501.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">the original run, its worktree</text>
+<text x="965.0" y="519.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">snapshot and its evidence stay</text>
+<rect x="40" y="602" width="1120" height="150" rx="14" fill="none" stroke="#D5DCE4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="58" y="628" font-size="13" font-weight="600" fill="#5B6675" text-anchor="start">Memory: scoped, with provenance</text>
+<rect x="70" y="646" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="235.0" y="677.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Scoped and sourced</text>
+<text x="235.0" y="695.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">each entry keeps its source, date,</text>
+<text x="235.0" y="713.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">permissions and correction history</text>
+<rect x="435" y="646" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="600.0" y="677.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Quarantine</text>
+<text x="600.0" y="695.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">writes derived from untrusted</text>
+<text x="600.0" y="713.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">sources wait until validated</text>
+<rect x="800" y="646" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="965.0" y="677.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Hebrew-aware search</text>
+<text x="965.0" y="695.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">full-text search over normalized</text>
+<text x="965.0" y="713.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">Hebrew, with the original text kept</text>
+<text x="40" y="780" font-size="13" font-weight="400" fill="#5B6675" text-anchor="start">Memory is part of the verified export and restore (T46). Names of commands are from docs/CONTRACTS.md.</text>
+</svg>

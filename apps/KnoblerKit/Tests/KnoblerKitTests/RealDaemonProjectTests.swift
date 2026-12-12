@@ -97,7 +97,7 @@ final class RealDaemonProjectTests: XCTestCase {
         // assuming that the subscribe RPC response is a replay-completion marker.
         for _ in 0..<200 {
             if controller.state.latestProposal?.rev == 2
-                && controller.state.activeConversation?.messages.count == 2 {
+                && controller.state.activeConversation?.messages.count == 3 {
                 return
             }
             try await Task.sleep(nanoseconds: 10_000_000)
@@ -114,11 +114,15 @@ final class RealDaemonProjectTests: XCTestCase {
         XCTAssertEqual(controller.state.latestProposal?.state, .approved, file: file, line: line)
         XCTAssertEqual(controller.state.latestProposal?.digest, digest, file: file, line: line)
         let messages = controller.state.activeConversation?.messages ?? []
-        XCTAssertEqual(messages.count, 2, file: file, line: line)
+        // Three lines by design (T120 item 3): owner goal, manager plan, manager step-result line
+        // added by `step.completed`. The plan approval runs its step, so the result line follows.
+        XCTAssertEqual(messages.count, 3, file: file, line: line)
         XCTAssertEqual(messages.first?.text, goal, "owner Hebrew bytes and order", file: file, line: line)
-        XCTAssertTrue(messages.last?.text.contains("להוסיף בדיקות") == true, "Hebrew manager answer", file: file, line: line)
+        XCTAssertEqual(messages.first?.role, .owner, file: file, line: line)
+        XCTAssertTrue(messages.count > 1 && messages[1].text.contains("להוסיף בדיקות"), "Hebrew manager plan", file: file, line: line)
+        XCTAssertTrue(messages.last?.role == .manager && messages.last?.text.contains("הושלם בענף") == true, "manager step result line", file: file, line: line)
         let blocks = controller.currentChatSurfaceBlocks
-        XCTAssertEqual(blocks.count, 2, file: file, line: line)
+        XCTAssertEqual(blocks.count, 3, file: file, line: line)
         XCTAssertTrue(blocks.first?.logical.contains(goal) == true, file: file, line: line)
         for block in blocks {
             XCTAssertFalse(HebrewBidi.containsBidiControlCharacters(block.logical), file: file, line: line)
@@ -157,6 +161,7 @@ final class RealDaemonProjectTests: XCTestCase {
         XCTAssertFalse(digest.isEmpty)
         try await first.approvePlan()
         assertActive(first)
+        try await waitForReplay(first)
         assertOwnerFlow(first, digest: digest)
 
         // 2. reopen from the same client (same session, same persisted state)
@@ -206,9 +211,11 @@ final class RealDaemonProjectTests: XCTestCase {
         let otherGoal = "לתקן את סקריפט ההתקנה"
 
         func assertShows(_ c: ManagerController, _ text: String, rev: Revision, line: UInt = #line) {
+            // The approved project has goal + plan + step-result line; the unapproved one goal + plan.
+            let expectedMessages = rev == 2 ? 3 : 2
             XCTAssertEqual(c.state.latestProposal?.rev, rev, "plan revision", line: line)
             let messages = c.state.activeConversation?.messages ?? []
-            XCTAssertEqual(messages.count, 2, "only this project's chat", line: line)
+            XCTAssertEqual(messages.count, expectedMessages, "only this project's chat", line: line)
             XCTAssertEqual(messages.first?.text, text, line: line)
             XCTAssertEqual(Set(c.state.history.map(\.project_id)), [c.state.activeProject?.id ?? ""], line: line)
             XCTAssertNil(c.state.lastError, line: line)
@@ -220,6 +227,7 @@ final class RealDaemonProjectTests: XCTestCase {
         client.draftMessage = goal
         try await client.sendDraftMessage()
         try await client.approvePlan()
+        try await waitForReplay(client)
         assertShows(client, goal, rev: 2)
 
         try await client.createOrOpenProject(at: other)
@@ -230,6 +238,7 @@ final class RealDaemonProjectTests: XCTestCase {
         assertShows(client, otherGoal, rev: 1)
 
         try await client.createOrOpenProject(at: repo)
+        try await waitForReplay(client)
         assertShows(client, goal, rev: 2)
         try await client.createOrOpenProject(at: other)
         assertShows(client, otherGoal, rev: 1)
@@ -238,10 +247,12 @@ final class RealDaemonProjectTests: XCTestCase {
         let fresh = ManagerController(persistence: InMemorySessionPersistence())
         try await fresh.connect(endpoint: .unixSocket(path: socket), projectId: "demo")
         try await fresh.createOrOpenProject(at: repo)
+        try await waitForReplay(fresh)
         assertShows(fresh, goal, rev: 2)
         try await fresh.createOrOpenProject(at: other)
         assertShows(fresh, otherGoal, rev: 1)
         try await fresh.createOrOpenProject(at: repo)
+        try await waitForReplay(fresh)
         assertShows(fresh, goal, rev: 2)
         XCTAssertEqual(fresh.state.projects.count, 2)
         await fresh.disconnect()

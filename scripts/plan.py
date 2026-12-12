@@ -360,7 +360,9 @@ def check_all():
     errs += entry_point_errors()
     # links and named files in documents
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in (".git", "research", "node_modules", "target", ".knobler-dev", "evidence", ".build")]
+        dirs[:] = [d for d in dirs if d not in (".git", "research", "node_modules", "target", ".knobler-dev", "evidence", ".build")
+                   and os.path.join(base, d) not in (os.path.join(ROOT, ".claude", "worktrees"),  # other checkouts
+                                                     os.path.join(ROOT, "packaging", "dist"))]  # release output
         for fn in files:
             if not fn.endswith(".md"):
                 continue

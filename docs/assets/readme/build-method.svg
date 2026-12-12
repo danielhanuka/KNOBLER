@@ -1,55 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-label="Built by agents, under the same rules" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-label="Built by agents, under the same rules" font-family='Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
 <title>Built by agents, under the same rules</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8794ab"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d1453b"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f9d55"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f1b33" flood-opacity="0.10"/></filter></defs>
-<rect x="1" y="1" width="1198" height="608" rx="18" fill="#ffffff" stroke="#d8dee9"/>
-<text x="40" y="52" font-size="24" font-weight="700" fill="#0f1b33" text-anchor="start">Built by agents, under the same rules</text>
-<text x="40" y="78" font-size="15" font-weight="400" fill="#5b6b88" text-anchor="start">One task, one worktree, one sandboxed session, and a reviewer on a different model.</text>
-<rect x="40" y="150" width="170" height="90" rx="12" fill="#f1f4f9" stroke="#7c8aa5" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="125.0" y="183.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Ledger</text>
-<text x="125.0" y="201.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">the task list</text>
-<text x="125.0" y="219.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">and its state</text>
-<rect x="262" y="150" width="170" height="90" rx="12" fill="#f1ecff" stroke="#7a5bd6" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="347.0" y="183.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Supervisor</text>
-<text x="347.0" y="201.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">dispatches</text>
-<text x="347.0" y="219.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">ready tasks</text>
-<rect x="484" y="150" width="170" height="90" rx="12" fill="#eaf2ff" stroke="#2f6fde" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="569.0" y="183.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Implementer</text>
-<text x="569.0" y="201.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">agent, model A,</text>
-<text x="569.0" y="219.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">writes evidence</text>
-<rect x="706" y="150" width="170" height="90" rx="12" fill="#e2f6f5" stroke="#12908a" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="791.0" y="183.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Checks</text>
-<text x="791.0" y="201.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">local CI and</text>
-<text x="791.0" y="219.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">diff scope</text>
-<rect x="928" y="150" width="232" height="90" rx="12" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="1044.0" y="183.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Reviewer</text>
-<text x="1044.0" y="201.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">a different model</text>
-<text x="1044.0" y="219.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">reruns everything</text>
-<line x1="210" y1="195" x2="258" y2="195" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<line x1="432" y1="195" x2="480" y2="195" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<line x1="654" y1="195" x2="702" y2="195" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<line x1="876" y1="195" x2="924" y2="195" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="928" y="400" width="232" height="90" rx="12" fill="#e6f6ec" stroke="#1f9d55" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="1044.0" y="433.0" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Merge</text>
-<text x="1044.0" y="451.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">to main, and</text>
-<text x="1044.0" y="469.0" font-size="13" font-weight="400" fill="#5b6b88" text-anchor="middle">tick the ledger</text>
-<line x1="1100" y1="240" x2="1100" y2="396" stroke="#1f9d55" stroke-width="2" marker-end="url(#arrow-green)"/>
-<rect x="1111.8" y="312" width="44.4" height="20" rx="10" fill="#ffffff"/>
-<text x="1134" y="326" font-size="12.5" font-weight="600" fill="#1f9d55" text-anchor="middle">PASS</text>
-<rect x="560" y="400" width="280" height="90" rx="12" fill="#f1ecff" stroke="#7a5bd6" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="700.0" y="433.5" font-size="16" font-weight="650" fill="#0f1b33" text-anchor="middle">Lead</text>
-<text x="700.0" y="451.0" font-size="12.5" font-weight="400" fill="#5b6b88" text-anchor="middle">runs what a sandbox cannot:</text>
-<text x="700.0" y="468.5" font-size="12.5" font-weight="400" fill="#5b6b88" text-anchor="middle">SwiftPM, devices, live sandbox</text>
-<path d="M 980 240 C 980 330, 760 320, 740 396" fill="none" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="847.15" y="304" width="65.69999999999999" height="20" rx="10" fill="#ffffff"/>
-<text x="880" y="318" font-size="12.5" font-weight="600" fill="#5b6b88" text-anchor="middle">BLOCKED</text>
-<line x1="840" y1="445" x2="924" y2="445" stroke="#8794ab" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M 1010 150 C 1010 96, 569 96, 569 146" fill="none" stroke="#d1453b" stroke-width="2" marker-end="url(#arrow-red)"/>
-<rect x="767.8" y="92" width="44.4" height="20" rx="10" fill="#ffffff"/>
-<text x="790" y="106" font-size="12.5" font-weight="600" fill="#d1453b" text-anchor="middle">FAIL</text>
-<path d="M 928 475 C 700 600, 125 600, 125 244" fill="none" stroke="#1f9d55" stroke-width="2" marker-end="url(#arrow-green)"/>
-<rect x="418.8" y="531" width="44.4" height="20" rx="10" fill="#ffffff"/>
-<text x="441" y="545" font-size="12.5" font-weight="600" fill="#1f9d55" text-anchor="middle">done</text>
-<path d="M 560 445 C 400 445, 180 400, 160 244" fill="none" stroke="#8794ab" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-<rect x="243.9" y="390" width="172.2" height="20" rx="10" fill="#ffffff"/>
-<text x="330" y="404" font-size="12.5" font-weight="600" fill="#5b6b88" text-anchor="middle">finding becomes a task</text>
+<defs><marker id="a-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5B6675" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2D5BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12A150" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5484D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="610" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="26" font-weight="800" fill="#0B0F14" text-anchor="start">Built by agents, under the same rules</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#5B6675" text-anchor="start">One task, one worktree, one sandboxed session, and a reviewer on a different model.</text>
+<g transform="translate(1126 30) scale(0.26562)"><line x1="27.94" y1="100.06" x2="20.87" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="91.50" x2="11.17" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="78.24" x2="5.08" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="13.00" y1="64.00" x2="3.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="10.87" y1="49.76" x2="5.08" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="16.37" y1="36.50" x2="11.17" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="27.94" y1="27.94" x2="20.87" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="36.50" y1="16.37" x2="33.50" y2="11.17" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="49.76" y1="10.87" x2="48.21" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="64.00" y1="13.00" x2="64.00" y2="3.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="78.24" y1="10.87" x2="79.79" y2="5.08" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="89.00" y1="20.70" x2="94.50" y2="11.17" stroke="#2D5BFF" stroke-width="5" stroke-linecap="round"/><line x1="100.06" y1="27.94" x2="107.13" y2="20.87" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="36.50" x2="116.83" y2="33.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="49.76" x2="122.92" y2="48.21" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="115.00" y1="64.00" x2="125.00" y2="64.00" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="117.13" y1="78.24" x2="122.92" y2="79.79" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="111.63" y1="91.50" x2="116.83" y2="94.50" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><line x1="100.06" y1="100.06" x2="107.13" y2="107.13" stroke="#5B6675" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="42" fill="#0B0F14"/><path d="M47 43 V85 M47 67 L78 92" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 67 L87 25" fill="none" stroke="#2D5BFF" stroke-width="7.5" stroke-linecap="round"/></g>
+<rect x="40" y="150" width="170" height="90" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="125.0" y="184.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Ledger</text>
+<text x="125.0" y="202.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">the task list</text>
+<text x="125.0" y="220.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">and its state</text>
+<rect x="262" y="150" width="170" height="90" rx="10" fill="#0B0F14" stroke="#0B0F14" stroke-width="1.5"/>
+<text x="347.0" y="185.0" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">Supervisor</text>
+<text x="347.0" y="202.0" font-size="12" font-weight="400" fill="#9AA6B5" text-anchor="middle">code, not a model;</text>
+<text x="347.0" y="219.0" font-size="12" font-weight="400" fill="#9AA6B5" text-anchor="middle">dispatches ready tasks</text>
+<rect x="484" y="150" width="170" height="90" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="569.0" y="184.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Implementer</text>
+<text x="569.0" y="202.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">agent, model A,</text>
+<text x="569.0" y="220.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">writes evidence</text>
+<rect x="706" y="150" width="170" height="90" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="791.0" y="184.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Checks</text>
+<text x="791.0" y="202.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">local CI and</text>
+<text x="791.0" y="220.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">diff scope</text>
+<rect x="928" y="150" width="232" height="90" rx="10" fill="#E8EEFF" stroke="#2D5BFF" stroke-width="1.5"/>
+<text x="1044.0" y="184.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Reviewer</text>
+<text x="1044.0" y="202.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">a different model</text>
+<text x="1044.0" y="220.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">reruns everything</text>
+<path d="M 210 195 L 260 195" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<path d="M 432 195 L 482 195" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<path d="M 654 195 L 704 195" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<path d="M 876 195 L 926 195" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="928" y="400" width="232" height="90" rx="10" fill="#E5F5EC" stroke="#12A150" stroke-width="1.5"/>
+<text x="1044.0" y="434.0" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Merge</text>
+<text x="1044.0" y="452.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">to main, and</text>
+<text x="1044.0" y="470.0" font-size="13" font-weight="400" fill="#5B6675" text-anchor="middle">tick the ledger</text>
+<path d="M 1100 240 L 1100 398" fill="none" stroke="#12A150" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-g)"/>
+<rect x="1077.0" y="306" width="46.0" height="21" rx="10.5" fill="#FFFFFF" stroke="#12A150" stroke-width="1.2"/>
+<text x="1100.0" y="320.5" font-size="12.5" font-weight="600" fill="#12A150" text-anchor="middle">PASS</text>
+<rect x="560" y="400" width="280" height="90" rx="10" fill="#EEF2F6" stroke="#D5DCE4" stroke-width="1.5"/>
+<text x="700.0" y="434.5" font-size="16" font-weight="600" fill="#0B0F14" text-anchor="middle">Lead</text>
+<text x="700.0" y="452.0" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">runs what a sandbox cannot:</text>
+<text x="700.0" y="469.5" font-size="12.5" font-weight="400" fill="#5B6675" text-anchor="middle">SwiftPM, devices, live sandbox</text>
+<path d="M 990 240 C 990 330, 740 330, 720 398" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="826.5" y="321" width="67.0" height="21" rx="10.5" fill="#FFFFFF" stroke="#5B6675" stroke-width="1.2"/>
+<text x="860.0" y="335.5" font-size="12.5" font-weight="600" fill="#5B6675" text-anchor="middle">BLOCKED</text>
+<path d="M 1040 150 C 1040 98, 569 98, 569 147" fill="none" stroke="#E5484D" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-r)"/>
+<rect x="777.0" y="94" width="46.0" height="21" rx="10.5" fill="#FFFFFF" stroke="#E5484D" stroke-width="1.2"/>
+<text x="800.0" y="108.5" font-size="12.5" font-weight="600" fill="#E5484D" text-anchor="middle">FAIL</text>
+<path d="M 928 470 C 700 580, 125 580, 125 246" fill="none" stroke="#12A150" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a-g)"/>
+<rect x="390.0" y="532" width="102.00000000000001" height="21" rx="10.5" fill="#FFFFFF" stroke="#12A150" stroke-width="1.2"/>
+<text x="441.0" y="546.5" font-size="12.5" font-weight="600" fill="#12A150" text-anchor="middle">ticked: done</text>
+<path d="M 560 450 C 400 450, 190 410, 170 246" fill="none" stroke="#5B6675" stroke-width="1.75" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#a-n)"/>
+<rect x="244.0" y="396" width="172.00000000000003" height="21" rx="10.5" fill="#FFFFFF" stroke="#5B6675" stroke-width="1.2"/>
+<text x="330.0" y="410.5" font-size="12.5" font-weight="600" fill="#5B6675" text-anchor="middle">finding becomes a task</text>
 </svg>

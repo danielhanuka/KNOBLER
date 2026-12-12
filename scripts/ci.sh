@@ -152,13 +152,19 @@ if command -v swift >/dev/null; then
   # The scratch path sits under cargo's target: a sandboxed session cannot create apps/mac/.build, and
   # `plan.py validate` must not walk into the dependency checkouts.
   mac=(--package-path apps/mac --scratch-path "${CARGO_TARGET_DIR:-target}/mac-spm")
-  # Inside a nested Seatbelt sandbox (supervisor checks), macOS SwiftPM's XCBuildData atomic writes fail
-  # with EPERM; outside Seatbelt (normal CI / lead runs), fast CI builds and tests apps/mac in full.
+  # Inside a Seatbelt session (supervisor checks) SwiftPM cannot nest its own manifest sandbox, so it runs
+  # with --disable-sandbox under the stricter session profile. Its atomic writes and XCTest temp files need
+  # the per-user temporary directory, which devloop.py grants to Swift tasks only; elsewhere apps/mac is
+  # skipped and says why.
   if sandbox-exec -p '(version 1)(allow default)' /usr/bin/true 2>/dev/null; then
     step "mac build" swift build "${mac[@]}"
     step "mac test"  swift test  "${mac[@]}"
+  elif probe=$(mktemp -d "$(getconf DARWIN_USER_TEMP_DIR)knobler-ci.XXXXXX" 2>/dev/null); then
+    rmdir "$probe"
+    step "mac build (session sandbox)" swift build --disable-sandbox "${mac[@]}"
+    step "mac test (session sandbox)"  swift test  --disable-sandbox "${mac[@]}"
   else
-    skip "apps/mac" "SwiftPM atomic writes blocked inside nested Seatbelt sandbox"
+    skip "apps/mac" "not a Swift task: its session sandbox has no per-user temporary directory"
   fi
 else skip "apps/mac" "swift missing"; fi
 step "plan validate" python3 scripts/plan.py validate
@@ -172,6 +178,9 @@ if [ $FAST -eq 0 ]; then
   if command -v swift >/dev/null; then
     step "swift build" swift build --package-path apps/KnoblerKit
     step "swift test" swift test --package-path apps/KnoblerKit
+    # The phone client against the real daemon over TLS (T19, T126): pairing, one dispatch from two approvals, STOP, revoke.
+    step "build knoblerd for the phone suite" cargo build -q -p knoblerd
+    step "ios test (real daemon)" env KNOBLERD_BIN="$PWD/target/debug/knoblerd" swift test --package-path apps/ios
   else skip "SwiftPM" "swift missing"; fi
   if xcodebuild -version >/dev/null 2>&1; then
     if command -v xcodegen >/dev/null && [ "$(xcodegen --version)" = "Version: 2.46.0" ]; then

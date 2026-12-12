@@ -1,0 +1,134 @@
+Test Suite 'All tests' started at 2026-12-10 17:59:18.753.
+Test Suite 'KnoblerKitTests.xctest' started at 2026-12-10 17:59:18.753.
+Test Suite 'RealDaemonOwnerScenarioTests' started at 2026-12-10 17:59:18.753.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testApproveStartProgressDoneAndRelaunchRestoresTheRun]' started.
+/Users/owner/Developer/KNOBLER-wt/T124/apps/KnoblerKit/Tests/KnoblerKitTests/RealDaemonOwnerScenarioTests.swift:290: -[KnoblerKitTests.RealDaemonOwnerScenarioTests testApproveStartProgressDoneAndRelaunchRestoresTheRun] : Test skipped - unverified here: sandbox-exec cannot be applied inside this sandbox; the lead reruns outside it
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testApproveStartProgressDoneAndRelaunchRestoresTheRun]' skipped (0.413 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testFreshClientOpensFolderStartsConversationAndShowsPlanRows]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testFreshClientOpensFolderStartsConversationAndShowsPlanRows]' passed (0.809 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPersistedSelectionUnknownToDaemonIsDroppedWithoutAnError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPersistedSelectionUnknownToDaemonIsDroppedWithoutAnError]' passed (0.364 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPickerNeverShowsSimWhileDaemonStoresAnotherChoice]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPickerNeverShowsSimWhileDaemonStoresAnotherChoice]' passed (0.435 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPickerStoresChoiceInDaemonAndRejectsIneligibleAdapter]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testPickerStoresChoiceInDaemonAndRejectsIneligibleAdapter]' passed (0.367 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testRelaunchRestoresProjectConversationAndPlanWithoutStaleError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testRelaunchRestoresProjectConversationAndPlanWithoutStaleError]' passed (1.432 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testStaleClientCannotSelectSimAfterAnotherClientStoredChoice]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testStaleClientCannotSelectSimAfterAnotherClientStoredChoice]' passed (0.444 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testStopAndResumeReplayAcrossClients]' started.
+Test Case '-[KnoblerKitTests.RealDaemonOwnerScenarioTests testStopAndResumeReplayAcrossClients]' passed (1.056 seconds).
+Test Suite 'RealDaemonOwnerScenarioTests' passed at 2026-12-10 17:59:24.075.
+	 Executed 8 tests, with 1 test skipped and 0 failures (0 unexpected) in 5.320 (5.321) seconds
+Test Suite 'RealDaemonProjectTests' started at 2026-12-10 17:59:24.075.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' started.
+/Users/owner/Developer/KNOBLER-wt/T124/apps/KnoblerKit/Tests/KnoblerKitTests/RealDaemonProjectTests.swift:144: -[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient] : Test skipped - unverified here: sandbox-exec cannot be applied, so plan.approve cannot run its step; rerun outside the agent sandbox
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testCreateThenReopenSameClientThenFreshClient]' skipped (0.426 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testNonGitFolderIsRejectedWithHebrewError]' passed (0.524 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' started.
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testOpenThroughSymlinkShowsCanonicalRootAndSameProject]' passed (1.494 seconds).
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' started.
+/Users/owner/Developer/KNOBLER-wt/T124/apps/KnoblerKit/Tests/KnoblerKitTests/RealDaemonProjectTests.swift:144: -[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat] : Test skipped - unverified here: sandbox-exec cannot be applied, so plan.approve cannot run its step; rerun outside the agent sandbox
+Test Case '-[KnoblerKitTests.RealDaemonProjectTests testReopenAcrossTwoProjectsShowsOnlyThatProjectsPlanAndChat]' skipped (0.430 seconds).
+Test Suite 'RealDaemonProjectTests' passed at 2026-12-10 17:59:26.949.
+	 Executed 4 tests, with 2 tests skipped and 0 failures (0 unexpected) in 2.873 (2.874) seconds
+Test Suite 'ScriptedProjectFlowTests' started at 2026-12-10 17:59:26.949.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testCreateProjectThenPerEntityRevisionAndHebrewProposal]' passed (0.258 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testFreshReplayRestoresOwnerPromptFromCommittedSourceText]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' started.
+Test Case '-[KnoblerKitTests.ScriptedProjectFlowTests testNonGitFolderShowsHebrewErrorAndKeepsPickerOpen]' passed (0.001 seconds).
+Test Suite 'ScriptedProjectFlowTests' passed at 2026-12-10 17:59:27.208.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.259 (0.260) seconds
+Test Suite 'T124FollowUpTests' started at 2026-12-10 17:59:27.208.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testAPolicyDenialBeforeExpiryKeepsTheGenericPolicyError]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testAPolicyDenialBeforeExpiryKeepsTheGenericPolicyError]' passed (0.009 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testApprovingAnAskOfAnExpiredApprovalSaysTheApprovalExpired]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testApprovingAnAskOfAnExpiredApprovalSaysTheApprovalExpired]' passed (2.038 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testCommandsAndFlagsAreOneIsolate]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testCommandsAndFlagsAreOneIsolate]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testFailedRunIsShownForTheRevisionThatRan]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testFailedRunIsShownForTheRevisionThatRan]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testModelNamesAreOneIsolateNotFragments]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testModelNamesAreOneIsolateNotFragments]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testPathsKeepTheirHebrewSegmentsAndListsSplitAtSeparators]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testPathsKeepTheirHebrewSegmentsAndListsSplitAtSeparators]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testProposedRevisionAfterAFailedRunHasNoRunStateAndNeutralSteps]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testProposedRevisionAfterAFailedRunHasNoRunStateAndNeutralSteps]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testPunctuationAroundARunStaysOutsideAndBracketsStayBalanced]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testPunctuationAroundARunStaysOutsideAndBracketsStayBalanced]' passed (0.001 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testRunStartedForTheNewRevisionDoesNotReuseTheOldRunState]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testRunStartedForTheNewRevisionDoesNotReuseTheOldRunState]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testStepResultLineIsolatesBranchAndCommit]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testStepResultLineIsolatesBranchAndCommit]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testSupersededFlagSurvivesPersistence]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testSupersededFlagSurvivesPersistence]' passed (0.001 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTheExpiredNoticeSurvivesLaterEventsAndAClearsOnANewProposal]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTheExpiredNoticeSurvivesLaterEventsAndAClearsOnANewProposal]' passed (0.024 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTheNewRevisionRunsFromScratchAfterApproval]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTheNewRevisionRunsFromScratchAfterApproval]' passed (0.000 seconds).
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTranscriptBlocksCarryTheIsolatesAndNeverChangeTheBytes]' started.
+Test Case '-[KnoblerKitTests.T124FollowUpTests testTranscriptBlocksCarryTheIsolatesAndNeverChangeTheBytes]' passed (0.000 seconds).
+Test Suite 'T124FollowUpTests' passed at 2026-12-10 17:59:29.285.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 2.075 (2.076) seconds
+Test Suite 'KnoblerKitTests.xctest' passed at 2026-12-10 17:59:29.285.
+	 Executed 29 tests, with 3 tests skipped and 0 failures (0 unexpected) in 10.528 (10.531) seconds
+Test Suite 'All tests' passed at 2026-12-10 17:59:29.285.
+	 Executed 29 tests, with 3 tests skipped and 0 failures (0 unexpected) in 10.528 (10.532) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Hebrew UX and Catalog (HEB-01)" started.
+◇ Test "Canonical Hebrew error catalog covers all 9 KCP errors and matches fixtures/hebrew/messages.json" started.
+✔ Test "Canonical Hebrew error catalog covers all 9 KCP errors and matches fixtures/hebrew/messages.json" passed after 0.001 seconds.
+◇ Test "All task states have complete non-empty Hebrew labels without bidi control characters" started.
+✔ Test "All task states have complete non-empty Hebrew labels without bidi control characters" passed after 0.001 seconds.
+◇ Test "First-strong direction, isolation validation, byte preservation, and search normalization against fixtures/hebrew/corpus.json" started.
+✔ Test "First-strong direction, isolation validation, byte preservation, and search normalization against fixtures/hebrew/corpus.json" passed after 0.003 seconds.
+◇ Test "SurfaceBlockBuilder emits valid isolates and preserves exact logical UTF-8 bytes" started.
+✔ Test "SurfaceBlockBuilder emits valid isolates and preserves exact logical UTF-8 bytes" passed after 0.001 seconds.
+✔ Suite "Hebrew UX and Catalog (HEB-01)" passed after 0.004 seconds.
+◇ Suite "KCP Client, Transports and Persistence against kcp-mock" started.
+◇ Test "Unix socket owner scenario drives keyboard workflow and persists conversation across relaunch" started.
+✔ Test "Unix socket owner scenario drives keyboard workflow and persists conversation across relaunch" passed after 0.253 seconds.
+◇ Test "Authenticated WebSocket transport receives replayed events and maps stale_revision to Hebrew" started.
+✔ Test "Authenticated WebSocket transport receives replayed events and maps stale_revision to Hebrew" passed after 0.225 seconds.
+◇ Test "KnoblerKit KCP wire types round-trip all protocol entries in fixtures/contracts/golden.json" started.
+✔ Test "KnoblerKit KCP wire types round-trip all protocol entries in fixtures/contracts/golden.json" passed after 0.001 seconds.
+◇ Test "Expired subscription cursor against run-replay.json produces snapshot_required with Hebrew copy" started.
+✔ Test "Expired subscription cursor against run-replay.json produces snapshot_required with Hebrew copy" passed after 0.156 seconds.
+✔ Suite "KCP Client, Transports and Persistence against kcp-mock" passed after 0.637 seconds.
+◇ Suite "KnoblerKit Basics" started.
+◇ Test "Package exposes canonical name and KCP v0 schema version" started.
+✔ Test "Package exposes canonical name and KCP v0 schema version" passed after 0.001 seconds.
+✔ Suite "KnoblerKit Basics" passed after 0.001 seconds.
+✔ Test run with 9 tests in 3 suites passed after 0.642 seconds.
+Test Suite 'All tests' started at 2026-12-10 17:59:31.151.
+Test Suite 'HebrewCorpusTests.xctest' started at 2026-12-10 17:59:31.151.
+Test Suite 'SwiftTestingDiscovery' started at 2026-12-10 17:59:31.152.
+Test Case '-[HebrewCorpusTests.SwiftTestingDiscovery testBundleDiscovery]' started.
+Test Case '-[HebrewCorpusTests.SwiftTestingDiscovery testBundleDiscovery]' passed (0.000 seconds).
+Test Suite 'SwiftTestingDiscovery' passed at 2026-12-10 17:59:31.152.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'HebrewCorpusTests.xctest' passed at 2026-12-10 17:59:31.152.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' passed at 2026-12-10 17:59:31.152.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Hebrew Corpus and Catalog (HEB-01/HEB-02)" started.
+◇ Test "Every corpus fixture carries exact logical bytes, correct direction and valid isolation" started.
+✔ Test "Every corpus fixture carries exact logical bytes, correct direction and valid isolation" passed after 0.004 seconds.
+◇ Test "Terminal fixture strips SGR color controls back to the logical bytes" started.
+✔ Test "Terminal fixture strips SGR color controls back to the logical bytes" passed after 0.001 seconds.
+◇ Test "Search normalization folds niqqud, cantillation and final letters; queries match" started.
+✔ Test "Search normalization folds niqqud, cantillation and final letters; queries match" passed after 0.001 seconds.
+◇ Test "Hebrew catalog covers every KCP error and task state and matches messages.json" started.
+✔ Test "Hebrew catalog covers every KCP error and task state and matches messages.json" passed after 0.001 seconds.
+◇ Test "Surface blocks round-trip exact logical bytes and isolation ranges for every renderable surface" started.
+✔ Test "Surface blocks round-trip exact logical bytes and isolation ranges for every renderable surface" passed after 0.001 seconds.
+✔ Suite "Hebrew Corpus and Catalog (HEB-01/HEB-02)" passed after 0.007 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.007 seconds.
